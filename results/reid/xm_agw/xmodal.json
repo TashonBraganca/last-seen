@@ -1,0 +1,149 @@
+{
+ "name": "xm_agw",
+ "model": "agw:/dev/shm/last-seen-hack/reid/weights/agw/sysu_awg_p4_n8_lr_0.1_seed_0.t",
+ "load_info": {
+  "ckpt": "/dev/shm/last-seen-hack/reid/weights/agw/sysu_awg_p4_n8_lr_0.1_seed_0.t",
+  "ckpt_sha256": "4219bbb07c5b486c1075b46b9a3638d80afc42ec32187120e1eada07bd1dd5f4",
+  "n_matched": 1025,
+  "n_missing": 0,
+  "n_unexpected": 0,
+  "ckpt_epoch": 26
+ },
+ "eval_xmodal_sha256": "4e91876a9647a3b804e49d6c962f256cce47675b361fefce7a18f569ee04153c",
+ "common_sha256": "0a3eba50c66659874e78762ca495ae47b20ed42f42d987538a3a7e50ad78bb7e",
+ "note": "LLVIP infrared is thermal LWIR, physically different from NIR CCTV; grayscale/NIR proxies and thermal bracket the real case.",
+ "tests": {
+  "llvip_same": {
+   "n_query": 5262,
+   "n_scenes": 7,
+   "rank1": 1.3112884834663627,
+   "mAP": 2.629682719848346,
+   "rank1_ci95_query": [
+    1.0072215887495248,
+    1.6153553781832004
+   ],
+   "mAP_ci95_query": [
+    2.299010568968846,
+    2.966047029802445
+   ],
+   "rank1_ci95_scene_cluster": [
+    0.2058700654921036,
+    2.35175870731082
+   ],
+   "median_rank": 1027.0,
+   "mean_gallery": null
+  },
+  "market_clean_128": {
+   "n_query": 3368,
+   "rank1": 74.55463409423828,
+   "mAP": 48.945796966552734,
+   "modal": 1,
+   "rank1_ci95_query": [
+    73.09976196289062,
+    76.06888580322266
+   ],
+   "mAP_ci95_query": [
+    47.98609924316406,
+    49.95832443237305
+   ]
+  },
+  "market_clean_64": {
+   "n_query": 3368,
+   "rank1": 74.49524688720703,
+   "mAP": 46.51579284667969,
+   "modal": 1,
+   "rank1_ci95_query": [
+    73.07007598876953,
+    75.95085906982422
+   ],
+   "mAP_ci95_query": [
+    45.61707305908203,
+    47.48493576049805
+   ]
+  },
+  "market_gray_128": {
+   "n_query": 3368,
+   "rank1": 30.344417572021484,
+   "mAP": 14.088587760925293,
+   "modal": 2,
+   "rank1_ci95_query": [
+    28.88880729675293,
+    31.88835906982422
+   ],
+   "mAP_ci95_query": [
+    13.50978946685791,
+    14.703020095825195
+   ]
+  },
+  "market_gray_64": {
+   "n_query": 3368,
+   "rank1": 28.176959991455078,
+   "mAP": 12.871879577636719,
+   "modal": 2,
+   "rank1_ci95_query": [
+    26.662708282470703,
+    29.661521911621094
+   ],
+   "mAP_ci95_query": [
+    12.301447868347168,
+    13.451621055603027
+   ]
+  },
+  "market_nir_proxy_128": {
+   "n_query": 3368,
+   "rank1": 31.47268295288086,
+   "mAP": 14.875614166259766,
+   "modal": 2,
+   "rank1_ci95_query": [
+    29.928741455078125,
+    33.07600784301758
+   ],
+   "mAP_ci95_query": [
+    14.28093433380127,
+    15.52527141571045
+   ]
+  },
+  "market_nir_proxy_64": {
+   "n_query": 3368,
+   "rank1": 30.136579513549805,
+   "mAP": 13.427385330200195,
+   "modal": 2,
+   "rank1_ci95_query": [
+    28.59263801574707,
+    31.739906311035156
+   ],
+   "mAP_ci95_query": [
+    12.869906425476074,
+    14.017045974731445
+   ]
+  },
+  "market_dim_nir_64": {
+   "n_query": 3368,
+   "rank1": 7.155582427978516,
+   "mAP": 2.8898539543151855,
+   "modal": 2,
+   "rank1_ci95_query": [
+    6.324227809906006,
+    8.046319007873535
+   ],
+   "mAP_ci95_query": [
+    2.68992018699646,
+    3.1014044284820557
+   ]
+  },
+  "market_dim_gray_64": {
+   "n_query": 3368,
+   "rank1": 8.818289756774902,
+   "mAP": 3.3460755348205566,
+   "modal": 2,
+   "rank1_ci95_query": [
+    7.897861957550049,
+    9.769150733947754
+   ],
+   "mAP_ci95_query": [
+    3.100506544113159,
+    3.5962178707122803
+   ]
+  }
+ }
+}

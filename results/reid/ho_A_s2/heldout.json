@@ -1,0 +1,54 @@
+{
+ "name": "ho_A_s2",
+ "ckpt": "/dev/shm/last-seen-hack/reid/ckpt/A_s2/final.pth",
+ "ckpt_sha256": "162c63aa04b04f57426072c6ccb7443f006da87571c74920329d4628248677e2",
+ "eval_heldout_sha256": "5715c2c80e0c6a0dd5110638c0465bf821cc5c8f2df9c30ff328c5a67dc5402f",
+ "label": "POST-HOC (PLAN Revision 3)",
+ "cells": {
+  "heldout_sodium_48": {
+   "mAP": 3.641982078552246,
+   "rank1": 7.0961995124816895,
+   "gallery_mean_luma": 0.09418601542711258
+  },
+  "heldout_sodium_64": {
+   "mAP": 8.165922164916992,
+   "rank1": 15.469120025634766,
+   "gallery_mean_luma": 0.09423025697469711
+  },
+  "heldout_sodium_128": {
+   "mAP": 30.13654899597168,
+   "rank1": 50.20783996582031,
+   "gallery_mean_luma": 0.09431765228509903
+  },
+  "heldout_ir_illum_48": {
+   "mAP": 0.9102224111557007,
+   "rank1": 1.692399024963379,
+   "gallery_mean_luma": 0.38603949546813965
+  },
+  "heldout_ir_illum_64": {
+   "mAP": 1.8400477170944214,
+   "rank1": 4.038004398345947,
+   "gallery_mean_luma": 0.38606297969818115
+  },
+  "heldout_ir_illum_128": {
+   "mAP": 9.216869354248047,
+   "rank1": 17.13182830810547,
+   "gallery_mean_luma": 0.3860263228416443
+  },
+  "heldout_dim_gain_48": {
+   "mAP": 32.72231674194336,
+   "rank1": 54.572444915771484,
+   "gallery_mean_luma": 0.11954455822706223
+  },
+  "heldout_dim_gain_64": {
+   "mAP": 44.55497741699219,
+   "rank1": 65.70664978027344,
+   "gallery_mean_luma": 0.121950164437294
+  },
+  "heldout_dim_gain_128": {
+   "mAP": 59.32587432861328,
+   "rank1": 78.5035629272461,
+   "gallery_mean_luma": 0.12375792860984802
+  }
+ }
+}

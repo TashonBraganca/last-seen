@@ -1,0 +1,38 @@
+{
+  "clip_reid": {
+    "sha256": "9974ef57c418e8c88e59581f66f3f53fbe02f879311f7438009f84fd150b1c63",
+    "source": "https://github.com/Syliz517/CLIP-ReID",
+    "file": "../reid/weights/MSMT17_clipreid_ViT-B-16_60.pth",
+    "trained_on": "OpenAI CLIP pretraining, then MSMT17 train"
+  },
+  "personvit_s": {
+    "sha256": "a0189f94e9ba0ad658d06d03a15a8ce01256e5410b9511bb73140a23ba2c5de3",
+    "source": "https://huggingface.co/maennyn/personvit-reid-msmt17-vit-s/resolve/374f4e2/model.safetensors",
+    "file": "weights/personvit_small.safetensors",
+    "trained_on": "LUPerson masked-image pretraining, then MSMT17 train; exported by maennyn"
+  },
+  "solider_s": {
+    "sha256": "5d65814904b9c8110d7e199947f366306432f2a87845e561692dbde875fb3836",
+    "source": "https://drive.google.com/file/d/1C-aIZdFyjFsZX4W4feG-Ex39RU2Qvu3b/view",
+    "file": "weights/solider_small.pth",
+    "trained_on": "LUPerson SOLIDER pretraining, then MSMT17 train"
+  },
+  "transreid_ssl_s": {
+    "sha256": "fde61defd5e3264500621fe4dc703a8392e7d88a21bd1e61793d6a79bac63fc4",
+    "source": "https://drive.google.com/file/d/1taqdhKGunBTGLTXve17UH_zfzzMjMqBb/view",
+    "file": "weights/transreid_ssl_small.pth",
+    "trained_on": "LUPerson DINO / ICS pretraining, then MSMT17 train"
+  },
+  "clip_vit_b16": {
+    "sha256": "5806e77cd80f8b59890b7e101eabd078d9fb84e6937f9e85e4ecb61988df416f",
+    "source": "https://github.com/openai/CLIP",
+    "file": "../reid/weights/ViT-B-16.pt",
+    "trained_on": "OpenAI web image-text pretraining"
+  },
+  "siglip2_base": {
+    "sha256": "612923381c76ec5a9bed335d1c48827e3f2e506ac31b044b63b2031fadee6a0b",
+    "source": "https://huggingface.co/google/siglip2-base-patch16-224/resolve/main/model.safetensors",
+    "file": "weights/siglip2/model.safetensors",
+    "trained_on": "Google multilingual web image-text pretraining"
+  }
+}

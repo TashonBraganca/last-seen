@@ -1,0 +1,43 @@
+# Local dependencies and bytecode
+.venv/
+venv/
+node_modules/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local data, model files, and run outputs
+/artifacts/
+/datasets/
+/weights/
+/checkpoints/
+/thumbs/
+/data/corridor-osm.json
+/contracts/frame_card.json
+/results/search/held*.json
+*.pth
+*.pt
+*.safetensors
+*.ckpt
+*.onnx
+*.npz
+*.npy
+*.sqlite*
+*.db
+*.db-shm
+*.db-wal
+*.log
+*.tmp
+*.swp
+.DS_Store
+
+# Local credentials
+.env
+.env.*
+.envrc
+*.pem
+*.key
+credentials.json
+secrets.json

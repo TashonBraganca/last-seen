@@ -1,0 +1,130 @@
+{
+  "modality": "infrared",
+  "resolution": 704,
+  "epochs_planned": 5,
+  "epochs_completed": 4,
+  "shortened": true,
+  "best_epoch": 4,
+  "best_val": {
+    "n_images": 1944,
+    "n_gt": 4099,
+    "n_tp": 3686,
+    "n_fp": 139,
+    "recall": 0.8992,
+    "precision": 0.9637,
+    "f1": 0.9303,
+    "fp_per_image": 0.0715,
+    "val_sec": 44.6
+  },
+  "frozen_threshold": 0.55,
+  "batch_size": 4,
+  "grad_accum": 4,
+  "effective_batch": 16,
+  "lr": 0.0001,
+  "lr_encoder": 2e-05,
+  "weight_decay": 0.0001,
+  "seed": 42,
+  "init_info": {
+    "weights_path": "/dev/shm/last-seen-hack/detect/weights/rf-detr-large-2026.pth",
+    "weights_sha256": "0f4e20e19a99c0f8a62b5685f57f6c8b5c371c59081feda6752a0561a79ccf38",
+    "loaded_keys": 509,
+    "missing_keys": [
+      "_kp_active_mask"
+    ],
+    "unexpected_keys": [],
+    "resolution": 704,
+    "gradient_checkpointing": false
+  },
+  "peak_gpu_mb": 4231.0,
+  "total_wall_sec": 5392.8,
+  "history": [
+    {
+      "epoch": 0,
+      "train_loss": null,
+      "val": {
+        "n_images": 1944,
+        "n_gt": 4099,
+        "n_tp": 624,
+        "n_fp": 12,
+        "recall": 0.1522,
+        "precision": 0.9811,
+        "f1": 0.2636,
+        "fp_per_image": 0.0062,
+        "val_sec": 46.0
+      },
+      "epoch_sec": 0.0,
+      "peak_gpu_mb": 786.4
+    },
+    {
+      "epoch": 1,
+      "train_loss": 5.88345,
+      "val": {
+        "n_images": 1944,
+        "n_gt": 4099,
+        "n_tp": 3141,
+        "n_fp": 78,
+        "recall": 0.7663,
+        "precision": 0.9758,
+        "f1": 0.8584,
+        "fp_per_image": 0.0401,
+        "val_sec": 48.8
+      },
+      "epoch_sec": 1451.5,
+      "peak_gpu_mb": 4231.0
+    },
+    {
+      "epoch": 2,
+      "train_loss": 5.48073,
+      "val": {
+        "n_images": 1944,
+        "n_gt": 4099,
+        "n_tp": 3681,
+        "n_fp": 536,
+        "recall": 0.898,
+        "precision": 0.8729,
+        "f1": 0.8853,
+        "fp_per_image": 0.2757,
+        "val_sec": 48.3
+      },
+      "epoch_sec": 1370.7,
+      "peak_gpu_mb": 4231.0
+    },
+    {
+      "epoch": 3,
+      "train_loss": 5.16911,
+      "val": {
+        "n_images": 1944,
+        "n_gt": 4099,
+        "n_tp": 3569,
+        "n_fp": 109,
+        "recall": 0.8707,
+        "precision": 0.9704,
+        "f1": 0.9178,
+        "fp_per_image": 0.0561,
+        "val_sec": 52.5
+      },
+      "epoch_sec": 1428.6,
+      "peak_gpu_mb": 4231.0
+    },
+    {
+      "epoch": 4,
+      "train_loss": 4.92862,
+      "val": {
+        "n_images": 1944,
+        "n_gt": 4099,
+        "n_tp": 3686,
+        "n_fp": 139,
+        "recall": 0.8992,
+        "precision": 0.9637,
+        "f1": 0.9303,
+        "fp_per_image": 0.0715,
+        "val_sec": 44.6
+      },
+      "epoch_sec": 945.6,
+      "peak_gpu_mb": 4231.0
+    }
+  ],
+  "checkpoint_path": "/dev/shm/last-seen-hack/detect/checkpoints/rfdetr_large_ft_ir_best.pth",
+  "checkpoint_sha256": "d0ec356f1497f98ed554dda34ae2bd6454ff312842b4088b34132723a6875db4",
+  "checkpoint_bytes": 135909910
+}

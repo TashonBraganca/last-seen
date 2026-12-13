@@ -1,0 +1,387 @@
+{
+  "placeholder": false,
+  "source": "Measured on LLVIP test (3,463 paired 1280x1024 images across 7 disjoint sequences, 8,302 person boxes) with RF-DETR Large (704x704), IoU 0.5, frozen threshold 0.55 (chosen on LLVIP train_val). night_colour=zero-shot COCO LLVIP visible; infrared=zero-shot COCO LLVIP infrared. Primary ci95 is sequence-cluster bootstrap (7 sequences); ci95_image_level also provided. day and dusk are ASSUMPTIONS (LLVIP has no full daytime set; see seq26_day_vs_night for same-camera reference).",
+  "eval_script_sha256": "a16866034fb4151ef6107dbcb37bcbaaba0d3be52eab6558822cfa792e8669c7",
+  "input_resolution_px": 704,
+  "frozen_threshold": 0.55,
+  "height_bins_px": [
+    0,
+    32,
+    48,
+    64,
+    96,
+    128,
+    10000
+  ],
+  "regimes": [
+    "day",
+    "dusk",
+    "night_colour",
+    "infrared"
+  ],
+  "p_detect": {
+    "day": [
+      0.3,
+      0.6,
+      0.8,
+      0.9,
+      0.92,
+      0.95
+    ],
+    "dusk": [
+      0.15,
+      0.3,
+      0.4781,
+      0.6415,
+      0.7514,
+      0.8232
+    ],
+    "night_colour": [
+      0.0,
+      0.0,
+      0.1562,
+      0.3829,
+      0.5828,
+      0.6963
+    ],
+    "infrared": [
+      0.0,
+      0.0179,
+      0.1094,
+      0.2883,
+      0.3709,
+      0.5958
+    ]
+  },
+  "p_detect_zeroshot": {
+    "night_colour": [
+      0.0,
+      0.0,
+      0.1562,
+      0.3829,
+      0.5828,
+      0.6963
+    ],
+    "infrared": [
+      0.0,
+      0.0179,
+      0.1094,
+      0.2883,
+      0.3709,
+      0.5958
+    ]
+  },
+  "n": {
+    "day": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "dusk": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "night_colour": [
+      3,
+      56,
+      64,
+      222,
+      302,
+      7655
+    ],
+    "infrared": [
+      3,
+      56,
+      64,
+      222,
+      302,
+      7655
+    ]
+  },
+  "ci95": {
+    "day": [
+      [
+        null,
+        null
+      ],
+      [
+        null,
+        null
+      ],
+      [
+        null,
+        null
+      ],
+      [
+        null,
+        null
+      ],
+      [
+        null,
+        null
+      ],
+      [
+        null,
+        null
+      ]
+    ],
+    "dusk": [
+      [
+        null,
+        null
+      ],
+      [
+        null,
+        null
+      ],
+      [
+        null,
+        null
+      ],
+      [
+        null,
+        null
+      ],
+      [
+        null,
+        null
+      ],
+      [
+        null,
+        null
+      ]
+    ],
+    "night_colour": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0455,
+        0.2708
+      ],
+      [
+        0.2704,
+        0.4402
+      ],
+      [
+        0.4545,
+        0.6656
+      ],
+      [
+        0.5789,
+        0.7802
+      ]
+    ],
+    "infrared": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.125
+      ],
+      [
+        0.026,
+        0.1974
+      ],
+      [
+        0.2073,
+        0.3828
+      ],
+      [
+        0.2671,
+        0.4758
+      ],
+      [
+        0.5117,
+        0.6684
+      ]
+    ]
+  },
+  "ci95_image_level": {
+    "night_colour": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0678,
+        0.2609
+      ],
+      [
+        0.3156,
+        0.4481
+      ],
+      [
+        0.5256,
+        0.64
+      ],
+      [
+        0.684,
+        0.7086
+      ]
+    ],
+    "infrared": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.058
+      ],
+      [
+        0.0333,
+        0.2024
+      ],
+      [
+        0.2283,
+        0.3511
+      ],
+      [
+        0.3139,
+        0.4328
+      ],
+      [
+        0.581,
+        0.6101
+      ]
+    ],
+    "night_colour_zeroshot": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0678,
+        0.2609
+      ],
+      [
+        0.3156,
+        0.4481
+      ],
+      [
+        0.5256,
+        0.64
+      ],
+      [
+        0.684,
+        0.7086
+      ]
+    ],
+    "infrared_zeroshot": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.058
+      ],
+      [
+        0.0333,
+        0.2024
+      ],
+      [
+        0.2283,
+        0.3511
+      ],
+      [
+        0.3139,
+        0.4328
+      ],
+      [
+        0.581,
+        0.6101
+      ]
+    ]
+  },
+  "ci95_zeroshot_seq_cluster": {
+    "night_colour": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0455,
+        0.2708
+      ],
+      [
+        0.2704,
+        0.4402
+      ],
+      [
+        0.4545,
+        0.6656
+      ],
+      [
+        0.5789,
+        0.7802
+      ]
+    ],
+    "infrared": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.125
+      ],
+      [
+        0.026,
+        0.1974
+      ],
+      [
+        0.2073,
+        0.3828
+      ],
+      [
+        0.2671,
+        0.4758
+      ],
+      [
+        0.5117,
+        0.6684
+      ]
+    ]
+  },
+  "fp_per_image": {
+    "night_colour": 0.067,
+    "infrared": 0.0323,
+    "night_colour_zeroshot": 0.067,
+    "infrared_zeroshot": 0.0323
+  },
+  "assumptions": {
+    "day": "ASSUMPTION (unmeasured across height bins; spec P2 reference 0.90 for >64px; see seq26_day_vs_night.json for single-camera daylight frames in LLVIP seq 26).",
+    "dusk": "ASSUMPTION (linear midpoint between assumed day and measured night_colour; no labelled dusk set).",
+    "tiny_n_bin_lt32": "LLVIP test has only n=3 person boxes with height <32px; rate in bin 0 (<32px) is statistically unreliable and flagged tiny_n.",
+    "small_box_edge_truncation": "Visual inspection of LLVIP overlays confirms many <64px boxes are frame-edge-truncated pedestrians rather than distant full-body children.",
+    "cluster_bootstrap": "Frames within each LLVIP sequence are consecutive video frames, so primary ci95 resamples the 7 test sequences (wider, honest intervals)."
+  }
+}

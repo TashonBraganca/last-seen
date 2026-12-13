@@ -1,0 +1,2 @@
+# Preserve the bytes of measured tables, map extracts, and locked source files.
+* -text whitespace=cr-at-eol,-blank-at-eof

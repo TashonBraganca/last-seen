@@ -1,0 +1,86 @@
+{
+ "bounding_box_train": {
+  "n_images": 12936,
+  "n_ids": 751,
+  "img_shape": [
+   12936,
+   128,
+   64,
+   3
+  ],
+  "pil_sizes": {
+   "(64, 128)": 12936
+  },
+  "n_junk_minus1": 0,
+  "n_distractor_0": 0,
+  "cams": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "mean_pixel": 100.91090267246665
+ },
+ "query": {
+  "n_images": 3368,
+  "n_ids": 750,
+  "img_shape": [
+   3368,
+   128,
+   64,
+   3
+  ],
+  "pil_sizes": {
+   "(64, 128)": 3368
+  },
+  "n_junk_minus1": 0,
+  "n_distractor_0": 0,
+  "cams": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "mean_pixel": 100.54540375311603
+ },
+ "bounding_box_test": {
+  "n_images": 19732,
+  "n_ids": 752,
+  "img_shape": [
+   19732,
+   128,
+   64,
+   3
+  ],
+  "pil_sizes": {
+   "(64, 128)": 19732
+  },
+  "n_junk_minus1": 3819,
+  "n_distractor_0": 2798,
+  "cams": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "mean_pixel": 101.35436387097194
+ },
+ "overlap": {
+  "train_ids": 751,
+  "test_ids_excl_junk_distractor": 750,
+  "train_ids_intersect_test_ids": 0,
+  "fit_ids": 651,
+  "val_ids": 100,
+  "fit_intersect_val": 0,
+  "md5_train_unique": 12936,
+  "md5_test_unique": 23100,
+  "md5_train_intersect_test": 0,
+  "md5_query_intersect_gallery": 0
+ }
+}

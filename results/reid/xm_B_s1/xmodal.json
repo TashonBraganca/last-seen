@@ -1,0 +1,39 @@
+{
+ "name": "xm_B_s1",
+ "model": "clipreid:/dev/shm/last-seen-hack/reid/ckpt/B_s1/final.pth",
+ "load_info": {
+  "ckpt": "/dev/shm/last-seen-hack/reid/ckpt/B_s1/final.pth",
+  "ckpt_sha256": "a8436ce568b8e0a81eefacc7aedc8c20b6cc6bc5b49f272b868aeeb6b6444c94",
+  "n_matched": 162,
+  "n_missing": 0,
+  "missing": [],
+  "shape_mismatch": [],
+  "n_unexpected": 0,
+  "unexpected_prefixes": []
+ },
+ "eval_xmodal_sha256": "efef60c7a73129a68b4fc1fb3d78052b12f592b62649c47a460d47cce7076c23",
+ "common_sha256": "0a3eba50c66659874e78762ca495ae47b20ed42f42d987538a3a7e50ad78bb7e",
+ "note": "LLVIP infrared is thermal LWIR, physically different from NIR CCTV; grayscale/NIR proxies and thermal bracket the real case.",
+ "tests": {
+  "llvip_same": {
+   "n_query": 5262,
+   "n_scenes": 7,
+   "rank1": 0.3040668947168377,
+   "mAP": 0.8681109563072862,
+   "rank1_ci95_query": [
+    0.15203344735841884,
+    0.4751045229950589
+   ],
+   "mAP_ci95_query": [
+    0.7002298466691417,
+    1.0492203350240235
+   ],
+   "rank1_ci95_scene_cluster": [
+    0.04417936823503424,
+    0.6865401987353207
+   ],
+   "median_rank": 1360.0,
+   "mean_gallery": null
+  }
+ }
+}

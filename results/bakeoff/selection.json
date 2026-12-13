@@ -1,0 +1,79 @@
+{
+  "eval_sha256": "3a0f96b5e45664438e0617b7e23d31d9a1e4552c0d6482855bb39c199851ecda",
+  "plan_sha256": "29e6b3691e8c4725c4a52ed7849785db3a2171b64280fb1422665b4f0d91a4c2",
+  "plan_lock_sha256": "74f7e29fb19704eac83965a378d0cb2f8ceb4b638fe1d429127db60d92445dcb",
+  "reference_transform_sha256": "0a3eba50c66659874e78762ca495ae47b20ed42f42d987538a3a7e50ad78bb7e",
+  "candidates": [
+    "solider_s",
+    "personvit_s",
+    "transreid_ssl_s",
+    "clip_reid"
+  ],
+  "primary_model": "solider_s",
+  "runner_up": "personvit_s",
+  "validation_cells": [
+    "gray_48",
+    "gray_64",
+    "dim_gray_48",
+    "dim_gray_64"
+  ],
+  "model_validation_mean_mAP": {
+    "clip_reid": 23.682417392730713,
+    "personvit_s": 27.225583791732788,
+    "solider_s": 41.92603588104248,
+    "transreid_ssl_s": 23.96265482902527
+  },
+  "model_validation_cell_mAP": {
+    "clip_reid": {
+      "gray_48": 28.994915008544922,
+      "gray_64": 37.552677154541016,
+      "dim_gray_48": 11.651416778564453,
+      "dim_gray_64": 16.53066062927246
+    },
+    "personvit_s": {
+      "gray_48": 45.59819412231445,
+      "gray_64": 51.41209411621094,
+      "dim_gray_48": 5.5658111572265625,
+      "dim_gray_64": 6.326235771179199
+    },
+    "solider_s": {
+      "gray_48": 51.847412109375,
+      "gray_64": 60.58905029296875,
+      "dim_gray_48": 24.249229431152344,
+      "dim_gray_64": 31.018451690673828
+    },
+    "transreid_ssl_s": {
+      "gray_48": 30.67420768737793,
+      "gray_64": 35.23611068725586,
+      "dim_gray_48": 12.861052513122559,
+      "dim_gray_64": 17.079248428344727
+    }
+  },
+  "validation_results_sha256": {
+    "clip_reid": "c43622267048214c57f56ad92655e0d152113ddab8510bd62438bf2557a3b157",
+    "personvit_s": "fb8ceb3fa7e10283f54e7f5c68ac37d5d9ac9e139c8ce2fddeeb447b8d9d8cbe",
+    "solider_s": "e8b04020f2187c63680948d5cbabba2b10f76fb933dc412f7ef6cdf4d7436135",
+    "transreid_ssl_s": "99b0d5138692d6809f50e2c47e448c883d8dc3384e9a512fecd4b7903598a022"
+  },
+  "rerank": {
+    "k1": 20,
+    "k2": 6,
+    "original_weight": 0.6
+  },
+  "rerank_validation_mAP": {
+    "(20, 6, 0.3)": 48.60319495201111,
+    "(20, 6, 0.6)": 48.91541674733162,
+    "(30, 6, 0.3)": 47.60175794363022,
+    "(30, 6, 0.6)": 48.41392785310745
+  },
+  "expansion": {
+    "top_k": 20,
+    "confirmed_weight": 0.75
+  },
+  "expansion_validation_gain_mAP": {
+    "0.25": 9.027813374996185,
+    "0.5": 16.931860521435738,
+    "0.75": 21.302537620067596
+  },
+  "peak_gpu_bytes": 16325120
+}

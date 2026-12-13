@@ -1,0 +1,54 @@
+{
+ "name": "ho_base",
+ "ckpt": "/dev/shm/last-seen-hack/reid/weights/MSMT17_clipreid_ViT-B-16_60.pth",
+ "ckpt_sha256": "9974ef57c418e8c88e59581f66f3f53fbe02f879311f7438009f84fd150b1c63",
+ "eval_heldout_sha256": "5715c2c80e0c6a0dd5110638c0465bf821cc5c8f2df9c30ff328c5a67dc5402f",
+ "label": "POST-HOC (PLAN Revision 3)",
+ "cells": {
+  "heldout_sodium_48": {
+   "mAP": 0.8903379440307617,
+   "rank1": 1.8408551216125488,
+   "gallery_mean_luma": 0.09418601542711258
+  },
+  "heldout_sodium_64": {
+   "mAP": 1.7697254419326782,
+   "rank1": 3.8301661014556885,
+   "gallery_mean_luma": 0.09423025697469711
+  },
+  "heldout_sodium_128": {
+   "mAP": 13.578822135925293,
+   "rank1": 31.205463409423828,
+   "gallery_mean_luma": 0.09431765228509903
+  },
+  "heldout_ir_illum_48": {
+   "mAP": 0.49331820011138916,
+   "rank1": 0.8313539624214172,
+   "gallery_mean_luma": 0.38603949546813965
+  },
+  "heldout_ir_illum_64": {
+   "mAP": 1.0906329154968262,
+   "rank1": 2.2268409729003906,
+   "gallery_mean_luma": 0.38606297969818115
+  },
+  "heldout_ir_illum_128": {
+   "mAP": 6.447479248046875,
+   "rank1": 14.548693656921387,
+   "gallery_mean_luma": 0.3860263228416443
+  },
+  "heldout_dim_gain_48": {
+   "mAP": 14.01841926574707,
+   "rank1": 31.324228286743164,
+   "gallery_mean_luma": 0.11954455822706223
+  },
+  "heldout_dim_gain_64": {
+   "mAP": 21.86339569091797,
+   "rank1": 45.30878829956055,
+   "gallery_mean_luma": 0.121950164437294
+  },
+  "heldout_dim_gain_128": {
+   "mAP": 32.1087646484375,
+   "rank1": 57.660335540771484,
+   "gallery_mean_luma": 0.12375792860984802
+  }
+ }
+}

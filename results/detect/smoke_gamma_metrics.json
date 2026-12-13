@@ -1,0 +1,132 @@
+{
+  "eval_script_path": "/dev/shm/last-seen-hack/detect/work/scripts/eval_detect.py",
+  "eval_script_sha256": "a16866034fb4151ef6107dbcb37bcbaaba0d3be52eab6558822cfa792e8669c7",
+  "timestamp_utc": "2026-12-12T21:19:54Z",
+  "model": {
+    "weights_path": "/dev/shm/last-seen-hack/detect/weights/rf-detr-large-2026.pth",
+    "weights_sha256": "0f4e20e19a99c0f8a62b5685f57f6c8b5c371c59081feda6752a0561a79ccf38",
+    "loaded_keys": 509,
+    "missing_keys": [
+      "_kp_active_mask"
+    ],
+    "unexpected_keys": [],
+    "input_resolution": 704,
+    "model_size": "large",
+    "num_params": 33933218
+  },
+  "modality": "visible",
+  "split": "train_val",
+  "brightening": "gamma05",
+  "mode": "whole",
+  "threshold": 0.35,
+  "iou_threshold": 0.5,
+  "n_boot": 200,
+  "wall_time_sec": 4.74,
+  "ms_per_image": 296.19,
+  "peak_gpu_mb": 468.0,
+  "mean_pixel_before": 66.952,
+  "mean_pixel_after": 115.549,
+  "metrics_all": {
+    "n_images": 16,
+    "n_gt_boxes": 35,
+    "n_fp_total": 4,
+    "fp_per_image": 0.25,
+    "fp_per_image_ci95": [
+      0.0625,
+      0.4391
+    ],
+    "bins": {
+      "<32": {
+        "n_boxes": 0,
+        "n_matched": 0,
+        "recall": null,
+        "ci95": [
+          null,
+          null
+        ],
+        "tiny_n_flag": true
+      },
+      "32-48": {
+        "n_boxes": 0,
+        "n_matched": 0,
+        "recall": null,
+        "ci95": [
+          null,
+          null
+        ],
+        "tiny_n_flag": true
+      },
+      "48-64": {
+        "n_boxes": 0,
+        "n_matched": 0,
+        "recall": null,
+        "ci95": [
+          null,
+          null
+        ],
+        "tiny_n_flag": true
+      },
+      "64-96": {
+        "n_boxes": 0,
+        "n_matched": 0,
+        "recall": null,
+        "ci95": [
+          null,
+          null
+        ],
+        "tiny_n_flag": true
+      },
+      "96-128": {
+        "n_boxes": 3,
+        "n_matched": 1,
+        "recall": 0.3333,
+        "ci95": [
+          0.0,
+          1.0
+        ],
+        "tiny_n_flag": true
+      },
+      ">128": {
+        "n_boxes": 32,
+        "n_matched": 22,
+        "recall": 0.6875,
+        "ci95": [
+          0.5516,
+          0.8217
+        ],
+        "tiny_n_flag": false
+      },
+      "small_<64": {
+        "n_boxes": 0,
+        "n_matched": 0,
+        "recall": null,
+        "ci95": [
+          null,
+          null
+        ],
+        "tiny_n_flag": true
+      },
+      "mid_64_128": {
+        "n_boxes": 3,
+        "n_matched": 1,
+        "recall": 0.3333,
+        "ci95": [
+          0.0,
+          1.0
+        ],
+        "tiny_n_flag": true
+      },
+      "overall": {
+        "n_boxes": 35,
+        "n_matched": 23,
+        "recall": 0.6571,
+        "ci95": [
+          0.4997,
+          0.7883
+        ],
+        "tiny_n_flag": false
+      }
+    }
+  },
+  "metrics_unseen_phash_gt6": null
+}

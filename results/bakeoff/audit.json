@@ -1,0 +1,2785 @@
+{
+  "eval_sha256": "3a0f96b5e45664438e0617b7e23d31d9a1e4552c0d6482855bb39c199851ecda",
+  "plan_lock_sha256": "74f7e29fb19704eac83965a378d0cb2f8ceb4b638fe1d429127db60d92445dcb",
+  "gate_passed": true,
+  "verified_per_query_rows": {
+    "solider_s": {
+      "rows": 67360,
+      "max_abs_diff_f64_pp": 6.27893164875104e-05,
+      "max_abs_diff_f32_pp": 6.914138793945312e-05
+    },
+    "personvit_s": {
+      "rows": 67360,
+      "max_abs_diff_f64_pp": 5.7024801442651096e-05,
+      "max_abs_diff_f32_pp": 5.2928924560546875e-05
+    },
+    "transreid_ssl_s": {
+      "rows": 67360,
+      "max_abs_diff_f64_pp": 7.236261783560849e-05,
+      "max_abs_diff_f32_pp": 7.319450378417969e-05
+    },
+    "clip_reid": {
+      "rows": 67360,
+      "max_abs_diff_f64_pp": 5.266965163741588e-05,
+      "max_abs_diff_f32_pp": 4.9591064453125e-05
+    },
+    "techniques": {
+      "rows": 377216,
+      "max_abs_diff_f64_pp": 0.00012119324455284186,
+      "max_abs_diff_f32_pp": 0.00012803077697753906
+    }
+  },
+  "colour_age_agreement": {
+    "clip_vit_b16": {
+      "max_abs_diff_vs_original_pp": 0.0
+    },
+    "siglip2_base": {
+      "max_abs_diff_vs_original_pp": 0.0
+    }
+  },
+  "table_rows": {
+    "bakeoff": 480,
+    "paired_models": 720,
+    "techniques": 672,
+    "clothing_colour": 80,
+    "clothing_colour_age": 480
+  },
+  "peak_gpu_bytes_by_run": {
+    "baseline_gate": 440793600,
+    "selection": 16325120,
+    "validation_solider_s": 523464704,
+    "solider_s": 542339072,
+    "validation_personvit_s": 225496576,
+    "personvit_s": 230573056,
+    "validation_transreid_ssl_s": 431116288,
+    "transreid_ssl_s": 412143616,
+    "validation_clip_reid": 472349184,
+    "clip_reid": 465959424,
+    "techniques": 188806656,
+    "clip_vit_b16": 645090304,
+    "colour_age_clip_vit_b16": 645090304,
+    "siglip2_base": 603250176,
+    "colour_age_siglip2_base": 603250176
+  },
+  "maximum_allocated_gpu_bytes": 645090304,
+  "gain_over_20pp": [
+    {
+      "cell": "clean_32",
+      "method": "multi_query",
+      "age": "young",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 22.22222328186035,
+      "n_ids": 2
+    },
+    {
+      "cell": "clean_32",
+      "method": "k_reciprocal",
+      "age": "young",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 33.333335876464844,
+      "n_ids": 2
+    },
+    {
+      "cell": "clean_32",
+      "method": "k_reciprocal",
+      "age": "young",
+      "scope": "paired_gain",
+      "metric": "mAP",
+      "gain_pp": 29.89789581298828,
+      "n_ids": 2
+    },
+    {
+      "cell": "clean_48",
+      "method": "multi_query",
+      "age": "young",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 33.333335876464844,
+      "n_ids": 2
+    },
+    {
+      "cell": "clean_48",
+      "method": "k_reciprocal",
+      "age": "young",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 33.333335876464844,
+      "n_ids": 2
+    },
+    {
+      "cell": "clean_48",
+      "method": "k_reciprocal",
+      "age": "young",
+      "scope": "paired_gain",
+      "metric": "mAP",
+      "gain_pp": 43.908058166503906,
+      "n_ids": 2
+    },
+    {
+      "cell": "clean_64",
+      "method": "multi_query",
+      "age": "young",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 22.22222328186035,
+      "n_ids": 2
+    },
+    {
+      "cell": "clean_64",
+      "method": "k_reciprocal",
+      "age": "young",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 22.22222328186035,
+      "n_ids": 2
+    },
+    {
+      "cell": "clean_64",
+      "method": "k_reciprocal",
+      "age": "young",
+      "scope": "paired_gain",
+      "metric": "mAP",
+      "gain_pp": 38.7929801940918,
+      "n_ids": 2
+    },
+    {
+      "cell": "clean_64",
+      "method": "k_reciprocal",
+      "age": "old",
+      "scope": "paired_gain",
+      "metric": "mAP",
+      "gain_pp": 20.716474533081055,
+      "n_ids": 5
+    },
+    {
+      "cell": "clean_128",
+      "method": "k_reciprocal",
+      "age": "young",
+      "scope": "paired_gain",
+      "metric": "mAP",
+      "gain_pp": 28.578102111816406,
+      "n_ids": 2
+    },
+    {
+      "cell": "clean_128",
+      "method": "k_reciprocal",
+      "age": "old",
+      "scope": "paired_gain",
+      "metric": "mAP",
+      "gain_pp": 20.67347526550293,
+      "n_ids": 5
+    },
+    {
+      "cell": "dim_32",
+      "method": "k_reciprocal",
+      "age": "young",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 22.22222328186035,
+      "n_ids": 2
+    },
+    {
+      "cell": "dim_32",
+      "method": "confirmed_expansion",
+      "age": "all",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 26.716196060180664,
+      "n_ids": 750
+    },
+    {
+      "cell": "dim_32",
+      "method": "confirmed_expansion",
+      "age": "all",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 41.98972702026367,
+      "n_ids": 611
+    },
+    {
+      "cell": "dim_32",
+      "method": "confirmed_expansion",
+      "age": "young",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 44.4444465637207,
+      "n_ids": 2
+    },
+    {
+      "cell": "dim_32",
+      "method": "confirmed_expansion",
+      "age": "young",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 100.0,
+      "n_ids": 2
+    },
+    {
+      "cell": "dim_32",
+      "method": "confirmed_expansion",
+      "age": "teenager",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 27.056798934936523,
+      "n_ids": 640
+    },
+    {
+      "cell": "dim_32",
+      "method": "confirmed_expansion",
+      "age": "teenager",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 41.71974563598633,
+      "n_ids": 530
+    },
+    {
+      "cell": "dim_32",
+      "method": "confirmed_expansion",
+      "age": "adult",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 23.474178314208984,
+      "n_ids": 103
+    },
+    {
+      "cell": "dim_32",
+      "method": "confirmed_expansion",
+      "age": "adult",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 41.84100341796875,
+      "n_ids": 76
+    },
+    {
+      "cell": "dim_32",
+      "method": "confirmed_expansion",
+      "age": "old",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 36.0,
+      "n_ids": 5
+    },
+    {
+      "cell": "dim_32",
+      "method": "confirmed_expansion",
+      "age": "old",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 64.28571319580078,
+      "n_ids": 3
+    },
+    {
+      "cell": "dim_32",
+      "method": "expansion_unseen_camera",
+      "age": "teenager",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 20.74468231201172,
+      "n_ids": 526
+    },
+    {
+      "cell": "dim_48",
+      "method": "confirmed_expansion",
+      "age": "all",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 33.20452117919922,
+      "n_ids": 750
+    },
+    {
+      "cell": "dim_48",
+      "method": "confirmed_expansion",
+      "age": "all",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 43.24428939819336,
+      "n_ids": 672
+    },
+    {
+      "cell": "dim_48",
+      "method": "confirmed_expansion",
+      "age": "young",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 44.4444465637207,
+      "n_ids": 2
+    },
+    {
+      "cell": "dim_48",
+      "method": "confirmed_expansion",
+      "age": "young",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 80.0,
+      "n_ids": 2
+    },
+    {
+      "cell": "dim_48",
+      "method": "confirmed_expansion",
+      "age": "teenager",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 33.40220642089844,
+      "n_ids": 640
+    },
+    {
+      "cell": "dim_48",
+      "method": "confirmed_expansion",
+      "age": "teenager",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 42.939353942871094,
+      "n_ids": 577
+    },
+    {
+      "cell": "dim_48",
+      "method": "confirmed_expansion",
+      "age": "adult",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 31.690141677856445,
+      "n_ids": 103
+    },
+    {
+      "cell": "dim_48",
+      "method": "confirmed_expansion",
+      "age": "adult",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 44.5544548034668,
+      "n_ids": 89
+    },
+    {
+      "cell": "dim_48",
+      "method": "confirmed_expansion",
+      "age": "old",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 32.0,
+      "n_ids": 5
+    },
+    {
+      "cell": "dim_48",
+      "method": "confirmed_expansion",
+      "age": "old",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 50.0,
+      "n_ids": 4
+    },
+    {
+      "cell": "dim_48",
+      "method": "expansion_unseen_camera",
+      "age": "all",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 25.19409942626953,
+      "n_ids": 665
+    },
+    {
+      "cell": "dim_48",
+      "method": "expansion_unseen_camera",
+      "age": "teenager",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 20.52431869506836,
+      "n_ids": 640
+    },
+    {
+      "cell": "dim_48",
+      "method": "expansion_unseen_camera",
+      "age": "teenager",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 26.39751434326172,
+      "n_ids": 572
+    },
+    {
+      "cell": "dim_64",
+      "method": "k_reciprocal",
+      "age": "young",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 55.55555725097656,
+      "n_ids": 2
+    },
+    {
+      "cell": "dim_64",
+      "method": "k_reciprocal",
+      "age": "young",
+      "scope": "paired_gain",
+      "metric": "mAP",
+      "gain_pp": 25.007808685302734,
+      "n_ids": 2
+    },
+    {
+      "cell": "dim_64",
+      "method": "confirmed_expansion",
+      "age": "all",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 32.511146545410156,
+      "n_ids": 750
+    },
+    {
+      "cell": "dim_64",
+      "method": "confirmed_expansion",
+      "age": "all",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 37.607425689697266,
+      "n_ids": 714
+    },
+    {
+      "cell": "dim_64",
+      "method": "confirmed_expansion",
+      "age": "teenager",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 32.18588638305664,
+      "n_ids": 640
+    },
+    {
+      "cell": "dim_64",
+      "method": "confirmed_expansion",
+      "age": "teenager",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 36.78206253051758,
+      "n_ids": 614
+    },
+    {
+      "cell": "dim_64",
+      "method": "confirmed_expansion",
+      "age": "adult",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 35.91549301147461,
+      "n_ids": 103
+    },
+    {
+      "cell": "dim_64",
+      "method": "confirmed_expansion",
+      "age": "adult",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 44.86803436279297,
+      "n_ids": 93
+    },
+    {
+      "cell": "dim_64",
+      "method": "confirmed_expansion",
+      "age": "old",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 24.0,
+      "n_ids": 5
+    },
+    {
+      "cell": "dim_64",
+      "method": "confirmed_expansion",
+      "age": "old",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 30.000001907348633,
+      "n_ids": 5
+    },
+    {
+      "cell": "dim_64",
+      "method": "expansion_unseen_camera",
+      "age": "all",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 20.04780387878418,
+      "n_ids": 747
+    },
+    {
+      "cell": "dim_64",
+      "method": "expansion_unseen_camera",
+      "age": "all",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 23.209962844848633,
+      "n_ids": 699
+    },
+    {
+      "cell": "dim_64",
+      "method": "expansion_unseen_camera",
+      "age": "young",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 22.22222328186035,
+      "n_ids": 2
+    },
+    {
+      "cell": "dim_64",
+      "method": "expansion_unseen_camera",
+      "age": "young",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 33.333335876464844,
+      "n_ids": 2
+    },
+    {
+      "cell": "dim_64",
+      "method": "expansion_unseen_camera",
+      "age": "teenager",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 20.297372817993164,
+      "n_ids": 638
+    },
+    {
+      "cell": "dim_64",
+      "method": "expansion_unseen_camera",
+      "age": "teenager",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 23.21075439453125,
+      "n_ids": 604
+    },
+    {
+      "cell": "dim_64",
+      "method": "expansion_unseen_camera",
+      "age": "adult",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 23.511903762817383,
+      "n_ids": 88
+    },
+    {
+      "cell": "dim_128",
+      "method": "multi_query",
+      "age": "young",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 22.22222328186035,
+      "n_ids": 2
+    },
+    {
+      "cell": "dim_128",
+      "method": "k_reciprocal",
+      "age": "all",
+      "scope": "paired_gain",
+      "metric": "mAP",
+      "gain_pp": 20.136737823486328,
+      "n_ids": 750
+    },
+    {
+      "cell": "dim_128",
+      "method": "k_reciprocal",
+      "age": "young",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 33.333335876464844,
+      "n_ids": 2
+    },
+    {
+      "cell": "dim_128",
+      "method": "k_reciprocal",
+      "age": "young",
+      "scope": "paired_gain",
+      "metric": "mAP",
+      "gain_pp": 38.96754837036133,
+      "n_ids": 2
+    },
+    {
+      "cell": "dim_128",
+      "method": "k_reciprocal",
+      "age": "teenager",
+      "scope": "paired_gain",
+      "metric": "mAP",
+      "gain_pp": 20.205121994018555,
+      "n_ids": 640
+    },
+    {
+      "cell": "dim_128",
+      "method": "k_reciprocal",
+      "age": "old",
+      "scope": "paired_gain",
+      "metric": "mAP",
+      "gain_pp": 21.242734909057617,
+      "n_ids": 5
+    },
+    {
+      "cell": "dim_128",
+      "method": "confirmed_expansion",
+      "age": "all",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 23.61524772644043,
+      "n_ids": 749
+    },
+    {
+      "cell": "dim_128",
+      "method": "confirmed_expansion",
+      "age": "all",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 24.711748123168945,
+      "n_ids": 741
+    },
+    {
+      "cell": "dim_128",
+      "method": "confirmed_expansion",
+      "age": "teenager",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 23.4218692779541,
+      "n_ids": 639
+    },
+    {
+      "cell": "dim_128",
+      "method": "confirmed_expansion",
+      "age": "teenager",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 24.40690040588379,
+      "n_ids": 633
+    },
+    {
+      "cell": "dim_128",
+      "method": "confirmed_expansion",
+      "age": "adult",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 25.176471710205078,
+      "n_ids": 103
+    },
+    {
+      "cell": "dim_128",
+      "method": "confirmed_expansion",
+      "age": "adult",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 27.020200729370117,
+      "n_ids": 101
+    },
+    {
+      "cell": "dim_128",
+      "method": "confirmed_expansion",
+      "age": "old",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 24.0,
+      "n_ids": 5
+    },
+    {
+      "cell": "dim_128",
+      "method": "confirmed_expansion",
+      "age": "old",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 25.0,
+      "n_ids": 5
+    },
+    {
+      "cell": "dim_128",
+      "method": "expansion_unseen_camera",
+      "age": "adult",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 21.079692840576172,
+      "n_ids": 96
+    },
+    {
+      "cell": "gray_32",
+      "method": "multi_query",
+      "age": "young",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 22.22222328186035,
+      "n_ids": 2
+    },
+    {
+      "cell": "gray_32",
+      "method": "confirmed_expansion",
+      "age": "all",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 37.36983108520508,
+      "n_ids": 750
+    },
+    {
+      "cell": "gray_32",
+      "method": "confirmed_expansion",
+      "age": "all",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 48.04896545410156,
+      "n_ids": 703
+    },
+    {
+      "cell": "gray_32",
+      "method": "confirmed_expansion",
+      "age": "young",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 44.4444465637207,
+      "n_ids": 2
+    },
+    {
+      "cell": "gray_32",
+      "method": "confirmed_expansion",
+      "age": "young",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 50.0,
+      "n_ids": 2
+    },
+    {
+      "cell": "gray_32",
+      "method": "confirmed_expansion",
+      "age": "teenager",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 37.42246627807617,
+      "n_ids": 640
+    },
+    {
+      "cell": "gray_32",
+      "method": "confirmed_expansion",
+      "age": "teenager",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 48.18101119995117,
+      "n_ids": 598
+    },
+    {
+      "cell": "gray_32",
+      "method": "confirmed_expansion",
+      "age": "adult",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 38.588233947753906,
+      "n_ids": 103
+    },
+    {
+      "cell": "gray_32",
+      "method": "confirmed_expansion",
+      "age": "adult",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 49.1017951965332,
+      "n_ids": 98
+    },
+    {
+      "cell": "gray_32",
+      "method": "expansion_unseen_camera",
+      "age": "all",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 23.954599380493164,
+      "n_ids": 746
+    },
+    {
+      "cell": "gray_32",
+      "method": "expansion_unseen_camera",
+      "age": "all",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 30.834293365478516,
+      "n_ids": 691
+    },
+    {
+      "cell": "gray_32",
+      "method": "expansion_unseen_camera",
+      "age": "young",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 22.22222328186035,
+      "n_ids": 2
+    },
+    {
+      "cell": "gray_32",
+      "method": "expansion_unseen_camera",
+      "age": "young",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 25.0,
+      "n_ids": 2
+    },
+    {
+      "cell": "gray_32",
+      "method": "expansion_unseen_camera",
+      "age": "teenager",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 24.525043487548828,
+      "n_ids": 638
+    },
+    {
+      "cell": "gray_32",
+      "method": "expansion_unseen_camera",
+      "age": "teenager",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 31.597686767578125,
+      "n_ids": 592
+    },
+    {
+      "cell": "gray_32",
+      "method": "expansion_unseen_camera",
+      "age": "adult",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 20.763723373413086,
+      "n_ids": 101
+    },
+    {
+      "cell": "gray_32",
+      "method": "expansion_unseen_camera",
+      "age": "adult",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 26.524389266967773,
+      "n_ids": 92
+    },
+    {
+      "cell": "gray_48",
+      "method": "k_reciprocal",
+      "age": "young",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 33.333335876464844,
+      "n_ids": 2
+    },
+    {
+      "cell": "gray_48",
+      "method": "k_reciprocal",
+      "age": "young",
+      "scope": "paired_gain",
+      "metric": "mAP",
+      "gain_pp": 38.31584930419922,
+      "n_ids": 2
+    },
+    {
+      "cell": "gray_48",
+      "method": "confirmed_expansion",
+      "age": "all",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 37.93513870239258,
+      "n_ids": 750
+    },
+    {
+      "cell": "gray_48",
+      "method": "confirmed_expansion",
+      "age": "all",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 43.13261032104492,
+      "n_ids": 727
+    },
+    {
+      "cell": "gray_48",
+      "method": "confirmed_expansion",
+      "age": "all",
+      "scope": "confirmed_only_gain",
+      "metric": "mAP",
+      "gain_pp": 21.351369857788086,
+      "n_ids": 727
+    },
+    {
+      "cell": "gray_48",
+      "method": "confirmed_expansion",
+      "age": "young",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 22.22222328186035,
+      "n_ids": 2
+    },
+    {
+      "cell": "gray_48",
+      "method": "confirmed_expansion",
+      "age": "young",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 25.0,
+      "n_ids": 2
+    },
+    {
+      "cell": "gray_48",
+      "method": "confirmed_expansion",
+      "age": "teenager",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 38.54633331298828,
+      "n_ids": 640
+    },
+    {
+      "cell": "gray_48",
+      "method": "confirmed_expansion",
+      "age": "teenager",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 43.745113372802734,
+      "n_ids": 621
+    },
+    {
+      "cell": "gray_48",
+      "method": "confirmed_expansion",
+      "age": "teenager",
+      "scope": "confirmed_only_gain",
+      "metric": "mAP",
+      "gain_pp": 21.530860900878906,
+      "n_ids": 621
+    },
+    {
+      "cell": "gray_48",
+      "method": "confirmed_expansion",
+      "age": "adult",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 35.61320877075195,
+      "n_ids": 103
+    },
+    {
+      "cell": "gray_48",
+      "method": "confirmed_expansion",
+      "age": "adult",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 40.81081008911133,
+      "n_ids": 99
+    },
+    {
+      "cell": "gray_48",
+      "method": "confirmed_expansion",
+      "age": "adult",
+      "scope": "confirmed_only_gain",
+      "metric": "mAP",
+      "gain_pp": 20.79410171508789,
+      "n_ids": 99
+    },
+    {
+      "cell": "gray_48",
+      "method": "expansion_unseen_camera",
+      "age": "all",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 27.95570182800293,
+      "n_ids": 743
+    },
+    {
+      "cell": "gray_48",
+      "method": "expansion_unseen_camera",
+      "age": "all",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 31.811988830566406,
+      "n_ids": 710
+    },
+    {
+      "cell": "gray_48",
+      "method": "expansion_unseen_camera",
+      "age": "young",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 33.333335876464844,
+      "n_ids": 2
+    },
+    {
+      "cell": "gray_48",
+      "method": "expansion_unseen_camera",
+      "age": "young",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 37.5,
+      "n_ids": 2
+    },
+    {
+      "cell": "gray_48",
+      "method": "expansion_unseen_camera",
+      "age": "teenager",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 28.67519760131836,
+      "n_ids": 637
+    },
+    {
+      "cell": "gray_48",
+      "method": "expansion_unseen_camera",
+      "age": "teenager",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 32.56087875366211,
+      "n_ids": 611
+    },
+    {
+      "cell": "gray_48",
+      "method": "expansion_unseen_camera",
+      "age": "adult",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 23.317306518554688,
+      "n_ids": 99
+    },
+    {
+      "cell": "gray_48",
+      "method": "expansion_unseen_camera",
+      "age": "adult",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 26.795581817626953,
+      "n_ids": 92
+    },
+    {
+      "cell": "gray_48",
+      "method": "expansion_unseen_camera",
+      "age": "old",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 25.0,
+      "n_ids": 5
+    },
+    {
+      "cell": "gray_64",
+      "method": "k_reciprocal",
+      "age": "young",
+      "scope": "paired_gain",
+      "metric": "mAP",
+      "gain_pp": 42.75825881958008,
+      "n_ids": 2
+    },
+    {
+      "cell": "gray_64",
+      "method": "confirmed_expansion",
+      "age": "all",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 33.1448974609375,
+      "n_ids": 750
+    },
+    {
+      "cell": "gray_64",
+      "method": "confirmed_expansion",
+      "age": "all",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 35.92389678955078,
+      "n_ids": 738
+    },
+    {
+      "cell": "gray_64",
+      "method": "confirmed_expansion",
+      "age": "all",
+      "scope": "confirmed_only_gain",
+      "metric": "mAP",
+      "gain_pp": 20.956729888916016,
+      "n_ids": 738
+    },
+    {
+      "cell": "gray_64",
+      "method": "confirmed_expansion",
+      "age": "young",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 22.22222328186035,
+      "n_ids": 2
+    },
+    {
+      "cell": "gray_64",
+      "method": "confirmed_expansion",
+      "age": "young",
+      "scope": "paired_gain",
+      "metric": "mAP",
+      "gain_pp": 20.37274169921875,
+      "n_ids": 2
+    },
+    {
+      "cell": "gray_64",
+      "method": "confirmed_expansion",
+      "age": "young",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 25.0,
+      "n_ids": 2
+    },
+    {
+      "cell": "gray_64",
+      "method": "confirmed_expansion",
+      "age": "young",
+      "scope": "confirmed_only_gain",
+      "metric": "mAP",
+      "gain_pp": 22.91933250427246,
+      "n_ids": 2
+    },
+    {
+      "cell": "gray_64",
+      "method": "confirmed_expansion",
+      "age": "teenager",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 34.1026496887207,
+      "n_ids": 640
+    },
+    {
+      "cell": "gray_64",
+      "method": "confirmed_expansion",
+      "age": "teenager",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 36.92652130126953,
+      "n_ids": 628
+    },
+    {
+      "cell": "gray_64",
+      "method": "confirmed_expansion",
+      "age": "teenager",
+      "scope": "confirmed_only_gain",
+      "metric": "mAP",
+      "gain_pp": 21.23484230041504,
+      "n_ids": 628
+    },
+    {
+      "cell": "gray_64",
+      "method": "confirmed_expansion",
+      "age": "adult",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 27.59433937072754,
+      "n_ids": 103
+    },
+    {
+      "cell": "gray_64",
+      "method": "confirmed_expansion",
+      "age": "adult",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 30.000001907348633,
+      "n_ids": 103
+    },
+    {
+      "cell": "gray_64",
+      "method": "confirmed_expansion",
+      "age": "old",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 22.72727394104004,
+      "n_ids": 5
+    },
+    {
+      "cell": "gray_64",
+      "method": "expansion_unseen_camera",
+      "age": "all",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 26.512882232666016,
+      "n_ids": 740
+    },
+    {
+      "cell": "gray_64",
+      "method": "expansion_unseen_camera",
+      "age": "all",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 28.752437591552734,
+      "n_ids": 720
+    },
+    {
+      "cell": "gray_64",
+      "method": "expansion_unseen_camera",
+      "age": "young",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 33.333335876464844,
+      "n_ids": 2
+    },
+    {
+      "cell": "gray_64",
+      "method": "expansion_unseen_camera",
+      "age": "young",
+      "scope": "paired_gain",
+      "metric": "mAP",
+      "gain_pp": 20.753137588500977,
+      "n_ids": 2
+    },
+    {
+      "cell": "gray_64",
+      "method": "expansion_unseen_camera",
+      "age": "young",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 37.5,
+      "n_ids": 2
+    },
+    {
+      "cell": "gray_64",
+      "method": "expansion_unseen_camera",
+      "age": "young",
+      "scope": "confirmed_only_gain",
+      "metric": "mAP",
+      "gain_pp": 23.347278594970703,
+      "n_ids": 2
+    },
+    {
+      "cell": "gray_64",
+      "method": "expansion_unseen_camera",
+      "age": "teenager",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 27.345102310180664,
+      "n_ids": 635
+    },
+    {
+      "cell": "gray_64",
+      "method": "expansion_unseen_camera",
+      "age": "teenager",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 29.62129783630371,
+      "n_ids": 617
+    },
+    {
+      "cell": "gray_64",
+      "method": "expansion_unseen_camera",
+      "age": "adult",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 20.240964889526367,
+      "n_ids": 98
+    },
+    {
+      "cell": "gray_64",
+      "method": "expansion_unseen_camera",
+      "age": "adult",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 22.047243118286133,
+      "n_ids": 96
+    },
+    {
+      "cell": "gray_64",
+      "method": "expansion_unseen_camera",
+      "age": "old",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 32.0,
+      "n_ids": 5
+    },
+    {
+      "cell": "gray_64",
+      "method": "expansion_unseen_camera",
+      "age": "old",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 36.3636360168457,
+      "n_ids": 5
+    },
+    {
+      "cell": "gray_128",
+      "method": "multi_query",
+      "age": "young",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 22.22222328186035,
+      "n_ids": 2
+    },
+    {
+      "cell": "gray_128",
+      "method": "k_reciprocal",
+      "age": "young",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 33.333335876464844,
+      "n_ids": 2
+    },
+    {
+      "cell": "gray_128",
+      "method": "k_reciprocal",
+      "age": "young",
+      "scope": "paired_gain",
+      "metric": "mAP",
+      "gain_pp": 42.58930206298828,
+      "n_ids": 2
+    },
+    {
+      "cell": "gray_128",
+      "method": "confirmed_expansion",
+      "age": "all",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 29.02649688720703,
+      "n_ids": 750
+    },
+    {
+      "cell": "gray_128",
+      "method": "confirmed_expansion",
+      "age": "all",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 30.78623390197754,
+      "n_ids": 741
+    },
+    {
+      "cell": "gray_128",
+      "method": "confirmed_expansion",
+      "age": "young",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 22.22222328186035,
+      "n_ids": 2
+    },
+    {
+      "cell": "gray_128",
+      "method": "confirmed_expansion",
+      "age": "young",
+      "scope": "paired_gain",
+      "metric": "mAP",
+      "gain_pp": 21.571964263916016,
+      "n_ids": 2
+    },
+    {
+      "cell": "gray_128",
+      "method": "confirmed_expansion",
+      "age": "young",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 25.0,
+      "n_ids": 2
+    },
+    {
+      "cell": "gray_128",
+      "method": "confirmed_expansion",
+      "age": "young",
+      "scope": "confirmed_only_gain",
+      "metric": "mAP",
+      "gain_pp": 24.26845932006836,
+      "n_ids": 2
+    },
+    {
+      "cell": "gray_128",
+      "method": "confirmed_expansion",
+      "age": "teenager",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 29.851776123046875,
+      "n_ids": 640
+    },
+    {
+      "cell": "gray_128",
+      "method": "confirmed_expansion",
+      "age": "teenager",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 31.686792373657227,
+      "n_ids": 631
+    },
+    {
+      "cell": "gray_128",
+      "method": "confirmed_expansion",
+      "age": "adult",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 24.292451858520508,
+      "n_ids": 103
+    },
+    {
+      "cell": "gray_128",
+      "method": "confirmed_expansion",
+      "age": "adult",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 25.621891021728516,
+      "n_ids": 103
+    },
+    {
+      "cell": "gray_128",
+      "method": "expansion_unseen_camera",
+      "age": "all",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 25.322532653808594,
+      "n_ids": 739
+    },
+    {
+      "cell": "gray_128",
+      "method": "expansion_unseen_camera",
+      "age": "all",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 26.870424270629883,
+      "n_ids": 719
+    },
+    {
+      "cell": "gray_128",
+      "method": "expansion_unseen_camera",
+      "age": "young",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 22.22222328186035,
+      "n_ids": 2
+    },
+    {
+      "cell": "gray_128",
+      "method": "expansion_unseen_camera",
+      "age": "young",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 25.0,
+      "n_ids": 2
+    },
+    {
+      "cell": "gray_128",
+      "method": "expansion_unseen_camera",
+      "age": "young",
+      "scope": "confirmed_only_gain",
+      "metric": "mAP",
+      "gain_pp": 20.19510269165039,
+      "n_ids": 2
+    },
+    {
+      "cell": "gray_128",
+      "method": "expansion_unseen_camera",
+      "age": "teenager",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 25.797504425048828,
+      "n_ids": 634
+    },
+    {
+      "cell": "gray_128",
+      "method": "expansion_unseen_camera",
+      "age": "teenager",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 27.393224716186523,
+      "n_ids": 616
+    },
+    {
+      "cell": "gray_128",
+      "method": "expansion_unseen_camera",
+      "age": "adult",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 22.16867446899414,
+      "n_ids": 98
+    },
+    {
+      "cell": "gray_128",
+      "method": "expansion_unseen_camera",
+      "age": "adult",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 23.409669876098633,
+      "n_ids": 96
+    },
+    {
+      "cell": "gray_128",
+      "method": "expansion_unseen_camera",
+      "age": "old",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 24.0,
+      "n_ids": 5
+    },
+    {
+      "cell": "gray_128",
+      "method": "expansion_unseen_camera",
+      "age": "old",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 25.0,
+      "n_ids": 5
+    },
+    {
+      "cell": "nir_proxy_32",
+      "method": "k_reciprocal",
+      "age": "young",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 22.22222328186035,
+      "n_ids": 2
+    },
+    {
+      "cell": "nir_proxy_32",
+      "method": "confirmed_expansion",
+      "age": "all",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 33.91795349121094,
+      "n_ids": 750
+    },
+    {
+      "cell": "nir_proxy_32",
+      "method": "confirmed_expansion",
+      "age": "all",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 50.04385757446289,
+      "n_ids": 640
+    },
+    {
+      "cell": "nir_proxy_32",
+      "method": "confirmed_expansion",
+      "age": "young",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 22.22222328186035,
+      "n_ids": 2
+    },
+    {
+      "cell": "nir_proxy_32",
+      "method": "confirmed_expansion",
+      "age": "young",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 25.0,
+      "n_ids": 2
+    },
+    {
+      "cell": "nir_proxy_32",
+      "method": "confirmed_expansion",
+      "age": "teenager",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 34.11359786987305,
+      "n_ids": 640
+    },
+    {
+      "cell": "nir_proxy_32",
+      "method": "confirmed_expansion",
+      "age": "teenager",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 50.66462326049805,
+      "n_ids": 545
+    },
+    {
+      "cell": "nir_proxy_32",
+      "method": "confirmed_expansion",
+      "age": "adult",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 33.88235092163086,
+      "n_ids": 103
+    },
+    {
+      "cell": "nir_proxy_32",
+      "method": "confirmed_expansion",
+      "age": "adult",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 48.1605339050293,
+      "n_ids": 88
+    },
+    {
+      "cell": "nir_proxy_32",
+      "method": "confirmed_expansion",
+      "age": "old",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 23.52941131591797,
+      "n_ids": 5
+    },
+    {
+      "cell": "nir_proxy_32",
+      "method": "expansion_unseen_camera",
+      "age": "all",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 21.12171745300293,
+      "n_ids": 747
+    },
+    {
+      "cell": "nir_proxy_32",
+      "method": "expansion_unseen_camera",
+      "age": "all",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 31.216930389404297,
+      "n_ids": 629
+    },
+    {
+      "cell": "nir_proxy_32",
+      "method": "expansion_unseen_camera",
+      "age": "teenager",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 21.662641525268555,
+      "n_ids": 639
+    },
+    {
+      "cell": "nir_proxy_32",
+      "method": "expansion_unseen_camera",
+      "age": "teenager",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 32.20512771606445,
+      "n_ids": 540
+    },
+    {
+      "cell": "nir_proxy_32",
+      "method": "expansion_unseen_camera",
+      "age": "adult",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 26.279863357543945,
+      "n_ids": 82
+    },
+    {
+      "cell": "nir_proxy_48",
+      "method": "k_reciprocal",
+      "age": "young",
+      "scope": "paired_gain",
+      "metric": "mAP",
+      "gain_pp": 32.3548698425293,
+      "n_ids": 2
+    },
+    {
+      "cell": "nir_proxy_48",
+      "method": "confirmed_expansion",
+      "age": "all",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 37.15050506591797,
+      "n_ids": 750
+    },
+    {
+      "cell": "nir_proxy_48",
+      "method": "confirmed_expansion",
+      "age": "all",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 46.849212646484375,
+      "n_ids": 678
+    },
+    {
+      "cell": "nir_proxy_48",
+      "method": "confirmed_expansion",
+      "age": "all",
+      "scope": "confirmed_only_gain",
+      "metric": "mAP",
+      "gain_pp": 21.22555160522461,
+      "n_ids": 678
+    },
+    {
+      "cell": "nir_proxy_48",
+      "method": "confirmed_expansion",
+      "age": "young",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 22.22222328186035,
+      "n_ids": 2
+    },
+    {
+      "cell": "nir_proxy_48",
+      "method": "confirmed_expansion",
+      "age": "young",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 25.0,
+      "n_ids": 2
+    },
+    {
+      "cell": "nir_proxy_48",
+      "method": "confirmed_expansion",
+      "age": "teenager",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 37.54736328125,
+      "n_ids": 640
+    },
+    {
+      "cell": "nir_proxy_48",
+      "method": "confirmed_expansion",
+      "age": "teenager",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 47.28850555419922,
+      "n_ids": 580
+    },
+    {
+      "cell": "nir_proxy_48",
+      "method": "confirmed_expansion",
+      "age": "teenager",
+      "scope": "confirmed_only_gain",
+      "metric": "mAP",
+      "gain_pp": 21.139480590820312,
+      "n_ids": 580
+    },
+    {
+      "cell": "nir_proxy_48",
+      "method": "confirmed_expansion",
+      "age": "adult",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 36.0,
+      "n_ids": 103
+    },
+    {
+      "cell": "nir_proxy_48",
+      "method": "confirmed_expansion",
+      "age": "adult",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 45.945945739746094,
+      "n_ids": 91
+    },
+    {
+      "cell": "nir_proxy_48",
+      "method": "confirmed_expansion",
+      "age": "adult",
+      "scope": "confirmed_only_gain",
+      "metric": "mAP",
+      "gain_pp": 22.297740936279297,
+      "n_ids": 91
+    },
+    {
+      "cell": "nir_proxy_48",
+      "method": "expansion_unseen_camera",
+      "age": "all",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 26.353572845458984,
+      "n_ids": 744
+    },
+    {
+      "cell": "nir_proxy_48",
+      "method": "expansion_unseen_camera",
+      "age": "all",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 33.282962799072266,
+      "n_ids": 661
+    },
+    {
+      "cell": "nir_proxy_48",
+      "method": "expansion_unseen_camera",
+      "age": "young",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 22.22222328186035,
+      "n_ids": 2
+    },
+    {
+      "cell": "nir_proxy_48",
+      "method": "expansion_unseen_camera",
+      "age": "young",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 25.0,
+      "n_ids": 2
+    },
+    {
+      "cell": "nir_proxy_48",
+      "method": "expansion_unseen_camera",
+      "age": "teenager",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 26.590595245361328,
+      "n_ids": 637
+    },
+    {
+      "cell": "nir_proxy_48",
+      "method": "expansion_unseen_camera",
+      "age": "teenager",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 33.52223205566406,
+      "n_ids": 570
+    },
+    {
+      "cell": "nir_proxy_48",
+      "method": "expansion_unseen_camera",
+      "age": "adult",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 25.17985725402832,
+      "n_ids": 100
+    },
+    {
+      "cell": "nir_proxy_48",
+      "method": "expansion_unseen_camera",
+      "age": "adult",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 32.30769348144531,
+      "n_ids": 84
+    },
+    {
+      "cell": "nir_proxy_48",
+      "method": "expansion_unseen_camera",
+      "age": "old",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 25.0,
+      "n_ids": 5
+    },
+    {
+      "cell": "nir_proxy_64",
+      "method": "k_reciprocal",
+      "age": "young",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 33.333335876464844,
+      "n_ids": 2
+    },
+    {
+      "cell": "nir_proxy_64",
+      "method": "k_reciprocal",
+      "age": "young",
+      "scope": "paired_gain",
+      "metric": "mAP",
+      "gain_pp": 45.26725387573242,
+      "n_ids": 2
+    },
+    {
+      "cell": "nir_proxy_64",
+      "method": "confirmed_expansion",
+      "age": "all",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 35.346622467041016,
+      "n_ids": 750
+    },
+    {
+      "cell": "nir_proxy_64",
+      "method": "confirmed_expansion",
+      "age": "all",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 41.6988410949707,
+      "n_ids": 704
+    },
+    {
+      "cell": "nir_proxy_64",
+      "method": "confirmed_expansion",
+      "age": "all",
+      "scope": "confirmed_only_gain",
+      "metric": "mAP",
+      "gain_pp": 21.75396156311035,
+      "n_ids": 704
+    },
+    {
+      "cell": "nir_proxy_64",
+      "method": "confirmed_expansion",
+      "age": "young",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 22.22222328186035,
+      "n_ids": 2
+    },
+    {
+      "cell": "nir_proxy_64",
+      "method": "confirmed_expansion",
+      "age": "young",
+      "scope": "paired_gain",
+      "metric": "mAP",
+      "gain_pp": 25.610021591186523,
+      "n_ids": 2
+    },
+    {
+      "cell": "nir_proxy_64",
+      "method": "confirmed_expansion",
+      "age": "young",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 25.0,
+      "n_ids": 2
+    },
+    {
+      "cell": "nir_proxy_64",
+      "method": "confirmed_expansion",
+      "age": "young",
+      "scope": "confirmed_only_gain",
+      "metric": "mAP",
+      "gain_pp": 28.8112735748291,
+      "n_ids": 2
+    },
+    {
+      "cell": "nir_proxy_64",
+      "method": "confirmed_expansion",
+      "age": "teenager",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 36.20392608642578,
+      "n_ids": 640
+    },
+    {
+      "cell": "nir_proxy_64",
+      "method": "confirmed_expansion",
+      "age": "teenager",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 42.61962890625,
+      "n_ids": 599
+    },
+    {
+      "cell": "nir_proxy_64",
+      "method": "confirmed_expansion",
+      "age": "teenager",
+      "scope": "confirmed_only_gain",
+      "metric": "mAP",
+      "gain_pp": 22.00463104248047,
+      "n_ids": 599
+    },
+    {
+      "cell": "nir_proxy_64",
+      "method": "confirmed_expansion",
+      "age": "adult",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 30.424530029296875,
+      "n_ids": 103
+    },
+    {
+      "cell": "nir_proxy_64",
+      "method": "confirmed_expansion",
+      "age": "adult",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 36.440677642822266,
+      "n_ids": 98
+    },
+    {
+      "cell": "nir_proxy_64",
+      "method": "confirmed_expansion",
+      "age": "adult",
+      "scope": "confirmed_only_gain",
+      "metric": "mAP",
+      "gain_pp": 20.267732620239258,
+      "n_ids": 98
+    },
+    {
+      "cell": "nir_proxy_64",
+      "method": "confirmed_expansion",
+      "age": "old",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 24.0,
+      "n_ids": 5
+    },
+    {
+      "cell": "nir_proxy_64",
+      "method": "confirmed_expansion",
+      "age": "old",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 28.571430206298828,
+      "n_ids": 5
+    },
+    {
+      "cell": "nir_proxy_64",
+      "method": "expansion_unseen_camera",
+      "age": "all",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 26.766468048095703,
+      "n_ids": 742
+    },
+    {
+      "cell": "nir_proxy_64",
+      "method": "expansion_unseen_camera",
+      "age": "all",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 31.61244773864746,
+      "n_ids": 687
+    },
+    {
+      "cell": "nir_proxy_64",
+      "method": "expansion_unseen_camera",
+      "age": "young",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 33.333335876464844,
+      "n_ids": 2
+    },
+    {
+      "cell": "nir_proxy_64",
+      "method": "expansion_unseen_camera",
+      "age": "young",
+      "scope": "paired_gain",
+      "metric": "mAP",
+      "gain_pp": 25.038421630859375,
+      "n_ids": 2
+    },
+    {
+      "cell": "nir_proxy_64",
+      "method": "expansion_unseen_camera",
+      "age": "young",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 37.5,
+      "n_ids": 2
+    },
+    {
+      "cell": "nir_proxy_64",
+      "method": "expansion_unseen_camera",
+      "age": "young",
+      "scope": "confirmed_only_gain",
+      "metric": "mAP",
+      "gain_pp": 28.168224334716797,
+      "n_ids": 2
+    },
+    {
+      "cell": "nir_proxy_64",
+      "method": "expansion_unseen_camera",
+      "age": "teenager",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 27.612457275390625,
+      "n_ids": 636
+    },
+    {
+      "cell": "nir_proxy_64",
+      "method": "expansion_unseen_camera",
+      "age": "teenager",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 32.531593322753906,
+      "n_ids": 589
+    },
+    {
+      "cell": "nir_proxy_64",
+      "method": "expansion_unseen_camera",
+      "age": "adult",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 20.913461685180664,
+      "n_ids": 99
+    },
+    {
+      "cell": "nir_proxy_64",
+      "method": "expansion_unseen_camera",
+      "age": "adult",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 25.144508361816406,
+      "n_ids": 91
+    },
+    {
+      "cell": "nir_proxy_64",
+      "method": "expansion_unseen_camera",
+      "age": "old",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 24.0,
+      "n_ids": 5
+    },
+    {
+      "cell": "nir_proxy_64",
+      "method": "expansion_unseen_camera",
+      "age": "old",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 28.571430206298828,
+      "n_ids": 5
+    },
+    {
+      "cell": "nir_proxy_128",
+      "method": "k_reciprocal",
+      "age": "young",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 22.22222328186035,
+      "n_ids": 2
+    },
+    {
+      "cell": "nir_proxy_128",
+      "method": "k_reciprocal",
+      "age": "young",
+      "scope": "paired_gain",
+      "metric": "mAP",
+      "gain_pp": 46.01774978637695,
+      "n_ids": 2
+    },
+    {
+      "cell": "nir_proxy_128",
+      "method": "confirmed_expansion",
+      "age": "all",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 31.994047164916992,
+      "n_ids": 750
+    },
+    {
+      "cell": "nir_proxy_128",
+      "method": "confirmed_expansion",
+      "age": "all",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 36.18310546875,
+      "n_ids": 719
+    },
+    {
+      "cell": "nir_proxy_128",
+      "method": "confirmed_expansion",
+      "age": "all",
+      "scope": "confirmed_only_gain",
+      "metric": "mAP",
+      "gain_pp": 21.103130340576172,
+      "n_ids": 719
+    },
+    {
+      "cell": "nir_proxy_128",
+      "method": "confirmed_expansion",
+      "age": "young",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 33.333335876464844,
+      "n_ids": 2
+    },
+    {
+      "cell": "nir_proxy_128",
+      "method": "confirmed_expansion",
+      "age": "young",
+      "scope": "paired_gain",
+      "metric": "mAP",
+      "gain_pp": 22.84788703918457,
+      "n_ids": 2
+    },
+    {
+      "cell": "nir_proxy_128",
+      "method": "confirmed_expansion",
+      "age": "young",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 37.5,
+      "n_ids": 2
+    },
+    {
+      "cell": "nir_proxy_128",
+      "method": "confirmed_expansion",
+      "age": "young",
+      "scope": "confirmed_only_gain",
+      "metric": "mAP",
+      "gain_pp": 25.703874588012695,
+      "n_ids": 2
+    },
+    {
+      "cell": "nir_proxy_128",
+      "method": "confirmed_expansion",
+      "age": "teenager",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 32.977256774902344,
+      "n_ids": 640
+    },
+    {
+      "cell": "nir_proxy_128",
+      "method": "confirmed_expansion",
+      "age": "teenager",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 37.2808723449707,
+      "n_ids": 613
+    },
+    {
+      "cell": "nir_proxy_128",
+      "method": "confirmed_expansion",
+      "age": "teenager",
+      "scope": "confirmed_only_gain",
+      "metric": "mAP",
+      "gain_pp": 21.423599243164062,
+      "n_ids": 613
+    },
+    {
+      "cell": "nir_proxy_128",
+      "method": "confirmed_expansion",
+      "age": "adult",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 25.471698760986328,
+      "n_ids": 103
+    },
+    {
+      "cell": "nir_proxy_128",
+      "method": "confirmed_expansion",
+      "age": "adult",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 29.110511779785156,
+      "n_ids": 99
+    },
+    {
+      "cell": "nir_proxy_128",
+      "method": "confirmed_expansion",
+      "age": "old",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 28.0,
+      "n_ids": 5
+    },
+    {
+      "cell": "nir_proxy_128",
+      "method": "confirmed_expansion",
+      "age": "old",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 28.0,
+      "n_ids": 5
+    },
+    {
+      "cell": "nir_proxy_128",
+      "method": "expansion_unseen_camera",
+      "age": "all",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 26.460891723632812,
+      "n_ids": 740
+    },
+    {
+      "cell": "nir_proxy_128",
+      "method": "expansion_unseen_camera",
+      "age": "all",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 29.952510833740234,
+      "n_ids": 699
+    },
+    {
+      "cell": "nir_proxy_128",
+      "method": "expansion_unseen_camera",
+      "age": "young",
+      "scope": "confirmed_only_gain",
+      "metric": "mAP",
+      "gain_pp": 20.32363510131836,
+      "n_ids": 2
+    },
+    {
+      "cell": "nir_proxy_128",
+      "method": "expansion_unseen_camera",
+      "age": "teenager",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 27.433320999145508,
+      "n_ids": 634
+    },
+    {
+      "cell": "nir_proxy_128",
+      "method": "expansion_unseen_camera",
+      "age": "teenager",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 31.034481048583984,
+      "n_ids": 600
+    },
+    {
+      "cell": "nir_proxy_128",
+      "method": "expansion_unseen_camera",
+      "age": "adult",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 20.432693481445312,
+      "n_ids": 99
+    },
+    {
+      "cell": "nir_proxy_128",
+      "method": "expansion_unseen_camera",
+      "age": "adult",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 23.415977478027344,
+      "n_ids": 92
+    },
+    {
+      "cell": "dim_gray_32",
+      "method": "confirmed_expansion",
+      "age": "all",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 28.96213150024414,
+      "n_ids": 485
+    },
+    {
+      "cell": "dim_gray_32",
+      "method": "confirmed_expansion",
+      "age": "young",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 33.333335876464844,
+      "n_ids": 2
+    },
+    {
+      "cell": "dim_gray_32",
+      "method": "confirmed_expansion",
+      "age": "young",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 50.0,
+      "n_ids": 2
+    },
+    {
+      "cell": "dim_gray_32",
+      "method": "confirmed_expansion",
+      "age": "teenager",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 28.221860885620117,
+      "n_ids": 418
+    },
+    {
+      "cell": "dim_gray_32",
+      "method": "confirmed_expansion",
+      "age": "adult",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 32.60869598388672,
+      "n_ids": 62
+    },
+    {
+      "cell": "dim_gray_32",
+      "method": "confirmed_expansion",
+      "age": "old",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 40.0,
+      "n_ids": 3
+    },
+    {
+      "cell": "dim_gray_32",
+      "method": "expansion_unseen_camera",
+      "age": "adult",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 20.65217399597168,
+      "n_ids": 62
+    },
+    {
+      "cell": "dim_gray_32",
+      "method": "expansion_unseen_camera",
+      "age": "old",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 30.000001907348633,
+      "n_ids": 3
+    },
+    {
+      "cell": "dim_gray_48",
+      "method": "k_reciprocal",
+      "age": "young",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 22.22222328186035,
+      "n_ids": 2
+    },
+    {
+      "cell": "dim_gray_48",
+      "method": "confirmed_expansion",
+      "age": "all",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 23.49272346496582,
+      "n_ids": 750
+    },
+    {
+      "cell": "dim_gray_48",
+      "method": "confirmed_expansion",
+      "age": "all",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 41.58780288696289,
+      "n_ids": 590
+    },
+    {
+      "cell": "dim_gray_48",
+      "method": "confirmed_expansion",
+      "age": "young",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 25.0,
+      "n_ids": 2
+    },
+    {
+      "cell": "dim_gray_48",
+      "method": "confirmed_expansion",
+      "age": "teenager",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 23.735811233520508,
+      "n_ids": 640
+    },
+    {
+      "cell": "dim_gray_48",
+      "method": "confirmed_expansion",
+      "age": "teenager",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 41.742286682128906,
+      "n_ids": 510
+    },
+    {
+      "cell": "dim_gray_48",
+      "method": "confirmed_expansion",
+      "age": "adult",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 22.76995277404785,
+      "n_ids": 103
+    },
+    {
+      "cell": "dim_gray_48",
+      "method": "confirmed_expansion",
+      "age": "adult",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 41.27659606933594,
+      "n_ids": 75
+    },
+    {
+      "cell": "dim_gray_48",
+      "method": "confirmed_expansion",
+      "age": "old",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 30.000001907348633,
+      "n_ids": 3
+    },
+    {
+      "cell": "dim_gray_48",
+      "method": "expansion_unseen_camera",
+      "age": "young",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 25.0,
+      "n_ids": 2
+    },
+    {
+      "cell": "dim_gray_48",
+      "method": "expansion_unseen_camera",
+      "age": "teenager",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 20.21858024597168,
+      "n_ids": 505
+    },
+    {
+      "cell": "dim_gray_48",
+      "method": "expansion_unseen_camera",
+      "age": "old",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 30.000001907348633,
+      "n_ids": 3
+    },
+    {
+      "cell": "dim_gray_64",
+      "method": "confirmed_expansion",
+      "age": "all",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 32.62031936645508,
+      "n_ids": 750
+    },
+    {
+      "cell": "dim_gray_64",
+      "method": "confirmed_expansion",
+      "age": "all",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 47.043701171875,
+      "n_ids": 658
+    },
+    {
+      "cell": "dim_gray_64",
+      "method": "confirmed_expansion",
+      "age": "young",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 44.4444465637207,
+      "n_ids": 2
+    },
+    {
+      "cell": "dim_gray_64",
+      "method": "confirmed_expansion",
+      "age": "young",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 66.66667175292969,
+      "n_ids": 2
+    },
+    {
+      "cell": "dim_gray_64",
+      "method": "confirmed_expansion",
+      "age": "young",
+      "scope": "confirmed_only_gain",
+      "metric": "mAP",
+      "gain_pp": 20.435861587524414,
+      "n_ids": 2
+    },
+    {
+      "cell": "dim_gray_64",
+      "method": "confirmed_expansion",
+      "age": "teenager",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 32.93186569213867,
+      "n_ids": 640
+    },
+    {
+      "cell": "dim_gray_64",
+      "method": "confirmed_expansion",
+      "age": "teenager",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 47.096458435058594,
+      "n_ids": 563
+    },
+    {
+      "cell": "dim_gray_64",
+      "method": "confirmed_expansion",
+      "age": "adult",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 30.985916137695312,
+      "n_ids": 103
+    },
+    {
+      "cell": "dim_gray_64",
+      "method": "confirmed_expansion",
+      "age": "adult",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 46.97509002685547,
+      "n_ids": 88
+    },
+    {
+      "cell": "dim_gray_64",
+      "method": "confirmed_expansion",
+      "age": "old",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 33.333335876464844,
+      "n_ids": 5
+    },
+    {
+      "cell": "dim_gray_64",
+      "method": "expansion_unseen_camera",
+      "age": "all",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 25.043027877807617,
+      "n_ids": 649
+    },
+    {
+      "cell": "dim_gray_64",
+      "method": "expansion_unseen_camera",
+      "age": "teenager",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 25.64229393005371,
+      "n_ids": 556
+    },
+    {
+      "cell": "dim_gray_64",
+      "method": "expansion_unseen_camera",
+      "age": "adult",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 21.5053768157959,
+      "n_ids": 86
+    },
+    {
+      "cell": "dim_gray_128",
+      "method": "k_reciprocal",
+      "age": "young",
+      "scope": "paired_gain",
+      "metric": "mAP",
+      "gain_pp": 35.96656799316406,
+      "n_ids": 2
+    },
+    {
+      "cell": "dim_gray_128",
+      "method": "confirmed_expansion",
+      "age": "all",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 36.48528289794922,
+      "n_ids": 750
+    },
+    {
+      "cell": "dim_gray_128",
+      "method": "confirmed_expansion",
+      "age": "all",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 42.31034469604492,
+      "n_ids": 720
+    },
+    {
+      "cell": "dim_gray_128",
+      "method": "confirmed_expansion",
+      "age": "all",
+      "scope": "confirmed_only_gain",
+      "metric": "mAP",
+      "gain_pp": 21.761310577392578,
+      "n_ids": 720
+    },
+    {
+      "cell": "dim_gray_128",
+      "method": "confirmed_expansion",
+      "age": "young",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 33.333335876464844,
+      "n_ids": 2
+    },
+    {
+      "cell": "dim_gray_128",
+      "method": "confirmed_expansion",
+      "age": "young",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 42.85714340209961,
+      "n_ids": 2
+    },
+    {
+      "cell": "dim_gray_128",
+      "method": "confirmed_expansion",
+      "age": "young",
+      "scope": "confirmed_only_gain",
+      "metric": "mAP",
+      "gain_pp": 20.12027931213379,
+      "n_ids": 2
+    },
+    {
+      "cell": "dim_gray_128",
+      "method": "confirmed_expansion",
+      "age": "teenager",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 37.08677673339844,
+      "n_ids": 640
+    },
+    {
+      "cell": "dim_gray_128",
+      "method": "confirmed_expansion",
+      "age": "teenager",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 42.78903579711914,
+      "n_ids": 616
+    },
+    {
+      "cell": "dim_gray_128",
+      "method": "confirmed_expansion",
+      "age": "teenager",
+      "scope": "confirmed_only_gain",
+      "metric": "mAP",
+      "gain_pp": 21.644821166992188,
+      "n_ids": 616
+    },
+    {
+      "cell": "dim_gray_128",
+      "method": "confirmed_expansion",
+      "age": "adult",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 33.411766052246094,
+      "n_ids": 103
+    },
+    {
+      "cell": "dim_gray_128",
+      "method": "confirmed_expansion",
+      "age": "adult",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 39.887638092041016,
+      "n_ids": 97
+    },
+    {
+      "cell": "dim_gray_128",
+      "method": "confirmed_expansion",
+      "age": "adult",
+      "scope": "confirmed_only_gain",
+      "metric": "mAP",
+      "gain_pp": 22.967866897583008,
+      "n_ids": 97
+    },
+    {
+      "cell": "dim_gray_128",
+      "method": "confirmed_expansion",
+      "age": "old",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 25.0,
+      "n_ids": 5
+    },
+    {
+      "cell": "dim_gray_128",
+      "method": "expansion_unseen_camera",
+      "age": "all",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 25.963550567626953,
+      "n_ids": 745
+    },
+    {
+      "cell": "dim_gray_128",
+      "method": "expansion_unseen_camera",
+      "age": "all",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 30.131759643554688,
+      "n_ids": 706
+    },
+    {
+      "cell": "dim_gray_128",
+      "method": "expansion_unseen_camera",
+      "age": "young",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 44.4444465637207,
+      "n_ids": 2
+    },
+    {
+      "cell": "dim_gray_128",
+      "method": "expansion_unseen_camera",
+      "age": "young",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 57.142860412597656,
+      "n_ids": 2
+    },
+    {
+      "cell": "dim_gray_128",
+      "method": "expansion_unseen_camera",
+      "age": "young",
+      "scope": "confirmed_only_gain",
+      "metric": "mAP",
+      "gain_pp": 21.203182220458984,
+      "n_ids": 2
+    },
+    {
+      "cell": "dim_gray_128",
+      "method": "expansion_unseen_camera",
+      "age": "teenager",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 26.468557357788086,
+      "n_ids": 638
+    },
+    {
+      "cell": "dim_gray_128",
+      "method": "expansion_unseen_camera",
+      "age": "teenager",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 30.554447174072266,
+      "n_ids": 607
+    },
+    {
+      "cell": "dim_gray_128",
+      "method": "expansion_unseen_camera",
+      "age": "adult",
+      "scope": "paired_gain",
+      "metric": "rank1",
+      "gain_pp": 22.673030853271484,
+      "n_ids": 100
+    },
+    {
+      "cell": "dim_gray_128",
+      "method": "expansion_unseen_camera",
+      "age": "adult",
+      "scope": "confirmed_only_gain",
+      "metric": "rank1",
+      "gain_pp": 27.142858505249023,
+      "n_ids": 92
+    }
+  ]
+}

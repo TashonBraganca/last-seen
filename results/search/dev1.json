@@ -1,0 +1,834 @@
+{
+  "expected": "15:00 within 2 pp of B1. At 23:00 expect +10 pp vs B1 and +3 to +8 vs B2 at 120 min.",
+  "placeholder": false,
+  "source": "OpenStreetMap contributors (ODbL)",
+  "versions": {
+    "pod_table": "ce62092bd265eb79aafd7f093a07b0e217b46d37e30f41b7ce65ed811a47a7f7",
+    "lr_table": "080bcfcb16f42bf7dfcb3fdea411933510d2f2e29290649aa642b14c560b2f02",
+    "conformal": "90798014132f55f371ad972c117340af07234acf2702b0637213233d564197e1"
+  },
+  "policy_version": 2,
+  "assumptions": [],
+  "report_delay_min": 30,
+  "camera_seed": 710,
+  "episodes": 500,
+  "seed": 24001,
+  "teams": 1,
+  "development": true,
+  "cells": [
+    {
+      "start": 1380,
+      "reviewers": 2,
+      "identical_orders": {
+        "B1/B0": 0,
+        "B2/B0": 0,
+        "B2/B1": 0,
+        "ours/B0": 0,
+        "ours/B1": 0,
+        "ours/B2": 0
+      },
+      "distinct": 1.0,
+      "metrics": {
+        "B0": {
+          "contact60": 0.066,
+          "contact120": 0.066,
+          "contact_min": 121.07142857142857,
+          "wrong": 0.0,
+          "false_per_hour": 1.5341666666666665,
+          "delta120_B2": -0.212,
+          "ci95": [
+            -0.25,
+            -0.176
+          ]
+        },
+        "B1": {
+          "contact60": 0.17,
+          "contact120": 0.256,
+          "contact_min": 89.22619047619048,
+          "wrong": 0.014,
+          "false_per_hour": 2.2108333333333334,
+          "delta120_B2": -0.022,
+          "ci95": [
+            -0.046049999999999994,
+            0.004
+          ]
+        },
+        "B2": {
+          "contact60": 0.178,
+          "contact120": 0.278,
+          "contact_min": 84.13173652694611,
+          "wrong": 0.006,
+          "false_per_hour": 2.170666666666667,
+          "delta120_B2": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "ours": {
+          "contact60": 0.178,
+          "contact120": 0.278,
+          "contact_min": 84.13173652694611,
+          "wrong": 0.0,
+          "false_per_hour": 2.836,
+          "delta120_B2": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "low": {
+          "contact60": 0.178,
+          "contact120": 0.278,
+          "contact_min": 84.13173652694611,
+          "wrong": 0.0,
+          "false_per_hour": 2.836,
+          "delta120_B2": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "high": {
+          "contact60": 0.178,
+          "contact120": 0.278,
+          "contact_min": 84.13173652694611,
+          "wrong": 0.0,
+          "false_per_hour": 2.836,
+          "delta120_B2": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "gates": [
+        "large gain"
+      ]
+    },
+    {
+      "start": 1380,
+      "reviewers": 1,
+      "identical_orders": {
+        "B1/B0": 0,
+        "B2/B0": 0,
+        "B2/B1": 0,
+        "ours/B0": 0,
+        "ours/B1": 0,
+        "ours/B2": 0
+      },
+      "distinct": 1.0,
+      "metrics": {
+        "B0": {
+          "contact60": 0.066,
+          "contact120": 0.066,
+          "contact_min": 121.07142857142857,
+          "wrong": 0.0,
+          "false_per_hour": 1.9453333333333334,
+          "delta120_B2": -0.212,
+          "ci95": [
+            -0.25,
+            -0.176
+          ]
+        },
+        "B1": {
+          "contact60": 0.17,
+          "contact120": 0.256,
+          "contact_min": 89.22619047619048,
+          "wrong": 0.0,
+          "false_per_hour": 2.092,
+          "delta120_B2": -0.022,
+          "ci95": [
+            -0.046049999999999994,
+            0.004
+          ]
+        },
+        "B2": {
+          "contact60": 0.178,
+          "contact120": 0.278,
+          "contact_min": 84.13173652694611,
+          "wrong": 0.0,
+          "false_per_hour": 2.173,
+          "delta120_B2": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "ours": {
+          "contact60": 0.178,
+          "contact120": 0.278,
+          "contact_min": 84.13173652694611,
+          "wrong": 0.0,
+          "false_per_hour": 3.653,
+          "delta120_B2": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "low": {
+          "contact60": 0.178,
+          "contact120": 0.278,
+          "contact_min": 84.13173652694611,
+          "wrong": 0.0,
+          "false_per_hour": 3.653,
+          "delta120_B2": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "high": {
+          "contact60": 0.178,
+          "contact120": 0.278,
+          "contact_min": 84.13173652694611,
+          "wrong": 0.0,
+          "false_per_hour": 3.653,
+          "delta120_B2": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "gates": [
+        "large gain"
+      ]
+    },
+    {
+      "start": 1380,
+      "reviewers": 4,
+      "identical_orders": {
+        "B1/B0": 0,
+        "B2/B0": 0,
+        "B2/B1": 0,
+        "ours/B0": 0,
+        "ours/B1": 0,
+        "ours/B2": 0
+      },
+      "distinct": 1.0,
+      "metrics": {
+        "B0": {
+          "contact60": 0.066,
+          "contact120": 0.066,
+          "contact_min": 121.07142857142857,
+          "wrong": 0.0,
+          "false_per_hour": 1.2835833333333335,
+          "delta120_B2": -0.212,
+          "ci95": [
+            -0.25,
+            -0.176
+          ]
+        },
+        "B1": {
+          "contact60": 0.17,
+          "contact120": 0.256,
+          "contact_min": 89.22619047619048,
+          "wrong": 0.014,
+          "false_per_hour": 2.086666666666667,
+          "delta120_B2": -0.022,
+          "ci95": [
+            -0.046049999999999994,
+            0.004
+          ]
+        },
+        "B2": {
+          "contact60": 0.178,
+          "contact120": 0.278,
+          "contact_min": 84.13173652694611,
+          "wrong": 0.006,
+          "false_per_hour": 2.1304166666666666,
+          "delta120_B2": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "ours": {
+          "contact60": 0.178,
+          "contact120": 0.278,
+          "contact_min": 84.13173652694611,
+          "wrong": 0.0,
+          "false_per_hour": 2.3175,
+          "delta120_B2": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "low": {
+          "contact60": 0.178,
+          "contact120": 0.278,
+          "contact_min": 84.13173652694611,
+          "wrong": 0.0,
+          "false_per_hour": 2.3175,
+          "delta120_B2": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "high": {
+          "contact60": 0.178,
+          "contact120": 0.278,
+          "contact_min": 84.13173652694611,
+          "wrong": 0.0,
+          "false_per_hour": 2.3175,
+          "delta120_B2": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "gates": [
+        "large gain"
+      ]
+    },
+    {
+      "start": 900,
+      "reviewers": 2,
+      "identical_orders": {
+        "B1/B0": 0,
+        "B2/B0": 0,
+        "B2/B1": 482,
+        "ours/B0": 0,
+        "ours/B1": 0,
+        "ours/B2": 0
+      },
+      "distinct": 0.036,
+      "metrics": {
+        "B0": {
+          "contact60": 0.066,
+          "contact120": 0.066,
+          "contact_min": 117.45454545454545,
+          "wrong": 0.0,
+          "false_per_hour": 1.7431666666666665,
+          "delta120_B2": -0.212,
+          "ci95": [
+            -0.252,
+            -0.176
+          ]
+        },
+        "B1": {
+          "contact60": 0.18,
+          "contact120": 0.278,
+          "contact_min": 86.25698324022346,
+          "wrong": 0.018,
+          "false_per_hour": 1.4141666666666668,
+          "delta120_B2": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "B2": {
+          "contact60": 0.18,
+          "contact120": 0.278,
+          "contact_min": 86.25698324022346,
+          "wrong": 0.018,
+          "false_per_hour": 1.4141666666666668,
+          "delta120_B2": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "ours": {
+          "contact60": 0.18,
+          "contact120": 0.278,
+          "contact_min": 88.16666666666667,
+          "wrong": 0.028,
+          "false_per_hour": 1.7778333333333332,
+          "delta120_B2": 0.0,
+          "ci95": [
+            -0.006,
+            0.006
+          ]
+        },
+        "low": {
+          "contact60": 0.18,
+          "contact120": 0.282,
+          "contact_min": 78.78787878787878,
+          "wrong": 0.022,
+          "false_per_hour": 1.7843333333333335,
+          "delta120_B2": 0.004,
+          "ci95": [
+            -0.004,
+            0.014
+          ]
+        },
+        "high": {
+          "contact60": 0.18,
+          "contact120": 0.276,
+          "contact_min": 90.67039106145252,
+          "wrong": 0.03,
+          "false_per_hour": 1.7291666666666667,
+          "delta120_B2": -0.002,
+          "ci95": [
+            -0.008,
+            0.0
+          ]
+        }
+      },
+      "gates": [
+        "action orders",
+        "large gain"
+      ]
+    },
+    {
+      "start": 900,
+      "reviewers": 1,
+      "identical_orders": {
+        "B1/B0": 0,
+        "B2/B0": 0,
+        "B2/B1": 492,
+        "ours/B0": 0,
+        "ours/B1": 30,
+        "ours/B2": 30
+      },
+      "distinct": 0.016,
+      "metrics": {
+        "B0": {
+          "contact60": 0.066,
+          "contact120": 0.066,
+          "contact_min": 117.45454545454545,
+          "wrong": 0.0,
+          "false_per_hour": 1.759,
+          "delta120_B2": -0.212,
+          "ci95": [
+            -0.25,
+            -0.17795000000000002
+          ]
+        },
+        "B1": {
+          "contact60": 0.18,
+          "contact120": 0.278,
+          "contact_min": 86.42458100558659,
+          "wrong": 0.018,
+          "false_per_hour": 1.625,
+          "delta120_B2": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "B2": {
+          "contact60": 0.18,
+          "contact120": 0.278,
+          "contact_min": 86.42458100558659,
+          "wrong": 0.018,
+          "false_per_hour": 1.625,
+          "delta120_B2": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "ours": {
+          "contact60": 0.18,
+          "contact120": 0.276,
+          "contact_min": 89.61111111111111,
+          "wrong": 0.018,
+          "false_per_hour": 2.1406666666666667,
+          "delta120_B2": -0.002,
+          "ci95": [
+            -0.006,
+            0.0
+          ]
+        },
+        "low": {
+          "contact60": 0.18,
+          "contact120": 0.28,
+          "contact_min": 77.92682926829268,
+          "wrong": 0.014,
+          "false_per_hour": 1.9693333333333332,
+          "delta120_B2": 0.002,
+          "ci95": [
+            -0.008,
+            0.012
+          ]
+        },
+        "high": {
+          "contact60": 0.18,
+          "contact120": 0.28,
+          "contact_min": 83.48571428571428,
+          "wrong": 0.018,
+          "false_per_hour": 2.243,
+          "delta120_B2": 0.002,
+          "ci95": [
+            -0.004,
+            0.01
+          ]
+        }
+      },
+      "gates": [
+        "action orders",
+        "large gain"
+      ]
+    },
+    {
+      "start": 900,
+      "reviewers": 4,
+      "identical_orders": {
+        "B1/B0": 0,
+        "B2/B0": 0,
+        "B2/B1": 485,
+        "ours/B0": 0,
+        "ours/B1": 0,
+        "ours/B2": 0
+      },
+      "distinct": 0.03,
+      "metrics": {
+        "B0": {
+          "contact60": 0.066,
+          "contact120": 0.066,
+          "contact_min": 117.45454545454545,
+          "wrong": 0.0,
+          "false_per_hour": 1.2119166666666665,
+          "delta120_B2": -0.214,
+          "ci95": [
+            -0.254,
+            -0.178
+          ]
+        },
+        "B1": {
+          "contact60": 0.18,
+          "contact120": 0.28,
+          "contact_min": 86.29834254143647,
+          "wrong": 0.012,
+          "false_per_hour": 1.498,
+          "delta120_B2": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "B2": {
+          "contact60": 0.18,
+          "contact120": 0.28,
+          "contact_min": 86.29834254143647,
+          "wrong": 0.01,
+          "false_per_hour": 1.498,
+          "delta120_B2": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "ours": {
+          "contact60": 0.18,
+          "contact120": 0.278,
+          "contact_min": 89.5,
+          "wrong": 0.012,
+          "false_per_hour": 1.8428333333333333,
+          "delta120_B2": -0.002,
+          "ci95": [
+            -0.006,
+            0.0
+          ]
+        },
+        "low": {
+          "contact60": 0.18,
+          "contact120": 0.28,
+          "contact_min": 79.26829268292683,
+          "wrong": 0.01,
+          "false_per_hour": 1.86275,
+          "delta120_B2": 0.0,
+          "ci95": [
+            -0.01,
+            0.01
+          ]
+        },
+        "high": {
+          "contact60": 0.18,
+          "contact120": 0.278,
+          "contact_min": 86.81818181818181,
+          "wrong": 0.01,
+          "false_per_hour": 1.81525,
+          "delta120_B2": -0.002,
+          "ci95": [
+            -0.006,
+            0.0
+          ]
+        }
+      },
+      "gates": [
+        "action orders",
+        "large gain"
+      ]
+    },
+    {
+      "start": 1110,
+      "reviewers": 2,
+      "identical_orders": {
+        "B1/B0": 0,
+        "B2/B0": 0,
+        "B2/B1": 0,
+        "ours/B0": 0,
+        "ours/B1": 0,
+        "ours/B2": 0
+      },
+      "distinct": 1.0,
+      "metrics": {
+        "B0": {
+          "contact60": 0.066,
+          "contact120": 0.066,
+          "contact_min": 117.45454545454545,
+          "wrong": 0.0,
+          "false_per_hour": 2.105666666666667,
+          "delta120_B2": -0.214,
+          "ci95": [
+            -0.254,
+            -0.178
+          ]
+        },
+        "B1": {
+          "contact60": 0.18,
+          "contact120": 0.278,
+          "contact_min": 86.25698324022346,
+          "wrong": 0.018,
+          "false_per_hour": 1.9641666666666668,
+          "delta120_B2": -0.002,
+          "ci95": [
+            -0.02,
+            0.016
+          ]
+        },
+        "B2": {
+          "contact60": 0.18,
+          "contact120": 0.28,
+          "contact_min": 81.54761904761905,
+          "wrong": 0.018,
+          "false_per_hour": 1.9613333333333332,
+          "delta120_B2": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "ours": {
+          "contact60": 0.18,
+          "contact120": 0.278,
+          "contact_min": 82.60355029585799,
+          "wrong": 0.026,
+          "false_per_hour": 2.6086666666666667,
+          "delta120_B2": -0.002,
+          "ci95": [
+            -0.02,
+            0.016
+          ]
+        },
+        "low": {
+          "contact60": 0.18,
+          "contact120": 0.282,
+          "contact_min": 83.70588235294117,
+          "wrong": 0.022,
+          "false_per_hour": 2.613666666666667,
+          "delta120_B2": 0.002,
+          "ci95": [
+            -0.014,
+            0.016
+          ]
+        },
+        "high": {
+          "contact60": 0.18,
+          "contact120": 0.276,
+          "contact_min": 88.24858757062147,
+          "wrong": 0.026,
+          "false_per_hour": 2.727666666666667,
+          "delta120_B2": -0.004,
+          "ci95": [
+            -0.02005,
+            0.014
+          ]
+        }
+      },
+      "gates": [
+        "large gain"
+      ]
+    },
+    {
+      "start": 1110,
+      "reviewers": 1,
+      "identical_orders": {
+        "B1/B0": 0,
+        "B2/B0": 0,
+        "B2/B1": 0,
+        "ours/B0": 0,
+        "ours/B1": 0,
+        "ours/B2": 0
+      },
+      "distinct": 1.0,
+      "metrics": {
+        "B0": {
+          "contact60": 0.066,
+          "contact120": 0.066,
+          "contact_min": 117.45454545454545,
+          "wrong": 0.0,
+          "false_per_hour": 2.208666666666667,
+          "delta120_B2": -0.214,
+          "ci95": [
+            -0.254,
+            -0.178
+          ]
+        },
+        "B1": {
+          "contact60": 0.18,
+          "contact120": 0.278,
+          "contact_min": 86.42458100558659,
+          "wrong": 0.018,
+          "false_per_hour": 2.121,
+          "delta120_B2": -0.002,
+          "ci95": [
+            -0.02,
+            0.016
+          ]
+        },
+        "B2": {
+          "contact60": 0.18,
+          "contact120": 0.28,
+          "contact_min": 81.48809523809524,
+          "wrong": 0.018,
+          "false_per_hour": 2.195,
+          "delta120_B2": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "ours": {
+          "contact60": 0.18,
+          "contact120": 0.28,
+          "contact_min": 78.10975609756098,
+          "wrong": 0.016,
+          "false_per_hour": 3.180333333333333,
+          "delta120_B2": 0.0,
+          "ci95": [
+            -0.016,
+            0.016
+          ]
+        },
+        "low": {
+          "contact60": 0.18,
+          "contact120": 0.282,
+          "contact_min": 83.6470588235294,
+          "wrong": 0.012,
+          "false_per_hour": 3.180333333333333,
+          "delta120_B2": 0.002,
+          "ci95": [
+            -0.014,
+            0.016
+          ]
+        },
+        "high": {
+          "contact60": 0.18,
+          "contact120": 0.276,
+          "contact_min": 88.24858757062147,
+          "wrong": 0.016,
+          "false_per_hour": 3.183,
+          "delta120_B2": -0.004,
+          "ci95": [
+            -0.02005,
+            0.014
+          ]
+        }
+      },
+      "gates": [
+        "large gain"
+      ]
+    },
+    {
+      "start": 1110,
+      "reviewers": 4,
+      "identical_orders": {
+        "B1/B0": 0,
+        "B2/B0": 0,
+        "B2/B1": 0,
+        "ours/B0": 0,
+        "ours/B1": 0,
+        "ours/B2": 0
+      },
+      "distinct": 1.0,
+      "metrics": {
+        "B0": {
+          "contact60": 0.066,
+          "contact120": 0.066,
+          "contact_min": 117.45454545454545,
+          "wrong": 0.0,
+          "false_per_hour": 1.43325,
+          "delta120_B2": -0.214,
+          "ci95": [
+            -0.254,
+            -0.178
+          ]
+        },
+        "B1": {
+          "contact60": 0.18,
+          "contact120": 0.278,
+          "contact_min": 85.75418994413408,
+          "wrong": 0.01,
+          "false_per_hour": 2.08875,
+          "delta120_B2": -0.002,
+          "ci95": [
+            -0.02,
+            0.016
+          ]
+        },
+        "B2": {
+          "contact60": 0.18,
+          "contact120": 0.28,
+          "contact_min": 81.54761904761905,
+          "wrong": 0.01,
+          "false_per_hour": 2.10875,
+          "delta120_B2": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "ours": {
+          "contact60": 0.18,
+          "contact120": 0.278,
+          "contact_min": 82.26190476190476,
+          "wrong": 0.01,
+          "false_per_hour": 2.3241666666666667,
+          "delta120_B2": -0.002,
+          "ci95": [
+            -0.02,
+            0.016
+          ]
+        },
+        "low": {
+          "contact60": 0.18,
+          "contact120": 0.282,
+          "contact_min": 83.37278106508876,
+          "wrong": 0.01,
+          "false_per_hour": 2.42625,
+          "delta120_B2": 0.002,
+          "ci95": [
+            -0.014,
+            0.016
+          ]
+        },
+        "high": {
+          "contact60": 0.18,
+          "contact120": 0.278,
+          "contact_min": 81.80232558139535,
+          "wrong": 0.01,
+          "false_per_hour": 2.22625,
+          "delta120_B2": -0.002,
+          "ci95": [
+            -0.02,
+            0.016
+          ]
+        }
+      },
+      "gates": [
+        "large gain"
+      ]
+    }
+  ],
+  "switch_to_perception": true
+}

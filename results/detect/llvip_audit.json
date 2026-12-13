@@ -1,0 +1,378 @@
+{
+  "llvip_dir": "/dev/shm/last-seen-hack/detect/data/LLVIP",
+  "filename_overlap_train_test": 0,
+  "train_scene_prefixes": {
+    "01": 597,
+    "02": 500,
+    "03": 473,
+    "04": 473,
+    "05": 428,
+    "06": 515,
+    "07": 452,
+    "08": 1518,
+    "09": 1258,
+    "10": 1313,
+    "11": 468,
+    "12": 461,
+    "13": 500,
+    "14": 558,
+    "15": 603,
+    "16": 567,
+    "17": 512,
+    "18": 406,
+    "25": 423
+  },
+  "test_scene_prefixes": {
+    "19": 827,
+    "20": 319,
+    "21": 436,
+    "22": 381,
+    "23": 467,
+    "24": 500,
+    "26": 533
+  },
+  "shared_scene_prefixes": [],
+  "splits_stats": {
+    "train": {
+      "n_images": 12025,
+      "n_boxes": 34135,
+      "n_empty_images": 2,
+      "classes": {
+        "person": 34135
+      },
+      "xml_image_sizes": {
+        "1280x1024": 12025
+      },
+      "height_bin_counts": {
+        "<32": 22,
+        "32-48": 47,
+        "48-64": 143,
+        "64-96": 511,
+        "96-128": 937,
+        ">128": 32475
+      },
+      "height_min": 1.0,
+      "height_median": 222.0,
+      "height_max": 397.0
+    },
+    "test": {
+      "n_images": 3463,
+      "n_boxes": 8302,
+      "n_empty_images": 0,
+      "classes": {
+        "person": 8302
+      },
+      "xml_image_sizes": {
+        "1280x1024": 3463
+      },
+      "height_bin_counts": {
+        "<32": 3,
+        "32-48": 56,
+        "48-64": 64,
+        "64-96": 222,
+        "96-128": 302,
+        ">128": 7655
+      },
+      "height_min": 26.0,
+      "height_median": 247.0,
+      "height_max": 417.0
+    }
+  },
+  "train_val_split": {
+    "val_scenes": [
+      "16",
+      "17",
+      "18",
+      "25"
+    ],
+    "n_train_fit": 10117,
+    "n_train_val": 1908,
+    "val_height_bins": {
+      "<32": 1,
+      "32-48": 6,
+      "48-64": 8,
+      "64-96": 45,
+      "96-128": 111,
+      ">128": 3819
+    }
+  },
+  "leakage": {
+    "infrared": {
+      "actual_image_sizes": {
+        "1280x1024": 15488
+      },
+      "summary": {
+        "hamming_eq_0": 0,
+        "hamming_le_2": 0,
+        "hamming_le_4": 0,
+        "hamming_le_6": 0,
+        "hamming_le_8": 0,
+        "hamming_le_10": 1,
+        "hamming_gt_10": 3462,
+        "min_hamming_overall": 10,
+        "median_hamming": 18.0,
+        "p05_hamming": 14.0,
+        "l1_lt_5_at_nn": 0,
+        "l1_lt_10_at_nn": 0
+      },
+      "by_test_prefix": {
+        "19": {
+          "n": 827,
+          "min_ham": 12,
+          "median_ham": 18.0,
+          "le_6": 0,
+          "le_10": 0
+        },
+        "20": {
+          "n": 319,
+          "min_ham": 14,
+          "median_ham": 16.0,
+          "le_6": 0,
+          "le_10": 0
+        },
+        "21": {
+          "n": 436,
+          "min_ham": 10,
+          "median_ham": 18.0,
+          "le_6": 0,
+          "le_10": 1
+        },
+        "22": {
+          "n": 381,
+          "min_ham": 12,
+          "median_ham": 16.0,
+          "le_6": 0,
+          "le_10": 0
+        },
+        "23": {
+          "n": 467,
+          "min_ham": 14,
+          "median_ham": 18.0,
+          "le_6": 0,
+          "le_10": 0
+        },
+        "24": {
+          "n": 500,
+          "min_ham": 12,
+          "median_ham": 16.0,
+          "le_6": 0,
+          "le_10": 0
+        },
+        "26": {
+          "n": 533,
+          "min_ham": 12,
+          "median_ham": 18.0,
+          "le_6": 0,
+          "le_10": 0
+        }
+      },
+      "closest_10_pairs": [
+        {
+          "test": "210038.jpg",
+          "nearest_train": "080677.jpg",
+          "hamming": 10,
+          "pixel_l1": 55.39
+        },
+        {
+          "test": "220190.jpg",
+          "nearest_train": "050036.jpg",
+          "hamming": 12,
+          "pixel_l1": 24.03
+        },
+        {
+          "test": "190510.jpg",
+          "nearest_train": "030334.jpg",
+          "hamming": 12,
+          "pixel_l1": 54.45
+        },
+        {
+          "test": "240412.jpg",
+          "nearest_train": "080405.jpg",
+          "hamming": 12,
+          "pixel_l1": 37.52
+        },
+        {
+          "test": "190712.jpg",
+          "nearest_train": "030334.jpg",
+          "hamming": 12,
+          "pixel_l1": 53.04
+        },
+        {
+          "test": "190766.jpg",
+          "nearest_train": "030334.jpg",
+          "hamming": 12,
+          "pixel_l1": 41.21
+        },
+        {
+          "test": "190734.jpg",
+          "nearest_train": "030031.jpg",
+          "hamming": 12,
+          "pixel_l1": 57.53
+        },
+        {
+          "test": "240427.jpg",
+          "nearest_train": "081325.jpg",
+          "hamming": 12,
+          "pixel_l1": 34.73
+        },
+        {
+          "test": "260249.jpg",
+          "nearest_train": "030278.jpg",
+          "hamming": 12,
+          "pixel_l1": 42.5
+        },
+        {
+          "test": "190179.jpg",
+          "nearest_train": "030275.jpg",
+          "hamming": 12,
+          "pixel_l1": 68.2
+        }
+      ],
+      "elapsed_sec": 154.6
+    },
+    "visible": {
+      "actual_image_sizes": {
+        "1280x1024": 15488
+      },
+      "summary": {
+        "hamming_eq_0": 0,
+        "hamming_le_2": 0,
+        "hamming_le_4": 1,
+        "hamming_le_6": 1,
+        "hamming_le_8": 10,
+        "hamming_le_10": 48,
+        "hamming_gt_10": 3415,
+        "min_hamming_overall": 4,
+        "median_hamming": 18.0,
+        "p05_hamming": 12.0,
+        "l1_lt_5_at_nn": 0,
+        "l1_lt_10_at_nn": 99
+      },
+      "by_test_prefix": {
+        "19": {
+          "n": 827,
+          "min_ham": 10,
+          "median_ham": 18.0,
+          "le_6": 0,
+          "le_10": 1
+        },
+        "20": {
+          "n": 319,
+          "min_ham": 8,
+          "median_ham": 12.0,
+          "le_6": 0,
+          "le_10": 21
+        },
+        "21": {
+          "n": 436,
+          "min_ham": 10,
+          "median_ham": 18.0,
+          "le_6": 0,
+          "le_10": 1
+        },
+        "22": {
+          "n": 381,
+          "min_ham": 12,
+          "median_ham": 18.0,
+          "le_6": 0,
+          "le_10": 0
+        },
+        "23": {
+          "n": 467,
+          "min_ham": 8,
+          "median_ham": 18.0,
+          "le_6": 0,
+          "le_10": 5
+        },
+        "24": {
+          "n": 500,
+          "min_ham": 4,
+          "median_ham": 18.0,
+          "le_6": 1,
+          "le_10": 14
+        },
+        "26": {
+          "n": 533,
+          "min_ham": 8,
+          "median_ham": 18.0,
+          "le_6": 0,
+          "le_10": 6
+        }
+      },
+      "closest_10_pairs": [
+        {
+          "test": "240280.jpg",
+          "nearest_train": "110170.jpg",
+          "hamming": 4,
+          "pixel_l1": 9.24
+        },
+        {
+          "test": "260505.jpg",
+          "nearest_train": "081204.jpg",
+          "hamming": 8,
+          "pixel_l1": 18.37
+        },
+        {
+          "test": "240065.jpg",
+          "nearest_train": "010353.jpg",
+          "hamming": 8,
+          "pixel_l1": 20.18
+        },
+        {
+          "test": "200221.jpg",
+          "nearest_train": "081204.jpg",
+          "hamming": 8,
+          "pixel_l1": 18.17
+        },
+        {
+          "test": "230245.jpg",
+          "nearest_train": "050239.jpg",
+          "hamming": 8,
+          "pixel_l1": 15.71
+        },
+        {
+          "test": "230220.jpg",
+          "nearest_train": "050026.jpg",
+          "hamming": 8,
+          "pixel_l1": 15.48
+        },
+        {
+          "test": "240213.jpg",
+          "nearest_train": "110088.jpg",
+          "hamming": 8,
+          "pixel_l1": 17.18
+        },
+        {
+          "test": "230458.jpg",
+          "nearest_train": "110422.jpg",
+          "hamming": 8,
+          "pixel_l1": 8.02
+        },
+        {
+          "test": "240308.jpg",
+          "nearest_train": "060091.jpg",
+          "hamming": 8,
+          "pixel_l1": 14.17
+        },
+        {
+          "test": "240288.jpg",
+          "nearest_train": "110088.jpg",
+          "hamming": 8,
+          "pixel_l1": 16.39
+        }
+      ],
+      "elapsed_sec": 165.52
+    }
+  },
+  "overlay_files": [
+    "/dev/shm/last-seen-hack/detect/work/results/overlays/gt_overlay_190029_visible.png",
+    "/dev/shm/last-seen-hack/detect/work/results/overlays/gt_overlay_190029_infrared.png",
+    "/dev/shm/last-seen-hack/detect/work/results/overlays/gt_overlay_210218_visible.png",
+    "/dev/shm/last-seen-hack/detect/work/results/overlays/gt_overlay_210218_infrared.png",
+    "/dev/shm/last-seen-hack/detect/work/results/overlays/gt_overlay_190001_visible.png",
+    "/dev/shm/last-seen-hack/detect/work/results/overlays/gt_overlay_190001_infrared.png",
+    "/dev/shm/last-seen-hack/detect/work/results/overlays/gt_overlay_220150_visible.png",
+    "/dev/shm/last-seen-hack/detect/work/results/overlays/gt_overlay_220150_infrared.png"
+  ],
+  "total_elapsed_sec": 322.7
+}

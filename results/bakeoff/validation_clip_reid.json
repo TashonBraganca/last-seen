@@ -1,0 +1,781 @@
+{
+  "eval_sha256": "3a0f96b5e45664438e0617b7e23d31d9a1e4552c0d6482855bb39c199851ecda",
+  "plan_sha256": "29e6b3691e8c4725c4a52ed7849785db3a2171b64280fb1422665b4f0d91a4c2",
+  "plan_lock_sha256": "74f7e29fb19704eac83965a378d0cb2f8ceb4b638fe1d429127db60d92445dcb",
+  "reference_transform_sha256": "0a3eba50c66659874e78762ca495ae47b20ed42f42d987538a3a7e50ad78bb7e",
+  "split": "validation",
+  "model": "clip_reid",
+  "load": {
+    "weights": "/dev/shm/last-seen-hack/reid/weights/MSMT17_clipreid_ViT-B-16_60.pth",
+    "sha256": "9974ef57c418e8c88e59581f66f3f53fbe02f879311f7438009f84fd150b1c63",
+    "matched": 162,
+    "missing": [],
+    "unexpected": [
+      "classifier.weight",
+      "classifier_proj.weight",
+      "prompt_learner.cls_ctx",
+      "prompt_learner.token_prefix",
+      "prompt_learner.token_suffix",
+      "text_encoder.ln_final.bias",
+      "text_encoder.ln_final.weight",
+      "text_encoder.positional_embedding",
+      "text_encoder.text_projection",
+      "text_encoder.transformer.resblocks.0.attn.in_proj_bias",
+      "text_encoder.transformer.resblocks.0.attn.in_proj_weight",
+      "text_encoder.transformer.resblocks.0.attn.out_proj.bias",
+      "text_encoder.transformer.resblocks.0.attn.out_proj.weight",
+      "text_encoder.transformer.resblocks.0.ln_1.bias",
+      "text_encoder.transformer.resblocks.0.ln_1.weight",
+      "text_encoder.transformer.resblocks.0.ln_2.bias",
+      "text_encoder.transformer.resblocks.0.ln_2.weight",
+      "text_encoder.transformer.resblocks.0.mlp.c_fc.bias",
+      "text_encoder.transformer.resblocks.0.mlp.c_fc.weight",
+      "text_encoder.transformer.resblocks.0.mlp.c_proj.bias",
+      "text_encoder.transformer.resblocks.0.mlp.c_proj.weight",
+      "text_encoder.transformer.resblocks.1.attn.in_proj_bias",
+      "text_encoder.transformer.resblocks.1.attn.in_proj_weight",
+      "text_encoder.transformer.resblocks.1.attn.out_proj.bias",
+      "text_encoder.transformer.resblocks.1.attn.out_proj.weight",
+      "text_encoder.transformer.resblocks.1.ln_1.bias",
+      "text_encoder.transformer.resblocks.1.ln_1.weight",
+      "text_encoder.transformer.resblocks.1.ln_2.bias",
+      "text_encoder.transformer.resblocks.1.ln_2.weight",
+      "text_encoder.transformer.resblocks.1.mlp.c_fc.bias",
+      "text_encoder.transformer.resblocks.1.mlp.c_fc.weight",
+      "text_encoder.transformer.resblocks.1.mlp.c_proj.bias",
+      "text_encoder.transformer.resblocks.1.mlp.c_proj.weight",
+      "text_encoder.transformer.resblocks.10.attn.in_proj_bias",
+      "text_encoder.transformer.resblocks.10.attn.in_proj_weight",
+      "text_encoder.transformer.resblocks.10.attn.out_proj.bias",
+      "text_encoder.transformer.resblocks.10.attn.out_proj.weight",
+      "text_encoder.transformer.resblocks.10.ln_1.bias",
+      "text_encoder.transformer.resblocks.10.ln_1.weight",
+      "text_encoder.transformer.resblocks.10.ln_2.bias",
+      "text_encoder.transformer.resblocks.10.ln_2.weight",
+      "text_encoder.transformer.resblocks.10.mlp.c_fc.bias",
+      "text_encoder.transformer.resblocks.10.mlp.c_fc.weight",
+      "text_encoder.transformer.resblocks.10.mlp.c_proj.bias",
+      "text_encoder.transformer.resblocks.10.mlp.c_proj.weight",
+      "text_encoder.transformer.resblocks.11.attn.in_proj_bias",
+      "text_encoder.transformer.resblocks.11.attn.in_proj_weight",
+      "text_encoder.transformer.resblocks.11.attn.out_proj.bias",
+      "text_encoder.transformer.resblocks.11.attn.out_proj.weight",
+      "text_encoder.transformer.resblocks.11.ln_1.bias",
+      "text_encoder.transformer.resblocks.11.ln_1.weight",
+      "text_encoder.transformer.resblocks.11.ln_2.bias",
+      "text_encoder.transformer.resblocks.11.ln_2.weight",
+      "text_encoder.transformer.resblocks.11.mlp.c_fc.bias",
+      "text_encoder.transformer.resblocks.11.mlp.c_fc.weight",
+      "text_encoder.transformer.resblocks.11.mlp.c_proj.bias",
+      "text_encoder.transformer.resblocks.11.mlp.c_proj.weight",
+      "text_encoder.transformer.resblocks.2.attn.in_proj_bias",
+      "text_encoder.transformer.resblocks.2.attn.in_proj_weight",
+      "text_encoder.transformer.resblocks.2.attn.out_proj.bias",
+      "text_encoder.transformer.resblocks.2.attn.out_proj.weight",
+      "text_encoder.transformer.resblocks.2.ln_1.bias",
+      "text_encoder.transformer.resblocks.2.ln_1.weight",
+      "text_encoder.transformer.resblocks.2.ln_2.bias",
+      "text_encoder.transformer.resblocks.2.ln_2.weight",
+      "text_encoder.transformer.resblocks.2.mlp.c_fc.bias",
+      "text_encoder.transformer.resblocks.2.mlp.c_fc.weight",
+      "text_encoder.transformer.resblocks.2.mlp.c_proj.bias",
+      "text_encoder.transformer.resblocks.2.mlp.c_proj.weight",
+      "text_encoder.transformer.resblocks.3.attn.in_proj_bias",
+      "text_encoder.transformer.resblocks.3.attn.in_proj_weight",
+      "text_encoder.transformer.resblocks.3.attn.out_proj.bias",
+      "text_encoder.transformer.resblocks.3.attn.out_proj.weight",
+      "text_encoder.transformer.resblocks.3.ln_1.bias",
+      "text_encoder.transformer.resblocks.3.ln_1.weight",
+      "text_encoder.transformer.resblocks.3.ln_2.bias",
+      "text_encoder.transformer.resblocks.3.ln_2.weight",
+      "text_encoder.transformer.resblocks.3.mlp.c_fc.bias",
+      "text_encoder.transformer.resblocks.3.mlp.c_fc.weight",
+      "text_encoder.transformer.resblocks.3.mlp.c_proj.bias",
+      "text_encoder.transformer.resblocks.3.mlp.c_proj.weight",
+      "text_encoder.transformer.resblocks.4.attn.in_proj_bias",
+      "text_encoder.transformer.resblocks.4.attn.in_proj_weight",
+      "text_encoder.transformer.resblocks.4.attn.out_proj.bias",
+      "text_encoder.transformer.resblocks.4.attn.out_proj.weight",
+      "text_encoder.transformer.resblocks.4.ln_1.bias",
+      "text_encoder.transformer.resblocks.4.ln_1.weight",
+      "text_encoder.transformer.resblocks.4.ln_2.bias",
+      "text_encoder.transformer.resblocks.4.ln_2.weight",
+      "text_encoder.transformer.resblocks.4.mlp.c_fc.bias",
+      "text_encoder.transformer.resblocks.4.mlp.c_fc.weight",
+      "text_encoder.transformer.resblocks.4.mlp.c_proj.bias",
+      "text_encoder.transformer.resblocks.4.mlp.c_proj.weight",
+      "text_encoder.transformer.resblocks.5.attn.in_proj_bias",
+      "text_encoder.transformer.resblocks.5.attn.in_proj_weight",
+      "text_encoder.transformer.resblocks.5.attn.out_proj.bias",
+      "text_encoder.transformer.resblocks.5.attn.out_proj.weight",
+      "text_encoder.transformer.resblocks.5.ln_1.bias",
+      "text_encoder.transformer.resblocks.5.ln_1.weight",
+      "text_encoder.transformer.resblocks.5.ln_2.bias",
+      "text_encoder.transformer.resblocks.5.ln_2.weight",
+      "text_encoder.transformer.resblocks.5.mlp.c_fc.bias",
+      "text_encoder.transformer.resblocks.5.mlp.c_fc.weight",
+      "text_encoder.transformer.resblocks.5.mlp.c_proj.bias",
+      "text_encoder.transformer.resblocks.5.mlp.c_proj.weight",
+      "text_encoder.transformer.resblocks.6.attn.in_proj_bias",
+      "text_encoder.transformer.resblocks.6.attn.in_proj_weight",
+      "text_encoder.transformer.resblocks.6.attn.out_proj.bias",
+      "text_encoder.transformer.resblocks.6.attn.out_proj.weight",
+      "text_encoder.transformer.resblocks.6.ln_1.bias",
+      "text_encoder.transformer.resblocks.6.ln_1.weight",
+      "text_encoder.transformer.resblocks.6.ln_2.bias",
+      "text_encoder.transformer.resblocks.6.ln_2.weight",
+      "text_encoder.transformer.resblocks.6.mlp.c_fc.bias",
+      "text_encoder.transformer.resblocks.6.mlp.c_fc.weight",
+      "text_encoder.transformer.resblocks.6.mlp.c_proj.bias",
+      "text_encoder.transformer.resblocks.6.mlp.c_proj.weight",
+      "text_encoder.transformer.resblocks.7.attn.in_proj_bias",
+      "text_encoder.transformer.resblocks.7.attn.in_proj_weight",
+      "text_encoder.transformer.resblocks.7.attn.out_proj.bias",
+      "text_encoder.transformer.resblocks.7.attn.out_proj.weight",
+      "text_encoder.transformer.resblocks.7.ln_1.bias",
+      "text_encoder.transformer.resblocks.7.ln_1.weight",
+      "text_encoder.transformer.resblocks.7.ln_2.bias",
+      "text_encoder.transformer.resblocks.7.ln_2.weight",
+      "text_encoder.transformer.resblocks.7.mlp.c_fc.bias",
+      "text_encoder.transformer.resblocks.7.mlp.c_fc.weight",
+      "text_encoder.transformer.resblocks.7.mlp.c_proj.bias",
+      "text_encoder.transformer.resblocks.7.mlp.c_proj.weight",
+      "text_encoder.transformer.resblocks.8.attn.in_proj_bias",
+      "text_encoder.transformer.resblocks.8.attn.in_proj_weight",
+      "text_encoder.transformer.resblocks.8.attn.out_proj.bias",
+      "text_encoder.transformer.resblocks.8.attn.out_proj.weight",
+      "text_encoder.transformer.resblocks.8.ln_1.bias",
+      "text_encoder.transformer.resblocks.8.ln_1.weight",
+      "text_encoder.transformer.resblocks.8.ln_2.bias",
+      "text_encoder.transformer.resblocks.8.ln_2.weight",
+      "text_encoder.transformer.resblocks.8.mlp.c_fc.bias",
+      "text_encoder.transformer.resblocks.8.mlp.c_fc.weight",
+      "text_encoder.transformer.resblocks.8.mlp.c_proj.bias",
+      "text_encoder.transformer.resblocks.8.mlp.c_proj.weight",
+      "text_encoder.transformer.resblocks.9.attn.in_proj_bias",
+      "text_encoder.transformer.resblocks.9.attn.in_proj_weight",
+      "text_encoder.transformer.resblocks.9.attn.out_proj.bias",
+      "text_encoder.transformer.resblocks.9.attn.out_proj.weight",
+      "text_encoder.transformer.resblocks.9.ln_1.bias",
+      "text_encoder.transformer.resblocks.9.ln_1.weight",
+      "text_encoder.transformer.resblocks.9.ln_2.bias",
+      "text_encoder.transformer.resblocks.9.ln_2.weight",
+      "text_encoder.transformer.resblocks.9.mlp.c_fc.bias",
+      "text_encoder.transformer.resblocks.9.mlp.c_fc.weight",
+      "text_encoder.transformer.resblocks.9.mlp.c_proj.bias",
+      "text_encoder.transformer.resblocks.9.mlp.c_proj.weight"
+    ],
+    "shape_mismatch": []
+  },
+  "image_batch": 64,
+  "n_gallery": 789,
+  "n_query": 357,
+  "cells": {
+    "clean_128": {
+      "all": {
+        "n_queries": 357,
+        "n_ids": 99,
+        "mAP": 71.56556701660156,
+        "mAP_ci95": [
+          67.38548355510169,
+          75.81074488575526
+        ],
+        "rank1": 84.03361511230469,
+        "rank1_ci95": [
+          79.15462776659959,
+          88.67503008947085
+        ]
+      },
+      "young": {
+        "n_queries": 7,
+        "n_ids": 2,
+        "mAP": 88.86380767822266,
+        "mAP_ci95": null,
+        "rank1": 100.0,
+        "rank1_ci95": null
+      },
+      "teenager": {
+        "n_queries": 277,
+        "n_ids": 78,
+        "mAP": 71.5089111328125,
+        "mAP_ci95": [
+          66.49002701126396,
+          76.63296782928302
+        ],
+        "rank1": 83.03248596191406,
+        "rank1_ci95": [
+          77.30415860735009,
+          88.3162766197607
+        ]
+      },
+      "adult": {
+        "n_queries": 73,
+        "n_ids": 19,
+        "mAP": 70.12178039550781,
+        "mAP_ci95": null,
+        "rank1": 86.3013687133789,
+        "rank1_ci95": null
+      },
+      "old": {
+        "n_queries": 0,
+        "n_ids": 0,
+        "mAP": null,
+        "rank1": null
+      },
+      "unknown": {
+        "n_queries": 0,
+        "n_ids": 0,
+        "mAP": null,
+        "rank1": null
+      }
+    },
+    "dim_48": {
+      "all": {
+        "n_queries": 357,
+        "n_ids": 99,
+        "mAP": 30.54296112060547,
+        "mAP_ci95": [
+          26.078353358626668,
+          35.29961308721047
+        ],
+        "rank1": 43.41736602783203,
+        "rank1_ci95": [
+          36.338007697346875,
+          50.13929527242652
+        ]
+      },
+      "young": {
+        "n_queries": 7,
+        "n_ids": 2,
+        "mAP": 20.7180118560791,
+        "mAP_ci95": null,
+        "rank1": 28.571430206298828,
+        "rank1_ci95": null
+      },
+      "teenager": {
+        "n_queries": 277,
+        "n_ids": 78,
+        "mAP": 31.84046745300293,
+        "mAP_ci95": [
+          26.339009986942266,
+          37.584391410838904
+        ],
+        "rank1": 42.59927749633789,
+        "rank1_ci95": [
+          34.22028216930158,
+          50.694688967136145
+        ]
+      },
+      "adult": {
+        "n_queries": 73,
+        "n_ids": 19,
+        "mAP": 26.561704635620117,
+        "mAP_ci95": null,
+        "rank1": 47.94520568847656,
+        "rank1_ci95": null
+      },
+      "old": {
+        "n_queries": 0,
+        "n_ids": 0,
+        "mAP": null,
+        "rank1": null
+      },
+      "unknown": {
+        "n_queries": 0,
+        "n_ids": 0,
+        "mAP": null,
+        "rank1": null
+      }
+    },
+    "dim_64": {
+      "all": {
+        "n_queries": 357,
+        "n_ids": 99,
+        "mAP": 42.09120178222656,
+        "mAP_ci95": [
+          37.15904203836189,
+          47.26034029866063
+        ],
+        "rank1": 59.9439811706543,
+        "rank1_ci95": [
+          53.18515678059873,
+          66.66666666666667
+        ]
+      },
+      "young": {
+        "n_queries": 7,
+        "n_ids": 2,
+        "mAP": 44.18998718261719,
+        "mAP_ci95": null,
+        "rank1": 57.142860412597656,
+        "rank1_ci95": null
+      },
+      "teenager": {
+        "n_queries": 277,
+        "n_ids": 78,
+        "mAP": 43.35075759887695,
+        "mAP_ci95": [
+          37.73071742612605,
+          49.43111663329879
+        ],
+        "rank1": 60.28881072998047,
+        "rank1_ci95": [
+          53.02910685805423,
+          67.83344392833443
+        ]
+      },
+      "adult": {
+        "n_queries": 73,
+        "n_ids": 19,
+        "mAP": 37.11046600341797,
+        "mAP_ci95": null,
+        "rank1": 58.904109954833984,
+        "rank1_ci95": null
+      },
+      "old": {
+        "n_queries": 0,
+        "n_ids": 0,
+        "mAP": null,
+        "rank1": null
+      },
+      "unknown": {
+        "n_queries": 0,
+        "n_ids": 0,
+        "mAP": null,
+        "rank1": null
+      }
+    },
+    "gray_48": {
+      "all": {
+        "n_queries": 357,
+        "n_ids": 99,
+        "mAP": 28.994915008544922,
+        "mAP_ci95": [
+          24.86545782282453,
+          33.786784735646044
+        ],
+        "rank1": 39.2156867980957,
+        "rank1_ci95": [
+          32.17990121580547,
+          47.339672711189735
+        ]
+      },
+      "young": {
+        "n_queries": 7,
+        "n_ids": 2,
+        "mAP": 48.91779327392578,
+        "mAP_ci95": null,
+        "rank1": 57.142860412597656,
+        "rank1_ci95": null
+      },
+      "teenager": {
+        "n_queries": 277,
+        "n_ids": 78,
+        "mAP": 26.747196197509766,
+        "mAP_ci95": [
+          22.418382049616646,
+          31.280490246062083
+        ],
+        "rank1": 36.462093353271484,
+        "rank1_ci95": [
+          28.134258184351054,
+          45.09236770691994
+        ]
+      },
+      "adult": {
+        "n_queries": 73,
+        "n_ids": 19,
+        "mAP": 35.6135368347168,
+        "mAP_ci95": null,
+        "rank1": 47.94520568847656,
+        "rank1_ci95": null
+      },
+      "old": {
+        "n_queries": 0,
+        "n_ids": 0,
+        "mAP": null,
+        "rank1": null
+      },
+      "unknown": {
+        "n_queries": 0,
+        "n_ids": 0,
+        "mAP": null,
+        "rank1": null
+      }
+    },
+    "gray_64": {
+      "all": {
+        "n_queries": 357,
+        "n_ids": 99,
+        "mAP": 37.552677154541016,
+        "mAP_ci95": [
+          32.8176484353407,
+          42.7284934763264
+        ],
+        "rank1": 49.299720764160156,
+        "rank1_ci95": [
+          42.19567255116388,
+          56.77286289312116
+        ]
+      },
+      "young": {
+        "n_queries": 7,
+        "n_ids": 2,
+        "mAP": 48.532554626464844,
+        "mAP_ci95": null,
+        "rank1": 57.142860412597656,
+        "rank1_ci95": null
+      },
+      "teenager": {
+        "n_queries": 277,
+        "n_ids": 78,
+        "mAP": 35.02975845336914,
+        "mAP_ci95": [
+          30.110160572639824,
+          40.14496258926507
+        ],
+        "rank1": 46.20938491821289,
+        "rank1_ci95": [
+          38.02764929057741,
+          54.682531269874914
+        ]
+      },
+      "adult": {
+        "n_queries": 73,
+        "n_ids": 19,
+        "mAP": 46.073036193847656,
+        "mAP_ci95": null,
+        "rank1": 60.27397537231445,
+        "rank1_ci95": null
+      },
+      "old": {
+        "n_queries": 0,
+        "n_ids": 0,
+        "mAP": null,
+        "rank1": null
+      },
+      "unknown": {
+        "n_queries": 0,
+        "n_ids": 0,
+        "mAP": null,
+        "rank1": null
+      }
+    },
+    "nir_proxy_48": {
+      "all": {
+        "n_queries": 357,
+        "n_ids": 99,
+        "mAP": 26.685731887817383,
+        "mAP_ci95": [
+          22.477078167527782,
+          31.446763151980075
+        ],
+        "rank1": 31.092437744140625,
+        "rank1_ci95": [
+          24.323758115657554,
+          38.643377705064324
+        ]
+      },
+      "young": {
+        "n_queries": 7,
+        "n_ids": 2,
+        "mAP": 49.1026725769043,
+        "mAP_ci95": null,
+        "rank1": 57.142860412597656,
+        "rank1_ci95": null
+      },
+      "teenager": {
+        "n_queries": 277,
+        "n_ids": 78,
+        "mAP": 23.73635482788086,
+        "mAP_ci95": [
+          19.565124010133378,
+          28.138548647689497
+        ],
+        "rank1": 27.43682289123535,
+        "rank1_ci95": [
+          20.075688453881884,
+          35.636458005662156
+        ]
+      },
+      "adult": {
+        "n_queries": 73,
+        "n_ids": 19,
+        "mAP": 35.72764587402344,
+        "mAP_ci95": null,
+        "rank1": 42.46575164794922,
+        "rank1_ci95": null
+      },
+      "old": {
+        "n_queries": 0,
+        "n_ids": 0,
+        "mAP": null,
+        "rank1": null
+      },
+      "unknown": {
+        "n_queries": 0,
+        "n_ids": 0,
+        "mAP": null,
+        "rank1": null
+      }
+    },
+    "nir_proxy_64": {
+      "all": {
+        "n_queries": 357,
+        "n_ids": 99,
+        "mAP": 35.358585357666016,
+        "mAP_ci95": [
+          30.716139709530832,
+          40.772469740512086
+        ],
+        "rank1": 46.21848678588867,
+        "rank1_ci95": [
+          39.009165613147914,
+          53.97386238387655
+        ]
+      },
+      "young": {
+        "n_queries": 7,
+        "n_ids": 2,
+        "mAP": 49.76335525512695,
+        "mAP_ci95": null,
+        "rank1": 57.142860412597656,
+        "rank1_ci95": null
+      },
+      "teenager": {
+        "n_queries": 277,
+        "n_ids": 78,
+        "mAP": 32.11777114868164,
+        "mAP_ci95": [
+          27.13261196769133,
+          37.195303981138714
+        ],
+        "rank1": 42.2382698059082,
+        "rank1_ci95": [
+          34.07367149758454,
+          50.54171460308644
+        ]
+      },
+      "adult": {
+        "n_queries": 73,
+        "n_ids": 19,
+        "mAP": 46.27467727661133,
+        "mAP_ci95": null,
+        "rank1": 60.27397537231445,
+        "rank1_ci95": null
+      },
+      "old": {
+        "n_queries": 0,
+        "n_ids": 0,
+        "mAP": null,
+        "rank1": null
+      },
+      "unknown": {
+        "n_queries": 0,
+        "n_ids": 0,
+        "mAP": null,
+        "rank1": null
+      }
+    },
+    "dim_gray_48": {
+      "all": {
+        "n_queries": 357,
+        "n_ids": 99,
+        "mAP": 11.651416778564453,
+        "mAP_ci95": [
+          9.108178954352274,
+          14.72041355070934
+        ],
+        "rank1": 16.80672264099121,
+        "rank1_ci95": [
+          11.412439613526569,
+          22.432846111417536
+        ]
+      },
+      "young": {
+        "n_queries": 7,
+        "n_ids": 2,
+        "mAP": 18.734119415283203,
+        "mAP_ci95": null,
+        "rank1": 42.85714340209961,
+        "rank1_ci95": null
+      },
+      "teenager": {
+        "n_queries": 277,
+        "n_ids": 78,
+        "mAP": 10.300713539123535,
+        "mAP_ci95": [
+          7.727613821428676,
+          13.496972392188887
+        ],
+        "rank1": 13.718411445617676,
+        "rank1_ci95": [
+          8.365019011406844,
+          20.07175120917776
+        ]
+      },
+      "adult": {
+        "n_queries": 73,
+        "n_ids": 19,
+        "mAP": 16.0975284576416,
+        "mAP_ci95": null,
+        "rank1": 26.02739715576172,
+        "rank1_ci95": null
+      },
+      "old": {
+        "n_queries": 0,
+        "n_ids": 0,
+        "mAP": null,
+        "rank1": null
+      },
+      "unknown": {
+        "n_queries": 0,
+        "n_ids": 0,
+        "mAP": null,
+        "rank1": null
+      }
+    },
+    "dim_gray_64": {
+      "all": {
+        "n_queries": 357,
+        "n_ids": 99,
+        "mAP": 16.53066062927246,
+        "mAP_ci95": [
+          13.253463638093741,
+          20.334855904605398
+        ],
+        "rank1": 22.969188690185547,
+        "rank1_ci95": [
+          16.85706260032103,
+          29.345183133271775
+        ]
+      },
+      "young": {
+        "n_queries": 7,
+        "n_ids": 2,
+        "mAP": 47.628135681152344,
+        "mAP_ci95": null,
+        "rank1": 57.142860412597656,
+        "rank1_ci95": null
+      },
+      "teenager": {
+        "n_queries": 277,
+        "n_ids": 78,
+        "mAP": 14.266488075256348,
+        "mAP_ci95": [
+          11.297871556473128,
+          17.79331196101856
+        ],
+        "rank1": 19.133573532104492,
+        "rank1_ci95": [
+          13.38226215559701,
+          25.781880040322577
+        ]
+      },
+      "adult": {
+        "n_queries": 73,
+        "n_ids": 19,
+        "mAP": 22.140159606933594,
+        "mAP_ci95": null,
+        "rank1": 34.24657440185547,
+        "rank1_ci95": null
+      },
+      "old": {
+        "n_queries": 0,
+        "n_ids": 0,
+        "mAP": null,
+        "rank1": null
+      },
+      "unknown": {
+        "n_queries": 0,
+        "n_ids": 0,
+        "mAP": null,
+        "rank1": null
+      }
+    }
+  },
+  "pixels": {
+    "clean_128": {
+      "mean_rgb": [
+        0.4122925102710724,
+        0.39315640926361084,
+        0.38706064224243164
+      ],
+      "mean_luma": 0.3981831860244274,
+      "mean_chroma": 0.06557343155145645
+    },
+    "dim_48": {
+      "mean_rgb": [
+        0.09439175575971603,
+        0.08579761534929276,
+        0.08384549617767334
+      ],
+      "mean_luma": 0.08814472174644469,
+      "mean_chroma": 0.04283119738101959
+    },
+    "dim_64": {
+      "mean_rgb": [
+        0.09576490521430969,
+        0.08707574754953384,
+        0.0851171612739563
+      ],
+      "mean_luma": 0.08945052685588599,
+      "mean_chroma": 0.04314246028661728
+    },
+    "gray_48": {
+      "mean_rgb": [
+        0.39817947149276733,
+        0.39817947149276733,
+        0.39817947149276733
+      ],
+      "mean_luma": 0.39817947149276733,
+      "mean_chroma": 0.0
+    },
+    "gray_64": {
+      "mean_rgb": [
+        0.3981831967830658,
+        0.3981831967830658,
+        0.3981831967830658
+      ],
+      "mean_luma": 0.3981831967830658,
+      "mean_chroma": 0.0
+    },
+    "nir_proxy_48": {
+      "mean_rgb": [
+        0.4122863709926605,
+        0.4122863709926605,
+        0.4122863709926605
+      ],
+      "mean_luma": 0.4122863709926605,
+      "mean_chroma": 0.0
+    },
+    "nir_proxy_64": {
+      "mean_rgb": [
+        0.4122925102710724,
+        0.4122925102710724,
+        0.4122925102710724
+      ],
+      "mean_luma": 0.41229251027107233,
+      "mean_chroma": 0.0
+    },
+    "dim_gray_48": {
+      "mean_rgb": [
+        0.0881141945719719,
+        0.0881141945719719,
+        0.0881141945719719
+      ],
+      "mean_luma": 0.0881141945719719,
+      "mean_chroma": 0.0
+    },
+    "dim_gray_64": {
+      "mean_rgb": [
+        0.08945134282112122,
+        0.08945134282112122,
+        0.08945134282112122
+      ],
+      "mean_luma": 0.0894513428211212,
+      "mean_chroma": 0.0
+    }
+  },
+  "peak_gpu_bytes": 472349184
+}

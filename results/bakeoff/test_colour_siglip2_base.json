@@ -1,0 +1,1361 @@
+{
+  "eval_sha256": "3a0f96b5e45664438e0617b7e23d31d9a1e4552c0d6482855bb39c199851ecda",
+  "plan_sha256": "29e6b3691e8c4725c4a52ed7849785db3a2171b64280fb1422665b4f0d91a4c2",
+  "plan_lock_sha256": "74f7e29fb19704eac83965a378d0cb2f8ceb4b638fe1d429127db60d92445dcb",
+  "reference_transform_sha256": "0a3eba50c66659874e78762ca495ae47b20ed42f42d987538a3a7e50ad78bb7e",
+  "model": "siglip2_base",
+  "load": {
+    "weights": "/dev/shm/last-seen-hack/bakeoff/weights/siglip2/model.safetensors",
+    "sha256": "612923381c76ec5a9bed335d1c48827e3f2e506ac31b044b63b2031fadee6a0b",
+    "matched": 408,
+    "missing": [],
+    "unexpected": [],
+    "shape_mismatch": []
+  },
+  "prompts": [
+    "a photo of a person wearing a black top",
+    "a photo of a person wearing a white top",
+    "a photo of a person wearing a red top",
+    "a photo of a person wearing a purple top",
+    "a photo of a person wearing a yellow top",
+    "a photo of a person wearing a gray top",
+    "a photo of a person wearing a blue top",
+    "a photo of a person wearing a green top",
+    "a photo of a person in black lower-body clothing",
+    "a photo of a person in white lower-body clothing",
+    "a photo of a person in pink lower-body clothing",
+    "a photo of a person in purple lower-body clothing",
+    "a photo of a person in yellow lower-body clothing",
+    "a photo of a person in gray lower-body clothing",
+    "a photo of a person in blue lower-body clothing",
+    "a photo of a person in green lower-body clothing",
+    "a photo of a person in brown lower-body clothing"
+  ],
+  "cells": {
+    "clean_32": {
+      "upper": {
+        "n_queries": 11966,
+        "n_ids": 681,
+        "accuracy": 71.5443757312385,
+        "accuracy_ci95": [
+          68.90626336184503,
+          74.22949545397057
+        ],
+        "confident_wrong": 18.318569279625606,
+        "confident_wrong_ci95": [
+          16.29973802395791,
+          20.359071661839856
+        ],
+        "mean_per_colour_accuracy": 73.3953568173562,
+        "majority_baseline": 29.17432726057162,
+        "uniform_chance": 12.5,
+        "label_counts": {
+          "black": 1759,
+          "white": 3491,
+          "red": 1354,
+          "purple": 363,
+          "yellow": 1195,
+          "gray": 1755,
+          "blue": 1100,
+          "green": 949
+        }
+      },
+      "lower": {
+        "n_queries": 12327,
+        "n_ids": 706,
+        "accuracy": 22.53589681187637,
+        "accuracy_ci95": [
+          19.893240451938144,
+          25.12720561223084
+        ],
+        "confident_wrong": 46.13450150077066,
+        "confident_wrong_ci95": [
+          43.343551091019144,
+          48.9193676976347
+        ],
+        "mean_per_colour_accuracy": 27.27480908359754,
+        "majority_baseline": 41.0886671534031,
+        "uniform_chance": 11.11111111111111,
+        "label_counts": {
+          "black": 5065,
+          "white": 711,
+          "pink": 357,
+          "purple": 0,
+          "yellow": 12,
+          "gray": 2287,
+          "blue": 2632,
+          "green": 356,
+          "brown": 907
+        }
+      }
+    },
+    "clean_48": {
+      "upper": {
+        "n_queries": 11966,
+        "n_ids": 681,
+        "accuracy": 71.9622263078723,
+        "accuracy_ci95": [
+          69.4276183253868,
+          74.62290355011021
+        ],
+        "confident_wrong": 18.96205916764165,
+        "confident_wrong_ci95": [
+          16.89575068149137,
+          20.968002020558764
+        ],
+        "mean_per_colour_accuracy": 73.7731246728788,
+        "majority_baseline": 29.17432726057162,
+        "uniform_chance": 12.5,
+        "label_counts": {
+          "black": 1759,
+          "white": 3491,
+          "red": 1354,
+          "purple": 363,
+          "yellow": 1195,
+          "gray": 1755,
+          "blue": 1100,
+          "green": 949
+        }
+      },
+      "lower": {
+        "n_queries": 12327,
+        "n_ids": 706,
+        "accuracy": 22.341202238987588,
+        "accuracy_ci95": [
+          19.763960340094144,
+          24.909615510470385
+        ],
+        "confident_wrong": 46.166950596252136,
+        "confident_wrong_ci95": [
+          43.325939850779385,
+          48.95979165086194
+        ],
+        "mean_per_colour_accuracy": 27.447786865879404,
+        "majority_baseline": 41.0886671534031,
+        "uniform_chance": 11.11111111111111,
+        "label_counts": {
+          "black": 5065,
+          "white": 711,
+          "pink": 357,
+          "purple": 0,
+          "yellow": 12,
+          "gray": 2287,
+          "blue": 2632,
+          "green": 356,
+          "brown": 907
+        }
+      }
+    },
+    "clean_64": {
+      "upper": {
+        "n_queries": 11966,
+        "n_ids": 681,
+        "accuracy": 70.75881664716698,
+        "accuracy_ci95": [
+          68.2235387633859,
+          73.38436245457613
+        ],
+        "confident_wrong": 18.853418017716862,
+        "confident_wrong_ci95": [
+          16.782182043281384,
+          20.815702509016415
+        ],
+        "mean_per_colour_accuracy": 72.78695734836576,
+        "majority_baseline": 29.17432726057162,
+        "uniform_chance": 12.5,
+        "label_counts": {
+          "black": 1759,
+          "white": 3491,
+          "red": 1354,
+          "purple": 363,
+          "yellow": 1195,
+          "gray": 1755,
+          "blue": 1100,
+          "green": 949
+        }
+      },
+      "lower": {
+        "n_queries": 12327,
+        "n_ids": 706,
+        "accuracy": 22.819826397339174,
+        "accuracy_ci95": [
+          20.19368302515425,
+          25.33001519670475
+        ],
+        "confident_wrong": 40.82907438955139,
+        "confident_wrong_ci95": [
+          37.975776986162884,
+          43.543431365451184
+        ],
+        "mean_per_colour_accuracy": 28.656460075262636,
+        "majority_baseline": 41.0886671534031,
+        "uniform_chance": 11.11111111111111,
+        "label_counts": {
+          "black": 5065,
+          "white": 711,
+          "pink": 357,
+          "purple": 0,
+          "yellow": 12,
+          "gray": 2287,
+          "blue": 2632,
+          "green": 356,
+          "brown": 907
+        }
+      }
+    },
+    "clean_128": {
+      "upper": {
+        "n_queries": 11966,
+        "n_ids": 681,
+        "accuracy": 69.58047802105966,
+        "accuracy_ci95": [
+          67.01067999163371,
+          72.20953595056956
+        ],
+        "confident_wrong": 18.502423533344476,
+        "confident_wrong_ci95": [
+          16.53484679984281,
+          20.449546095502786
+        ],
+        "mean_per_colour_accuracy": 70.86425976629313,
+        "majority_baseline": 29.17432726057162,
+        "uniform_chance": 12.5,
+        "label_counts": {
+          "black": 1759,
+          "white": 3491,
+          "red": 1354,
+          "purple": 363,
+          "yellow": 1195,
+          "gray": 1755,
+          "blue": 1100,
+          "green": 949
+        }
+      },
+      "lower": {
+        "n_queries": 12327,
+        "n_ids": 706,
+        "accuracy": 22.60890727670966,
+        "accuracy_ci95": [
+          19.936205633505367,
+          25.140083986756643
+        ],
+        "confident_wrong": 40.89397258051432,
+        "confident_wrong_ci95": [
+          37.95091665300916,
+          43.772888037246965
+        ],
+        "mean_per_colour_accuracy": 30.2595958307539,
+        "majority_baseline": 41.0886671534031,
+        "uniform_chance": 11.11111111111111,
+        "label_counts": {
+          "black": 5065,
+          "white": 711,
+          "pink": 357,
+          "purple": 0,
+          "yellow": 12,
+          "gray": 2287,
+          "blue": 2632,
+          "green": 356,
+          "brown": 907
+        }
+      }
+    },
+    "dim_32": {
+      "upper": {
+        "n_queries": 11966,
+        "n_ids": 681,
+        "accuracy": 22.36336286144075,
+        "accuracy_ci95": [
+          19.51493090484468,
+          25.50728288743724
+        ],
+        "confident_wrong": 37.74862109309711,
+        "confident_wrong_ci95": [
+          35.40066457303141,
+          40.04218263159998
+        ],
+        "mean_per_colour_accuracy": 26.674738008936227,
+        "majority_baseline": 29.17432726057162,
+        "uniform_chance": 12.5,
+        "label_counts": {
+          "black": 1759,
+          "white": 3491,
+          "red": 1354,
+          "purple": 363,
+          "yellow": 1195,
+          "gray": 1755,
+          "blue": 1100,
+          "green": 949
+        }
+      },
+      "lower": {
+        "n_queries": 12327,
+        "n_ids": 706,
+        "accuracy": 14.61020524052892,
+        "accuracy_ci95": [
+          12.836421097050476,
+          16.38216255289957
+        ],
+        "confident_wrong": 9.750953192179768,
+        "confident_wrong_ci95": [
+          8.453402979472981,
+          11.091164324103511
+        ],
+        "mean_per_colour_accuracy": 7.331429245790172,
+        "majority_baseline": 41.0886671534031,
+        "uniform_chance": 11.11111111111111,
+        "label_counts": {
+          "black": 5065,
+          "white": 711,
+          "pink": 357,
+          "purple": 0,
+          "yellow": 12,
+          "gray": 2287,
+          "blue": 2632,
+          "green": 356,
+          "brown": 907
+        }
+      }
+    },
+    "dim_48": {
+      "upper": {
+        "n_queries": 11966,
+        "n_ids": 681,
+        "accuracy": 26.157446097275617,
+        "accuracy_ci95": [
+          23.131640596829463,
+          29.3129358056222
+        ],
+        "confident_wrong": 57.429383252548895,
+        "confident_wrong_ci95": [
+          54.52774559674829,
+          60.20705448758969
+        ],
+        "mean_per_colour_accuracy": 29.824392765553696,
+        "majority_baseline": 29.17432726057162,
+        "uniform_chance": 12.5,
+        "label_counts": {
+          "black": 1759,
+          "white": 3491,
+          "red": 1354,
+          "purple": 363,
+          "yellow": 1195,
+          "gray": 1755,
+          "blue": 1100,
+          "green": 949
+        }
+      },
+      "lower": {
+        "n_queries": 12327,
+        "n_ids": 706,
+        "accuracy": 29.46377869716882,
+        "accuracy_ci95": [
+          26.464338292577274,
+          32.58182454015791
+        ],
+        "confident_wrong": 15.015818934047214,
+        "confident_wrong_ci95": [
+          13.259022789245403,
+          16.921395939974612
+        ],
+        "mean_per_colour_accuracy": 13.304573608925468,
+        "majority_baseline": 41.0886671534031,
+        "uniform_chance": 11.11111111111111,
+        "label_counts": {
+          "black": 5065,
+          "white": 711,
+          "pink": 357,
+          "purple": 0,
+          "yellow": 12,
+          "gray": 2287,
+          "blue": 2632,
+          "green": 356,
+          "brown": 907
+        }
+      }
+    },
+    "dim_64": {
+      "upper": {
+        "n_queries": 11966,
+        "n_ids": 681,
+        "accuracy": 34.380745445428715,
+        "accuracy_ci95": [
+          31.34193639435502,
+          37.56902089658251
+        ],
+        "confident_wrong": 51.119839545378575,
+        "confident_wrong_ci95": [
+          48.18667753610685,
+          53.93665092165069
+        ],
+        "mean_per_colour_accuracy": 37.42359754188039,
+        "majority_baseline": 29.17432726057162,
+        "uniform_chance": 12.5,
+        "label_counts": {
+          "black": 1759,
+          "white": 3491,
+          "red": 1354,
+          "purple": 363,
+          "yellow": 1195,
+          "gray": 1755,
+          "blue": 1100,
+          "green": 949
+        }
+      },
+      "lower": {
+        "n_queries": 12327,
+        "n_ids": 706,
+        "accuracy": 29.48811551877991,
+        "accuracy_ci95": [
+          26.625515507674656,
+          32.52078544180072
+        ],
+        "confident_wrong": 21.132473432303076,
+        "confident_wrong_ci95": [
+          18.91286366269596,
+          23.4657248610142
+        ],
+        "mean_per_colour_accuracy": 15.519299220551208,
+        "majority_baseline": 41.0886671534031,
+        "uniform_chance": 11.11111111111111,
+        "label_counts": {
+          "black": 5065,
+          "white": 711,
+          "pink": 357,
+          "purple": 0,
+          "yellow": 12,
+          "gray": 2287,
+          "blue": 2632,
+          "green": 356,
+          "brown": 907
+        }
+      }
+    },
+    "dim_128": {
+      "upper": {
+        "n_queries": 11966,
+        "n_ids": 681,
+        "accuracy": 58.60772187865619,
+        "accuracy_ci95": [
+          55.47045254439009,
+          61.68807559096917
+        ],
+        "confident_wrong": 29.842888183185696,
+        "confident_wrong_ci95": [
+          27.251897276992054,
+          32.362174649168125
+        ],
+        "mean_per_colour_accuracy": 58.84695935893258,
+        "majority_baseline": 29.17432726057162,
+        "uniform_chance": 12.5,
+        "label_counts": {
+          "black": 1759,
+          "white": 3491,
+          "red": 1354,
+          "purple": 363,
+          "yellow": 1195,
+          "gray": 1755,
+          "blue": 1100,
+          "green": 949
+        }
+      },
+      "lower": {
+        "n_queries": 12327,
+        "n_ids": 706,
+        "accuracy": 26.12963413644845,
+        "accuracy_ci95": [
+          23.42695862638509,
+          28.94247907529831
+        ],
+        "confident_wrong": 37.79508396203456,
+        "confident_wrong_ci95": [
+          35.16248625016392,
+          40.566642061875775
+        ],
+        "mean_per_colour_accuracy": 21.28618680365918,
+        "majority_baseline": 41.0886671534031,
+        "uniform_chance": 11.11111111111111,
+        "label_counts": {
+          "black": 5065,
+          "white": 711,
+          "pink": 357,
+          "purple": 0,
+          "yellow": 12,
+          "gray": 2287,
+          "blue": 2632,
+          "green": 356,
+          "brown": 907
+        }
+      }
+    },
+    "gray_32": {
+      "upper": {
+        "n_queries": 11966,
+        "n_ids": 681,
+        "accuracy": 37.472839712518805,
+        "accuracy_ci95": [
+          34.315825601514554,
+          40.52783357503805
+        ],
+        "confident_wrong": 27.177001504262076,
+        "confident_wrong_ci95": [
+          25.31162002834863,
+          29.167537604599357
+        ],
+        "mean_per_colour_accuracy": 24.318373628776673,
+        "majority_baseline": 29.17432726057162,
+        "uniform_chance": 12.5,
+        "label_counts": {
+          "black": 1759,
+          "white": 3491,
+          "red": 1354,
+          "purple": 363,
+          "yellow": 1195,
+          "gray": 1755,
+          "blue": 1100,
+          "green": 949
+        }
+      },
+      "lower": {
+        "n_queries": 12327,
+        "n_ids": 706,
+        "accuracy": 26.032286850004056,
+        "accuracy_ci95": [
+          23.341019744567394,
+          28.745028912439793
+        ],
+        "confident_wrong": 20.718747464914415,
+        "confident_wrong_ci95": [
+          19.185674032710054,
+          22.333549784381717
+        ],
+        "mean_per_colour_accuracy": 17.596947263779988,
+        "majority_baseline": 41.0886671534031,
+        "uniform_chance": 11.11111111111111,
+        "label_counts": {
+          "black": 5065,
+          "white": 711,
+          "pink": 357,
+          "purple": 0,
+          "yellow": 12,
+          "gray": 2287,
+          "blue": 2632,
+          "green": 356,
+          "brown": 907
+        }
+      }
+    },
+    "gray_48": {
+      "upper": {
+        "n_queries": 11966,
+        "n_ids": 681,
+        "accuracy": 43.26424870466321,
+        "accuracy_ci95": [
+          39.80455499002482,
+          46.61738474150177
+        ],
+        "confident_wrong": 18.14307203743941,
+        "confident_wrong_ci95": [
+          16.455693494541773,
+          19.975632661354748
+        ],
+        "mean_per_colour_accuracy": 26.93353585177994,
+        "majority_baseline": 29.17432726057162,
+        "uniform_chance": 12.5,
+        "label_counts": {
+          "black": 1759,
+          "white": 3491,
+          "red": 1354,
+          "purple": 363,
+          "yellow": 1195,
+          "gray": 1755,
+          "blue": 1100,
+          "green": 949
+        }
+      },
+      "lower": {
+        "n_queries": 12327,
+        "n_ids": 706,
+        "accuracy": 27.005759714447958,
+        "accuracy_ci95": [
+          24.39671060984595,
+          29.885490375949317
+        ],
+        "confident_wrong": 15.502555366269167,
+        "confident_wrong_ci95": [
+          13.683429757202626,
+          17.345746843617732
+        ],
+        "mean_per_colour_accuracy": 18.875367953309926,
+        "majority_baseline": 41.0886671534031,
+        "uniform_chance": 11.11111111111111,
+        "label_counts": {
+          "black": 5065,
+          "white": 711,
+          "pink": 357,
+          "purple": 0,
+          "yellow": 12,
+          "gray": 2287,
+          "blue": 2632,
+          "green": 356,
+          "brown": 907
+        }
+      }
+    },
+    "gray_64": {
+      "upper": {
+        "n_queries": 11966,
+        "n_ids": 681,
+        "accuracy": 44.65986963062009,
+        "accuracy_ci95": [
+          41.1256460110072,
+          48.11812859153531
+        ],
+        "confident_wrong": 13.471502590673575,
+        "confident_wrong_ci95": [
+          12.011860634639811,
+          15.049477282195006
+        ],
+        "mean_per_colour_accuracy": 28.240342430923715,
+        "majority_baseline": 29.17432726057162,
+        "uniform_chance": 12.5,
+        "label_counts": {
+          "black": 1759,
+          "white": 3491,
+          "red": 1354,
+          "purple": 363,
+          "yellow": 1195,
+          "gray": 1755,
+          "blue": 1100,
+          "green": 949
+        }
+      },
+      "lower": {
+        "n_queries": 12327,
+        "n_ids": 706,
+        "accuracy": 27.74397663665125,
+        "accuracy_ci95": [
+          25.13542490726162,
+          30.67227909968786
+        ],
+        "confident_wrong": 9.694167275087207,
+        "confident_wrong_ci95": [
+          8.362296089690377,
+          11.080377023151192
+        ],
+        "mean_per_colour_accuracy": 19.184461243227755,
+        "majority_baseline": 41.0886671534031,
+        "uniform_chance": 11.11111111111111,
+        "label_counts": {
+          "black": 5065,
+          "white": 711,
+          "pink": 357,
+          "purple": 0,
+          "yellow": 12,
+          "gray": 2287,
+          "blue": 2632,
+          "green": 356,
+          "brown": 907
+        }
+      }
+    },
+    "gray_128": {
+      "upper": {
+        "n_queries": 11966,
+        "n_ids": 681,
+        "accuracy": 45.854922279792746,
+        "accuracy_ci95": [
+          42.2562115778549,
+          49.23319634615533
+        ],
+        "confident_wrong": 12.117666722380077,
+        "confident_wrong_ci95": [
+          10.631418226367623,
+          13.755988902738128
+        ],
+        "mean_per_colour_accuracy": 29.11856008116344,
+        "majority_baseline": 29.17432726057162,
+        "uniform_chance": 12.5,
+        "label_counts": {
+          "black": 1759,
+          "white": 3491,
+          "red": 1354,
+          "purple": 363,
+          "yellow": 1195,
+          "gray": 1755,
+          "blue": 1100,
+          "green": 949
+        }
+      },
+      "lower": {
+        "n_queries": 12327,
+        "n_ids": 706,
+        "accuracy": 24.442281171412347,
+        "accuracy_ci95": [
+          21.92973954011418,
+          27.22521403818295
+        ],
+        "confident_wrong": 11.389632513993671,
+        "confident_wrong_ci95": [
+          9.895675674643504,
+          13.061546259155449
+        ],
+        "mean_per_colour_accuracy": 19.204823874423955,
+        "majority_baseline": 41.0886671534031,
+        "uniform_chance": 11.11111111111111,
+        "label_counts": {
+          "black": 5065,
+          "white": 711,
+          "pink": 357,
+          "purple": 0,
+          "yellow": 12,
+          "gray": 2287,
+          "blue": 2632,
+          "green": 356,
+          "brown": 907
+        }
+      }
+    },
+    "nir_proxy_32": {
+      "upper": {
+        "n_queries": 11966,
+        "n_ids": 681,
+        "accuracy": 36.46999832859769,
+        "accuracy_ci95": [
+          33.36883122058935,
+          39.45062087709164
+        ],
+        "confident_wrong": 29.299682433561756,
+        "confident_wrong_ci95": [
+          27.328214724343546,
+          31.43158800156307
+        ],
+        "mean_per_colour_accuracy": 23.70286176386441,
+        "majority_baseline": 29.17432726057162,
+        "uniform_chance": 12.5,
+        "label_counts": {
+          "black": 1759,
+          "white": 3491,
+          "red": 1354,
+          "purple": 363,
+          "yellow": 1195,
+          "gray": 1755,
+          "blue": 1100,
+          "green": 949
+        }
+      },
+      "lower": {
+        "n_queries": 12327,
+        "n_ids": 706,
+        "accuracy": 25.30218220167113,
+        "accuracy_ci95": [
+          22.771279959094436,
+          27.9738433829175
+        ],
+        "confident_wrong": 22.519672264135636,
+        "confident_wrong_ci95": [
+          20.92649305115151,
+          24.209208869742866
+        ],
+        "mean_per_colour_accuracy": 17.158747791164913,
+        "majority_baseline": 41.0886671534031,
+        "uniform_chance": 11.11111111111111,
+        "label_counts": {
+          "black": 5065,
+          "white": 711,
+          "pink": 357,
+          "purple": 0,
+          "yellow": 12,
+          "gray": 2287,
+          "blue": 2632,
+          "green": 356,
+          "brown": 907
+        }
+      }
+    },
+    "nir_proxy_48": {
+      "upper": {
+        "n_queries": 11966,
+        "n_ids": 681,
+        "accuracy": 42.07755306702323,
+        "accuracy_ci95": [
+          38.57715148377621,
+          45.38549752385215
+        ],
+        "confident_wrong": 22.279792746113987,
+        "confident_wrong_ci95": [
+          20.245680499189305,
+          24.49921532215845
+        ],
+        "mean_per_colour_accuracy": 26.008218120868023,
+        "majority_baseline": 29.17432726057162,
+        "uniform_chance": 12.5,
+        "label_counts": {
+          "black": 1759,
+          "white": 3491,
+          "red": 1354,
+          "purple": 363,
+          "yellow": 1195,
+          "gray": 1755,
+          "blue": 1100,
+          "green": 949
+        }
+      },
+      "lower": {
+        "n_queries": 12327,
+        "n_ids": 706,
+        "accuracy": 26.072848219355887,
+        "accuracy_ci95": [
+          23.486279593920663,
+          28.850204283808555
+        ],
+        "confident_wrong": 18.033584813823314,
+        "confident_wrong_ci95": [
+          16.124271567219026,
+          19.949454684407588
+        ],
+        "mean_per_colour_accuracy": 18.487629242844186,
+        "majority_baseline": 41.0886671534031,
+        "uniform_chance": 11.11111111111111,
+        "label_counts": {
+          "black": 5065,
+          "white": 711,
+          "pink": 357,
+          "purple": 0,
+          "yellow": 12,
+          "gray": 2287,
+          "blue": 2632,
+          "green": 356,
+          "brown": 907
+        }
+      }
+    },
+    "nir_proxy_64": {
+      "upper": {
+        "n_queries": 11966,
+        "n_ids": 681,
+        "accuracy": 43.623600200568276,
+        "accuracy_ci95": [
+          40.044126713381246,
+          47.11627929855859
+        ],
+        "confident_wrong": 16.714023065351828,
+        "confident_wrong_ci95": [
+          14.812983915097753,
+          18.763353159611153
+        ],
+        "mean_per_colour_accuracy": 27.382691721709364,
+        "majority_baseline": 29.17432726057162,
+        "uniform_chance": 12.5,
+        "label_counts": {
+          "black": 1759,
+          "white": 3491,
+          "red": 1354,
+          "purple": 363,
+          "yellow": 1195,
+          "gray": 1755,
+          "blue": 1100,
+          "green": 949
+        }
+      },
+      "lower": {
+        "n_queries": 12327,
+        "n_ids": 706,
+        "accuracy": 26.973310618966494,
+        "accuracy_ci95": [
+          24.380891091817563,
+          29.77781438849351
+        ],
+        "confident_wrong": 11.657337551715747,
+        "confident_wrong_ci95": [
+          10.210619348555497,
+          13.170306352539372
+        ],
+        "mean_per_colour_accuracy": 19.02906562682329,
+        "majority_baseline": 41.0886671534031,
+        "uniform_chance": 11.11111111111111,
+        "label_counts": {
+          "black": 5065,
+          "white": 711,
+          "pink": 357,
+          "purple": 0,
+          "yellow": 12,
+          "gray": 2287,
+          "blue": 2632,
+          "green": 356,
+          "brown": 907
+        }
+      }
+    },
+    "nir_proxy_128": {
+      "upper": {
+        "n_queries": 11966,
+        "n_ids": 681,
+        "accuracy": 44.94400802273107,
+        "accuracy_ci95": [
+          41.333615526860406,
+          48.46328520618959
+        ],
+        "confident_wrong": 14.432558916931304,
+        "confident_wrong_ci95": [
+          12.64529302818782,
+          16.456678210930583
+        ],
+        "mean_per_colour_accuracy": 28.1121620735235,
+        "majority_baseline": 29.17432726057162,
+        "uniform_chance": 12.5,
+        "label_counts": {
+          "black": 1759,
+          "white": 3491,
+          "red": 1354,
+          "purple": 363,
+          "yellow": 1195,
+          "gray": 1755,
+          "blue": 1100,
+          "green": 949
+        }
+      },
+      "lower": {
+        "n_queries": 12327,
+        "n_ids": 706,
+        "accuracy": 24.00421838241259,
+        "accuracy_ci95": [
+          21.426195741026923,
+          26.795556480699528
+        ],
+        "confident_wrong": 12.60647359454855,
+        "confident_wrong_ci95": [
+          11.00699594637239,
+          14.278788856670422
+        ],
+        "mean_per_colour_accuracy": 18.969701891269974,
+        "majority_baseline": 41.0886671534031,
+        "uniform_chance": 11.11111111111111,
+        "label_counts": {
+          "black": 5065,
+          "white": 711,
+          "pink": 357,
+          "purple": 0,
+          "yellow": 12,
+          "gray": 2287,
+          "blue": 2632,
+          "green": 356,
+          "brown": 907
+        }
+      }
+    },
+    "dim_gray_32": {
+      "upper": {
+        "n_queries": 11966,
+        "n_ids": 681,
+        "accuracy": 14.699983285976934,
+        "accuracy_ci95": [
+          11.779070154305908,
+          17.75697451318995
+        ],
+        "confident_wrong": 85.20808958716363,
+        "confident_wrong_ci95": [
+          82.1624554633336,
+          88.12820659478938
+        ],
+        "mean_per_colour_accuracy": 12.5,
+        "majority_baseline": 29.17432726057162,
+        "uniform_chance": 12.5,
+        "label_counts": {
+          "black": 1759,
+          "white": 3491,
+          "red": 1354,
+          "purple": 363,
+          "yellow": 1195,
+          "gray": 1755,
+          "blue": 1100,
+          "green": 949
+        }
+      },
+      "lower": {
+        "n_queries": 12327,
+        "n_ids": 706,
+        "accuracy": 40.918309402125416,
+        "accuracy_ci95": [
+          36.77196849458378,
+          45.07311490305197
+        ],
+        "confident_wrong": 54.70917498174739,
+        "confident_wrong_ci95": [
+          50.69286677567588,
+          58.65909012038687
+        ],
+        "mean_per_colour_accuracy": 12.499135635514007,
+        "majority_baseline": 41.0886671534031,
+        "uniform_chance": 11.11111111111111,
+        "label_counts": {
+          "black": 5065,
+          "white": 711,
+          "pink": 357,
+          "purple": 0,
+          "yellow": 12,
+          "gray": 2287,
+          "blue": 2632,
+          "green": 356,
+          "brown": 907
+        }
+      }
+    },
+    "dim_gray_48": {
+      "upper": {
+        "n_queries": 11966,
+        "n_ids": 681,
+        "accuracy": 14.699983285976934,
+        "accuracy_ci95": [
+          11.779070154305908,
+          17.75697451318995
+        ],
+        "confident_wrong": 83.25254888851747,
+        "confident_wrong_ci95": [
+          80.17946132882486,
+          86.03881411977403
+        ],
+        "mean_per_colour_accuracy": 12.5,
+        "majority_baseline": 29.17432726057162,
+        "uniform_chance": 12.5,
+        "label_counts": {
+          "black": 1759,
+          "white": 3491,
+          "red": 1354,
+          "purple": 363,
+          "yellow": 1195,
+          "gray": 1755,
+          "blue": 1100,
+          "green": 949
+        }
+      },
+      "lower": {
+        "n_queries": 12327,
+        "n_ids": 706,
+        "accuracy": 38.43595359779346,
+        "accuracy_ci95": [
+          34.811241599989536,
+          42.29736626589715
+        ],
+        "confident_wrong": 47.1241989129553,
+        "confident_wrong_ci95": [
+          43.5426134475986,
+          50.65306714682513
+        ],
+        "mean_per_colour_accuracy": 12.34063110960897,
+        "majority_baseline": 41.0886671534031,
+        "uniform_chance": 11.11111111111111,
+        "label_counts": {
+          "black": 5065,
+          "white": 711,
+          "pink": 357,
+          "purple": 0,
+          "yellow": 12,
+          "gray": 2287,
+          "blue": 2632,
+          "green": 356,
+          "brown": 907
+        }
+      }
+    },
+    "dim_gray_64": {
+      "upper": {
+        "n_queries": 11966,
+        "n_ids": 681,
+        "accuracy": 14.917265585826508,
+        "accuracy_ci95": [
+          12.017075181418152,
+          18.004644069957376
+        ],
+        "confident_wrong": 74.31054654855423,
+        "confident_wrong_ci95": [
+          71.42818816481521,
+          77.15563422099115
+        ],
+        "mean_per_colour_accuracy": 12.635615185082106,
+        "majority_baseline": 29.17432726057162,
+        "uniform_chance": 12.5,
+        "label_counts": {
+          "black": 1759,
+          "white": 3491,
+          "red": 1354,
+          "purple": 363,
+          "yellow": 1195,
+          "gray": 1755,
+          "blue": 1100,
+          "green": 949
+        }
+      },
+      "lower": {
+        "n_queries": 12327,
+        "n_ids": 706,
+        "accuracy": 36.61880425083151,
+        "accuracy_ci95": [
+          33.41238886629605,
+          40.05010458343637
+        ],
+        "confident_wrong": 23.209215543116734,
+        "confident_wrong_ci95": [
+          20.66089674435479,
+          25.550783384080447
+        ],
+        "mean_per_colour_accuracy": 13.26920702316216,
+        "majority_baseline": 41.0886671534031,
+        "uniform_chance": 11.11111111111111,
+        "label_counts": {
+          "black": 5065,
+          "white": 711,
+          "pink": 357,
+          "purple": 0,
+          "yellow": 12,
+          "gray": 2287,
+          "blue": 2632,
+          "green": 356,
+          "brown": 907
+        }
+      }
+    },
+    "dim_gray_128": {
+      "upper": {
+        "n_queries": 11966,
+        "n_ids": 681,
+        "accuracy": 23.942838041116495,
+        "accuracy_ci95": [
+          20.827259858487228,
+          27.033721725973617
+        ],
+        "confident_wrong": 59.34313889353168,
+        "confident_wrong_ci95": [
+          56.356867747195245,
+          62.448706654429024
+        ],
+        "mean_per_colour_accuracy": 16.455257574655406,
+        "majority_baseline": 29.17432726057162,
+        "uniform_chance": 12.5,
+        "label_counts": {
+          "black": 1759,
+          "white": 3491,
+          "red": 1354,
+          "purple": 363,
+          "yellow": 1195,
+          "gray": 1755,
+          "blue": 1100,
+          "green": 949
+        }
+      },
+      "lower": {
+        "n_queries": 12327,
+        "n_ids": 706,
+        "accuracy": 36.326762391498335,
+        "accuracy_ci95": [
+          32.90541065174043,
+          40.175134800384406
+        ],
+        "confident_wrong": 17.66853248965685,
+        "confident_wrong_ci95": [
+          15.637161430892485,
+          19.6201669685343
+        ],
+        "mean_per_colour_accuracy": 16.076878876919032,
+        "majority_baseline": 41.0886671534031,
+        "uniform_chance": 11.11111111111111,
+        "label_counts": {
+          "black": 5065,
+          "white": 711,
+          "pink": 357,
+          "purple": 0,
+          "yellow": 12,
+          "gray": 2287,
+          "blue": 2632,
+          "green": 356,
+          "brown": 907
+        }
+      }
+    }
+  },
+  "pixels": {
+    "clean_32": {
+      "mean_rgb": [
+        0.41711464524269104,
+        0.39066195487976074,
+        0.3813830316066742
+      ],
+      "mean_luma": 0.397513512045145,
+      "mean_chroma": 0.0658312737941742
+    },
+    "clean_48": {
+      "mean_rgb": [
+        0.41708844900131226,
+        0.3906407356262207,
+        0.38136473298072815
+      ],
+      "mean_luma": 0.3974911376237869,
+      "mean_chroma": 0.065971240401268
+    },
+    "clean_64": {
+      "mean_rgb": [
+        0.41711464524269104,
+        0.39066195487976074,
+        0.3813830316066742
+      ],
+      "mean_luma": 0.397513512045145,
+      "mean_chroma": 0.0663285180926323
+    },
+    "clean_128": {
+      "mean_rgb": [
+        0.41711464524269104,
+        0.39066195487976074,
+        0.3813830316066742
+      ],
+      "mean_luma": 0.397513512045145,
+      "mean_chroma": 0.06648779660463333
+    },
+    "dim_32": {
+      "mean_rgb": [
+        0.093564473092556,
+        0.08284969627857208,
+        0.07940793037414551
+      ],
+      "mean_luma": 0.08566105323284864,
+      "mean_chroma": 0.04278434067964554
+    },
+    "dim_48": {
+      "mean_rgb": [
+        0.09515078365802765,
+        0.08438378572463989,
+        0.08086851984262466
+      ],
+      "mean_luma": 0.08720237779617308,
+      "mean_chroma": 0.043235473334789276
+    },
+    "dim_64": {
+      "mean_rgb": [
+        0.09641994535923004,
+        0.08560553193092346,
+        0.08205409348011017
+      ],
+      "mean_luma": 0.0884341775625944,
+      "mean_chroma": 0.04349944740533829
+    },
+    "dim_128": {
+      "mean_rgb": [
+        0.09841083735227585,
+        0.08757990598678589,
+        0.08397935330867767
+      ],
+      "mean_luma": 0.09040789145976305,
+      "mean_chroma": 0.043734706938266754
+    },
+    "gray_32": {
+      "mean_rgb": [
+        0.3975134789943695,
+        0.3975134789943695,
+        0.3975134789943695
+      ],
+      "mean_luma": 0.3975134789943695,
+      "mean_chroma": 0.0
+    },
+    "gray_48": {
+      "mean_rgb": [
+        0.3974911868572235,
+        0.3974911868572235,
+        0.3974911868572235
+      ],
+      "mean_luma": 0.39749118685722346,
+      "mean_chroma": 0.0
+    },
+    "gray_64": {
+      "mean_rgb": [
+        0.3975134789943695,
+        0.3975134789943695,
+        0.3975134789943695
+      ],
+      "mean_luma": 0.3975134789943695,
+      "mean_chroma": 0.0
+    },
+    "gray_128": {
+      "mean_rgb": [
+        0.3975134789943695,
+        0.3975134789943695,
+        0.3975134789943695
+      ],
+      "mean_luma": 0.3975134789943695,
+      "mean_chroma": 0.0
+    },
+    "nir_proxy_32": {
+      "mean_rgb": [
+        0.41711464524269104,
+        0.41711464524269104,
+        0.41711464524269104
+      ],
+      "mean_luma": 0.41711464524269104,
+      "mean_chroma": 0.0
+    },
+    "nir_proxy_48": {
+      "mean_rgb": [
+        0.41708844900131226,
+        0.41708844900131226,
+        0.41708844900131226
+      ],
+      "mean_luma": 0.41708844900131226,
+      "mean_chroma": 0.0
+    },
+    "nir_proxy_64": {
+      "mean_rgb": [
+        0.41711464524269104,
+        0.41711464524269104,
+        0.41711464524269104
+      ],
+      "mean_luma": 0.41711464524269104,
+      "mean_chroma": 0.0
+    },
+    "nir_proxy_128": {
+      "mean_rgb": [
+        0.41711464524269104,
+        0.41711464524269104,
+        0.41711464524269104
+      ],
+      "mean_luma": 0.41711464524269104,
+      "mean_chroma": 0.0
+    },
+    "dim_gray_32": {
+      "mean_rgb": [
+        0.08565941452980042,
+        0.08565941452980042,
+        0.08565941452980042
+      ],
+      "mean_luma": 0.08565941452980042,
+      "mean_chroma": 0.0
+    },
+    "dim_gray_48": {
+      "mean_rgb": [
+        0.08720318228006363,
+        0.08720318228006363,
+        0.08720318228006363
+      ],
+      "mean_luma": 0.08720318228006362,
+      "mean_chroma": 0.0
+    },
+    "dim_gray_64": {
+      "mean_rgb": [
+        0.08843638002872467,
+        0.08843638002872467,
+        0.08843638002872467
+      ],
+      "mean_luma": 0.08843638002872467,
+      "mean_chroma": 0.0
+    },
+    "dim_gray_128": {
+      "mean_rgb": [
+        0.09040827304124832,
+        0.09040827304124832,
+        0.09040827304124832
+      ],
+      "mean_luma": 0.09040827304124832,
+      "mean_chroma": 0.0
+    }
+  },
+  "gallery_with_attributes": 13115,
+  "gallery_images": 15913,
+  "peak_gpu_bytes": 603250176
+}

@@ -1,0 +1,72 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Last Seen · Corridor replay</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#091318;color:#eef5f4;font:15px/1.5 system-ui,sans-serif;--mint:#70e2bf;--line:#2b4046;--muted:#a1b6bc}
+main,header{max-width:1440px;margin:auto;padding:18px 4%}header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{border-bottom:1px solid var(--line)}strong{font-size:21px;letter-spacing:-.6px}small,p{color:var(--muted);margin:5px 0}small{font-size:13px}b,.mint{color:var(--mint)}em{color:#ffc078;font:12px monospace;letter-spacing:1px}h1{font-size:clamp(24px,3vw,38px);letter-spacing:-1px;margin:0}h2{font-size:17px;margin:0 0 10px}section{background:#101f26;border:1px solid var(--line);border-radius:15px;padding:20px;min-width:0}article{display:grid;grid-template-columns:2fr 1fr;gap:16px;margin:20px 0}aside{display:grid;gap:16px;align-content:start}button,select{background:#1b3037;color:#dceeed;border:1px solid #395158;padding:9px 13px;font:inherit;font-size:13px;border-radius:8px;cursor:pointer}button:hover,button.on{background:var(--mint);color:#0c2824}button:disabled{opacity:.65;cursor:default}input{width:100%;accent-color:var(--mint)}svg{width:100%;display:block;margin:10px 0}time{font:600 32px monospace}.tag{font:12px monospace;letter-spacing:1.4px;color:var(--mint)}.line{border-top:1px solid var(--line);padding:12px 0}.danger{color:#ff8787}.metric{font-size:30px;letter-spacing:-1px}table{border-collapse:collapse;width:100%;text-align:left;font-size:14px}th,td{padding:9px;border-bottom:1px solid var(--line);white-space:nowrap}details{overflow:auto}summary{cursor:pointer;font-weight:600}nav{justify-content:start;margin-top:12px}.track{height:7px;background:#2b4046;border-radius:4px;margin:7px 0 15px}.track div{background:var(--mint);height:100%;border-radius:4px}footer{padding:15px 0;font-size:13px;color:var(--muted)}@media(max-width:850px){article{grid-template-columns:1fr}section{padding:14px}}
+</style>
+<header><strong><b>◎</b> Last Seen</strong><em id="status"></em><button id="reset">Reset replay</button></header>
+<main><div class="row"><div><div class="tag">SEARCH REPLAY &nbsp; / &nbsp; 01</div><h1>Diva to Badlapur</h1></div><div><time id="clock"></time> IST</div></div>
+<article><aside><section>
+<div class="row"><h2>Search area</h2><div><button id="ours">Light-aware</button> <button id="fixed">Fixed day rate</button></div></div>
+<div id="map"></div>
+<div class="row"><small>● Station &nbsp; <b>● Probability</b> &nbsp; <span style="color:#a796ff">● Infrared</span> &nbsp; ● Closed / offline &nbsp; <span style="color:#ffd289">◆ Team proposal</span></small><small id="outside"></small></div>
+<div class="line"><input id="slider" type="range" aria-label="Replay time" min="0" max="22" value="16"><div class="row"><small>15:00</small><button id="jump">23:00 · Shop review</button><small>02:00 +1</small></div></div>
+<div class="row"><h2 id="headline"></h2><select id="failure" aria-label="Scenario"><option value="normal">Standard replay</option><option value="offline">Camera offline</option><option value="refused">Owner refused</option><option value="clothes">Clothes changed</option><option value="wrong">Frame ruled out</option><option value="clock">Clock +40 min</option></select></div>
+<p id="reason"></p><div id="retention"></div>
+</section>
+<section><h2>Owner review · simulated lead</h2><div class="row"><div>Kopar station · C001 <b>LR 3×</b><p>Illustrative weight · No image supplied</p></div><div><button id="confirm">Confirm</button> <button id="reject">Reject</button></div></div><div id="withdraw"></div></section>
+</aside><aside><section><div class="tag">LAST SEEN &nbsp; / &nbsp; SIMULATED</div><h2>Diva station · 15:00</h2><p>Assumed daylight · 1.0–1.25 m</p><p id="cue"></p><small>Illustrative frame and capture time</small></section>
+<section><div class="row"><h2>Suggested actions</h2><small id="count"></small></div><p>Local simulation only. Approval sends nothing.</p><nav id="filters"></nav><div id="actions"></div></section>
+<section><h2>Zone probabilities</h2><div id="zones"></div></section></aside></article>
+<section><details><summary>Development results &amp; calibration inputs</summary><div id="results"></div></details></section>
+<footer id="credit"></footer></main>
+<script>
+const D=__SCENARIO__;
+const $=id=>document.getElementById(id),pct=p=>(p*100).toFixed(1)+'%',fmt=t=>String(Math.floor(t/60)%24).padStart(2,'0')+':'+String(t%60).padStart(2,'0');
+let fixed=false,review='',kind='field_check',approved=new Set(),pending=false;
+const labels={field_check:'Field',footage_pull:'Footage',owner_query:'Query',preserve:'Preserve'};
+const pos=z=>{let [x,y]=z.split(':').map(Number);return [53+(x-17)*8.25,233-(y-83)*6.4]};
+function map(s,m,blocked){
+let html='<svg role="img" aria-label="Schematic rail corridor with camera states and zone probabilities" viewBox="0 0 800 365"><defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#23363e"/></pattern></defs><rect width="800" height="365" fill="#09171d" rx="10"/><rect width="800" height="365" fill="url(#grid)"/>';
+if(D.streets)html+='<path d="'+D.streets+'" stroke="#405760" stroke-width=".65" fill="none"/>';
+html+='<polyline fill="none" stroke="#597580" stroke-width="5" points="'+D.stations.map(a=>pos(a.zone).join(',')).join(' ')+'"/>';
+for(let [z,p] of Object.entries(m.prob))if(z!='outside'){
+let [x,y]=pos(z);html+='<circle cx="'+x+'" cy="'+y+'" r="'+(3+Math.sqrt(p)*98)+'" fill="#46ffc2" opacity="'+Math.min(.65,.08+5*p)+'"><title>'+z+' · '+pct(p)+'</title></circle>'}
+D.cams.forEach(([id,z],i)=>{let [x,y]=pos(z),state=blocked&&id==='IR-07'?'offline':s.states[i];
+let color=({day:'#ffc977',dusk:'#fa9565',night_colour:'#69bffa',infrared:'#a796ff',closed:'#667882',offline:'#45525b'})[state]||'#34434a';
+html+='<circle cx="'+x+'" cy="'+y+'" r="2.1" fill="'+color+'"><title>'+id+' · '+state+'</title></circle>'});
+D.stations.forEach(({zone,name},i)=>{let [x,y]=pos(zone),dy=[45,47,-49,75,-47,53,-49,45,42][i];html+='<circle cx="'+x+'" cy="'+y+'" r="5" stroke="#09171d" stroke-width="2" fill="white"/><text x="'+x+'" y="'+(y+dy)+'" text-anchor="middle" fill="#e8f4f4" font-size="14" font-family="system-ui">'+name+'</text>'});
+let team=m.tasks.find(a=>a.kind==='field_check');if(team){let [x,y]=pos(team.zone);html+='<path d="M'+x+' '+y+'l35 -42h102" stroke="#ffd289" fill="none"/><rect x="'+(x+35)+'" y="'+(y-63)+'" width="103" height="21" rx="4" fill="#ffd289"/><text x="'+(x+42)+'" y="'+(y-48)+'" font-size="13" fill="#09171d">Team · '+team.zone+'</text>';html+='<path d="M'+x+' '+(y-10)+'l9 10 -9 10 -9 -10z" fill="none" stroke="#ffd289" stroke-width="3"/>'}
+$('map').innerHTML=html+'</svg>'}
+function draw(){
+let s=D.steps[+$('slider').value],f=$('failure').value,blocked=['offline','refused','clock'].includes(f);
+let mode=f==='wrong'?'wrong':review==='confirmed'?'confirm':blocked||s.now<1380?'unknown':fixed?'fixed':'ours',m=s.modes[mode];
+$('clock').textContent=fmt(s.now);$('fixed').className=fixed?'on':'';$('ours').className=fixed?'':'on';
+$('cue').textContent=f==='clothes'||s.now>=1140?'Colour cue retired · height retained':'Red top · fragile colour cue';
+$('headline').textContent=mode==='wrong'?'Alternative origins only':mode==='confirm'?'Kopar lead applied':blocked?'Review unavailable':s.now<1380?'Awaiting shop review':'IR-07 · Reviewed, no sighting';
+$('reason').textContent=mode==='confirm'?'This isolated scenario applies a 3× likelihood at the selected minute. Reject to replay without it.':({offline:'No update. Camera is disconnected.',refused:'No access. Exclude this owner from requests.',clock:'The corrected window misses the passage. Request a clock reference.',wrong:'Only routes from the alternate home and school origins remain.'})[f]||(s.now<1380?'Move to 23:00 to compare the same reviewed passage under both models.':'Illustrative case · A team cleared Diva at 23:00. IR-07 covers a shop entrance in zone 24:86 (illustrative 110 px subject, 80% visibility) and reported no sighting. Bars show retained route weight before normalization.');
+$('retention').innerHTML=['ours','fixed'].includes(mode)?['ours','fixed'].map(k=>'<div class="row">'+(k==='ours'?'Infrared':'Fixed day rate')+'<b>'+pct(1-s.modes[k].pod)+'</b></div><div class="track"><div style="width:'+pct(1-s.modes[k].pod)+'"></div></div>').join(''):'';
+if(['ours','fixed'].includes(mode)){
+ const destination=k=>s.modes[k].tasks.find(x=>x.kind==='field_check')?.zone||'—';
+ $('headline').textContent='First field check · Zone '+destination(mode);
+ $('reason').textContent+=' Light-aware → '+destination('ours')+' / Fixed day → '+destination('fixed');
+}
+map(s,m,blocked);$('outside').textContent='Outside / transit '+pct(m.prob.outside||0);
+$('filters').innerHTML=Object.entries(labels).map(([k,v])=>'<button data-tab="'+k+'" class="'+(kind===k?'on':'')+'">'+v+'</button>').join('');
+let tasks=m.tasks.filter(a=>a.kind===kind&&!(blocked&&a.target==='IR-07'));
+$('count').textContent='Top '+tasks.length;
+$('actions').innerHTML=tasks.map(a=>{let key=[s.now,mode,a.kind,a.target].join('/');return '<div class="line row"><div>'+a.target+'<br><small>'+(a.eta!=null?'ETA '+a.eta+' min':(a.cost!=null?a.cost.toFixed(1)+' review min · ':'')+Math.floor(a.deadline/60)+'h left')+'</small></div><button data-key="'+key+'" '+(approved.has(key)?'disabled>Approved':'>Approve')+'</button></div>'}).join('')||'<p>No eligible actions.</p>';
+$('zones').innerHTML=Object.entries(m.prob).filter(a=>a[0]!=='outside').sort((a,b)=>b[1]-a[1]).slice(0,3).map(([z,p])=>'<div class="row line">'+(D.stations.find(a=>a.zone===z)?.name||'Zone '+z)+'<b>'+pct(p)+'</b></div>').join('');
+$('withdraw').innerHTML=pending?'<div class="danger line">Kopar follow-up · Withdrawal pending <button id="ack">Acknowledge</button></div>':review==='confirmed'?'<p>Kopar follow-up proposed</p>':review==='rejected'?'<p>Rejected · lead removed</p>':'';
+$('confirm').disabled=pending||f==='wrong'||review==='confirmed';$('reject').disabled=review==='rejected';
+}
+$('slider').oninput=draw;$('failure').onchange=draw;$('ours').onclick=()=>{fixed=false;draw()};$('fixed').onclick=()=>{fixed=true;draw()};
+$('jump').onclick=()=>{$('slider').value=16;draw()};$('reset').onclick=()=>{review='';pending=fixed=false;kind='field_check';approved.clear();$('failure').value='normal';$('slider').value=16;draw()};
+$('confirm').onclick=()=>{review='confirmed';draw()};$('reject').onclick=()=>{pending=review==='confirmed';review='rejected';for(const k of approved)if(k.includes('/confirm/'))approved.delete(k);draw()};
+document.onclick=e=>{let a=e.target;if(a.dataset.tab){kind=a.dataset.tab;draw()}if(a.dataset.key){approved.add(a.dataset.key);draw()}if(a.id==='ack'){pending=false;draw()}};
+$('status').textContent='SIMULATION  /  '+(D.placeholder?'PLACEHOLDER TABLES':'CALIBRATION LOADED');
+$('credit').textContent=(D.streets?'© ':'')+D.source+' · Schematic, 250 m zones · Synthetic cameras and timetable · 5,000 routes · No live dispatch';
+let r=D.results;
+$('results').innerHTML='<p>Detection × recognition by pixel height · excludes field of view</p><table><tr><th>Light</th>'+D.bins.map(x=>'<th>'+x+'+</th>').join('')+'</tr>'+Object.entries(D.curves).map(([k,v])=>'<tr><td>'+k+'</td>'+v.map(x=>'<td>'+pct(x)+'</td>').join('')+'</tr>').join('')+'</table>'+(r?'<p>'+(r.development?'Development only':'Held-out simulation')+' · '+r.episodes+' paired episodes per cell · seed '+r.seed+' · 120-minute contact, paired 95% interval against B2 in percentage points</p><table><tr><th>Start</th><th>Reviewers</th><th>B0</th><th>B1</th><th>B2</th><th>Ours</th><th>Δ vs B2 [95% CI]</th><th>Gate warnings</th></tr>'+r.cells.map(c=>'<tr><td>'+fmt(c.start)+'</td><td>'+c.reviewers+'</td>'+['B0','B1','B2','ours'].map(k=>'<td>'+pct(c.metrics[k].contact120)+'</td>').join('')+'<td>'+pct(c.metrics.ours.delta120_B2)+' ['+c.metrics.ours.ci95.map(pct).join(', ')+']</td><td class="danger">'+c.gates.join(', ')+'</td></tr>').join('')+'</table>':'');
+draw()
+</script></html>

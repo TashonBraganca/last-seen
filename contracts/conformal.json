@@ -1,0 +1,275 @@
+{
+ "placeholder": false,
+ "source": "Measured: CLIP-ReID ViT-B/16 (B_s2), Market-1501 test, query clean, gallery under proxy conditions. Regime map: day=clean, dusk=dim (gamma 2.0 gain 0.45 + noise + blur), night_colour=dim_strong (gain 0.20), infrared=dim_nir PROXY (dim then red channel replicated; NOT real infrared). Height bins measured at their lower edge (24 px for <32). Fit half of query IDs, report the other half (p5_id_halves.json). LLVIP thermal same-instant matching is reported separately as an optimistic upper bound and is not used here; the LLVIP different-moment test failed (bad tracks).",
+ "alpha": 0.1,
+ "threshold": {
+  "day": 0.9921875,
+  "dusk": 0.990234375,
+  "night_colour": 0.98583984375,
+  "infrared": 0.984375
+ },
+ "mean_list_size": {
+  "day": 9.098927294398093,
+  "dusk": 10.647794994040524,
+  "night_colour": 31.150685339690106,
+  "infrared": 63.5109505363528
+ },
+ "coverage_half2": {
+  "day": 0.9040524433849821,
+  "dusk": 0.9129916567342073,
+  "night_colour": 0.9076281287246722,
+  "infrared": 0.9392133492252682
+ },
+ "reference_height_px": 64,
+ "by_height": {
+  "day": {
+   "24": {
+    "threshold": 0.98779296875,
+    "coverage_half2": 0.9225268176400476,
+    "mean_list_size_half2": 19.553039332538738,
+    "median_list_size_half2": 13.0,
+    "share_estimated": 0.0,
+    "n_fit_queries": 1690,
+    "n_report_queries": 1678,
+    "gallery": 15909
+   },
+   "32": {
+    "threshold": 0.990234375,
+    "coverage_half2": 0.9225268176400476,
+    "mean_list_size_half2": 11.70202622169249,
+    "median_list_size_half2": 9.0,
+    "share_estimated": 0.0,
+    "n_fit_queries": 1690,
+    "n_report_queries": 1678,
+    "gallery": 15909
+   },
+   "48": {
+    "threshold": 0.99169921875,
+    "coverage_half2": 0.9052443384982122,
+    "mean_list_size_half2": 9.262216924910607,
+    "median_list_size_half2": 7.0,
+    "share_estimated": 0.0,
+    "n_fit_queries": 1690,
+    "n_report_queries": 1678,
+    "gallery": 15909
+   },
+   "64": {
+    "threshold": 0.9921875,
+    "coverage_half2": 0.9040524433849821,
+    "mean_list_size_half2": 9.098927294398093,
+    "median_list_size_half2": 7.0,
+    "share_estimated": 0.0,
+    "n_fit_queries": 1690,
+    "n_report_queries": 1678,
+    "gallery": 15909
+   },
+   "96": {
+    "threshold": 0.9921875,
+    "coverage_half2": 0.900476758045292,
+    "mean_list_size_half2": 9.163289630512516,
+    "median_list_size_half2": 7.0,
+    "share_estimated": 0.0,
+    "n_fit_queries": 1690,
+    "n_report_queries": 1678,
+    "gallery": 15909
+   },
+   "128": {
+    "threshold": 0.9921875,
+    "coverage_half2": 0.9106078665077473,
+    "mean_list_size_half2": 9.549463647199046,
+    "median_list_size_half2": 8.0,
+    "share_estimated": 0.0,
+    "n_fit_queries": 1690,
+    "n_report_queries": 1678,
+    "gallery": 15909
+   }
+  },
+  "dusk": {
+   "24": {
+    "threshold": 0.97998046875,
+    "coverage_half2": 0.9159713945172825,
+    "mean_list_size_half2": 445.6203754469607,
+    "median_list_size_half2": 231.0,
+    "share_estimated": 0.2735399284862932,
+    "n_fit_queries": 1690,
+    "n_report_queries": 1678,
+    "gallery": 15909
+   },
+   "32": {
+    "threshold": 0.984375,
+    "coverage_half2": 0.9123957091775924,
+    "mean_list_size_half2": 65.43893027413587,
+    "median_list_size_half2": 38.0,
+    "share_estimated": 0.004171632896305125,
+    "n_fit_queries": 1690,
+    "n_report_queries": 1678,
+    "gallery": 15909
+   },
+   "48": {
+    "threshold": 0.98828125,
+    "coverage_half2": 0.9171632896305125,
+    "mean_list_size_half2": 15.112634088200238,
+    "median_list_size_half2": 10.0,
+    "share_estimated": 0.0,
+    "n_fit_queries": 1690,
+    "n_report_queries": 1678,
+    "gallery": 15909
+   },
+   "64": {
+    "threshold": 0.990234375,
+    "coverage_half2": 0.9129916567342073,
+    "mean_list_size_half2": 10.647794994040524,
+    "median_list_size_half2": 7.0,
+    "share_estimated": 0.0,
+    "n_fit_queries": 1690,
+    "n_report_queries": 1678,
+    "gallery": 15909
+   },
+   "96": {
+    "threshold": 0.99169921875,
+    "coverage_half2": 0.8897497020262217,
+    "mean_list_size_half2": 8.242550655542312,
+    "median_list_size_half2": 6.0,
+    "share_estimated": 0.0,
+    "n_fit_queries": 1690,
+    "n_report_queries": 1678,
+    "gallery": 15909
+   },
+   "128": {
+    "threshold": 0.99169921875,
+    "coverage_half2": 0.9106078665077473,
+    "mean_list_size_half2": 9.244934445768772,
+    "median_list_size_half2": 7.0,
+    "share_estimated": 0.0,
+    "n_fit_queries": 1690,
+    "n_report_queries": 1678,
+    "gallery": 15909
+   }
+  },
+  "night_colour": {
+   "24": {
+    "threshold": 0.97509765625,
+    "coverage_half2": 0.8927294398092968,
+    "mean_list_size_half2": 2945.6498063170443,
+    "median_list_size_half2": 1636.46,
+    "share_estimated": 0.701430274135876,
+    "n_fit_queries": 1690,
+    "n_report_queries": 1678,
+    "gallery": 15909
+   },
+   "32": {
+    "threshold": 0.97802734375,
+    "coverage_half2": 0.898092967818832,
+    "mean_list_size_half2": 1034.1602532777115,
+    "median_list_size_half2": 400.7375,
+    "share_estimated": 0.4576877234803337,
+    "n_fit_queries": 1690,
+    "n_report_queries": 1678,
+    "gallery": 15909
+   },
+   "48": {
+    "threshold": 0.98193359375,
+    "coverage_half2": 0.8706793802145412,
+    "mean_list_size_half2": 174.51487783075086,
+    "median_list_size_half2": 69.0,
+    "share_estimated": 0.06436233611442194,
+    "n_fit_queries": 1690,
+    "n_report_queries": 1678,
+    "gallery": 15909
+   },
+   "64": {
+    "threshold": 0.98583984375,
+    "coverage_half2": 0.9076281287246722,
+    "mean_list_size_half2": 31.150685339690106,
+    "median_list_size_half2": 18.0,
+    "share_estimated": 0.0005959475566150178,
+    "n_fit_queries": 1690,
+    "n_report_queries": 1678,
+    "gallery": 15909
+   },
+   "96": {
+    "threshold": 0.98974609375,
+    "coverage_half2": 0.8903456495828367,
+    "mean_list_size_half2": 9.882002383790226,
+    "median_list_size_half2": 7.0,
+    "share_estimated": 0.0,
+    "n_fit_queries": 1690,
+    "n_report_queries": 1678,
+    "gallery": 15909
+   },
+   "128": {
+    "threshold": 0.99072265625,
+    "coverage_half2": 0.9088200238379023,
+    "mean_list_size_half2": 9.29678188319428,
+    "median_list_size_half2": 7.0,
+    "share_estimated": 0.0,
+    "n_fit_queries": 1690,
+    "n_report_queries": 1678,
+    "gallery": 15909
+   }
+  },
+  "infrared": {
+   "24": {
+    "threshold": 0.974609375,
+    "coverage_half2": 0.9165673420738975,
+    "mean_list_size_half2": 3221.305750893922,
+    "median_list_size_half2": 1920.7999999999997,
+    "share_estimated": 0.7616209773539928,
+    "n_fit_queries": 1690,
+    "n_report_queries": 1678,
+    "gallery": 15909
+   },
+   "32": {
+    "threshold": 0.97705078125,
+    "coverage_half2": 0.9100119189511323,
+    "mean_list_size_half2": 1368.7365673420738,
+    "median_list_size_half2": 638.2,
+    "share_estimated": 0.5548271752085816,
+    "n_fit_queries": 1690,
+    "n_report_queries": 1678,
+    "gallery": 15909
+   },
+   "48": {
+    "threshold": 0.98095703125,
+    "coverage_half2": 0.9219308700834327,
+    "mean_list_size_half2": 277.0360965435042,
+    "median_list_size_half2": 125.0,
+    "share_estimated": 0.13706793802145412,
+    "n_fit_queries": 1690,
+    "n_report_queries": 1678,
+    "gallery": 15909
+   },
+   "64": {
+    "threshold": 0.984375,
+    "coverage_half2": 0.9392133492252682,
+    "mean_list_size_half2": 63.5109505363528,
+    "median_list_size_half2": 42.0,
+    "share_estimated": 0.0029797377830750892,
+    "n_fit_queries": 1690,
+    "n_report_queries": 1678,
+    "gallery": 15909
+   },
+   "96": {
+    "threshold": 0.98681640625,
+    "coverage_half2": 0.9129916567342073,
+    "mean_list_size_half2": 23.214541120381405,
+    "median_list_size_half2": 15.0,
+    "share_estimated": 0.0,
+    "n_fit_queries": 1690,
+    "n_report_queries": 1678,
+    "gallery": 15909
+   },
+   "128": {
+    "threshold": 0.98779296875,
+    "coverage_half2": 0.9165673420738975,
+    "mean_list_size_half2": 17.47258641239571,
+    "median_list_size_half2": 11.0,
+    "share_estimated": 0.0,
+    "n_fit_queries": 1690,
+    "n_report_queries": 1678,
+    "gallery": 15909
+   }
+  }
+ },
+ "note": "List size counts gallery images scoring >= threshold out of ~15909 gallery images (Market test gallery). Sizes above 500 are estimated from 200 random impostors per query. A conformal list is not a likelihood ratio."
+}

@@ -1,0 +1,338 @@
+{
+ "placeholder": false,
+ "source": "Measured: CLIP-ReID ViT-B/16 (B_s2), Market-1501 test, query clean, gallery under proxy conditions. Regime map: day=clean, dusk=dim (gamma 2.0 gain 0.45 + noise + blur), night_colour=dim_strong (gain 0.20), infrared=dim_nir PROXY (dim then red channel replicated; NOT real infrared). Height bins measured at their lower edge (24 px for <32). Fit half of query IDs, report the other half (p5_id_halves.json). LLVIP thermal same-instant matching is reported separately as an optimistic upper bound and is not used here; the LLVIP different-moment test failed (bad tracks). p_recognise = rank-1 at the cell, a PROXY for a reviewer recognising the child.",
+ "height_bins_px": [
+  0,
+  32,
+  48,
+  64,
+  96,
+  128,
+  10000
+ ],
+ "regimes": [
+  "day",
+  "dusk",
+  "night_colour",
+  "infrared"
+ ],
+ "p_recognise": {
+  "day": [
+   0.8174,
+   0.9005,
+   0.9308,
+   0.9368,
+   0.9382,
+   0.9415
+  ],
+  "dusk": [
+   0.3153,
+   0.5739,
+   0.7954,
+   0.8904,
+   0.9237,
+   0.9341
+  ],
+  "night_colour": [
+   0.0897,
+   0.1862,
+   0.389,
+   0.639,
+   0.8453,
+   0.9023
+  ],
+  "infrared": [
+   0.0341,
+   0.0941,
+   0.245,
+   0.5172,
+   0.7105,
+   0.8162
+  ]
+ },
+ "n": {
+  "day": [
+   3368,
+   3368,
+   3368,
+   3368,
+   3368,
+   3368
+  ],
+  "dusk": [
+   3368,
+   3368,
+   3368,
+   3368,
+   3368,
+   3368
+  ],
+  "night_colour": [
+   3368,
+   3368,
+   3368,
+   3368,
+   3368,
+   3368
+  ],
+  "infrared": [
+   3368,
+   3368,
+   3368,
+   3368,
+   3368,
+   3368
+  ]
+ },
+ "ci95": {
+  "day": [
+   [
+    0.7971,
+    0.8365
+   ],
+   [
+    0.8869,
+    0.9132
+   ],
+   [
+    0.9193,
+    0.942
+   ],
+   [
+    0.9256,
+    0.9473
+   ],
+   [
+    0.9272,
+    0.949
+   ],
+   [
+    0.9309,
+    0.9517
+   ]
+  ],
+  "dusk": [
+   [
+    0.29,
+    0.3401
+   ],
+   [
+    0.5481,
+    0.5997
+   ],
+   [
+    0.7761,
+    0.8151
+   ],
+   [
+    0.876,
+    0.9044
+   ],
+   [
+    0.9116,
+    0.9351
+   ],
+   [
+    0.9228,
+    0.9452
+   ]
+  ],
+  "night_colour": [
+   [
+    0.0742,
+    0.1063
+   ],
+   [
+    0.1652,
+    0.2079
+   ],
+   [
+    0.363,
+    0.4165
+   ],
+   [
+    0.6142,
+    0.6648
+   ],
+   [
+    0.828,
+    0.8628
+   ],
+   [
+    0.8886,
+    0.916
+   ]
+  ],
+  "infrared": [
+   [
+    0.0254,
+    0.0434
+   ],
+   [
+    0.0785,
+    0.1103
+   ],
+   [
+    0.223,
+    0.2681
+   ],
+   [
+    0.4928,
+    0.5417
+   ],
+   [
+    0.6882,
+    0.7315
+   ],
+   [
+    0.7982,
+    0.8328
+   ]
+  ]
+ },
+ "n_ids": 750,
+ "ci_method": "bootstrap over query identities, 2000 reps",
+ "model": "B_s2",
+ "eval_sha256": "1579a395e7f7c5678b7a5e084faf604a1a0c828408ff515478265d3eee4c8b02",
+ "p_recognise_conservative": {
+  "day": [
+   0.4745,
+   0.617,
+   0.7069,
+   0.7455,
+   0.7447,
+   0.7533
+  ],
+  "dusk": [
+   0.0624,
+   0.1413,
+   0.2687,
+   0.3955,
+   0.5154,
+   0.62
+  ],
+  "night_colour": [
+   0.0151,
+   0.0243,
+   0.0511,
+   0.0983,
+   0.2194,
+   0.3554
+  ],
+  "infrared": [
+   0.011,
+   0.0214,
+   0.0392,
+   0.0787,
+   0.1336,
+   0.2114
+  ]
+ },
+ "ci95_conservative": {
+  "day": [
+   [
+    0.45,
+    0.4991
+   ],
+   [
+    0.5943,
+    0.6404
+   ],
+   [
+    0.6862,
+    0.7288
+   ],
+   [
+    0.7258,
+    0.7649
+   ],
+   [
+    0.726,
+    0.7636
+   ],
+   [
+    0.7356,
+    0.7714
+   ]
+  ],
+  "dusk": [
+   [
+    0.0501,
+    0.0749
+   ],
+   [
+    0.1236,
+    0.1603
+   ],
+   [
+    0.2464,
+    0.2917
+   ],
+   [
+    0.3721,
+    0.4205
+   ],
+   [
+    0.4924,
+    0.5404
+   ],
+   [
+    0.5983,
+    0.6425
+   ]
+  ],
+  "night_colour": [
+   [
+    0.0082,
+    0.0236
+   ],
+   [
+    0.0156,
+    0.034
+   ],
+   [
+    0.0396,
+    0.0628
+   ],
+   [
+    0.0833,
+    0.113
+   ],
+   [
+    0.1996,
+    0.24
+   ],
+   [
+    0.3314,
+    0.3807
+   ]
+  ],
+  "infrared": [
+   [
+    0.0062,
+    0.0163
+   ],
+   [
+    0.0143,
+    0.0288
+   ],
+   [
+    0.0296,
+    0.0499
+   ],
+   [
+    0.0652,
+    0.0916
+   ],
+   [
+    0.1163,
+    0.1514
+   ],
+   [
+    0.1903,
+    0.2326
+   ]
+  ]
+ },
+ "conservative_source": "Zero-shot CLIP-ReID MSMT17 (never trained on Market, never saw the night transforms): cross-domain, closer to deploying on a new city camera. The main p_recognise block comes from B_s2, fine-tuned on Market with the same synthetic night transforms used to build the test cells, so it is an optimistic upper bound. Suggest the planner uses the conservative block by default and the main block as the optimistic sensitivity case."
+}

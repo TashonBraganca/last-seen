@@ -1,0 +1,165 @@
+{
+  "timestamp_utc": "2026-12-12T21:25:25Z",
+  "classes": [
+    "day",
+    "night_colour",
+    "infrared"
+  ],
+  "feature_names": [
+    "mean_luminance",
+    "mean_saturation",
+    "channel_agreement",
+    "dark_pixel_share",
+    "bright_blob_count_log1p",
+    "bright_blob_area_share"
+  ],
+  "train_counts": {
+    "day": 2000,
+    "night_colour": 2000,
+    "infrared": 2000
+  },
+  "test_counts": {
+    "day": 2000,
+    "night_colour": 3463,
+    "infrared": 3463
+  },
+  "accuracy": 0.9089,
+  "confusion_matrix_rows_true_cols_pred": [
+    [
+      1973,
+      10,
+      17
+    ],
+    [
+      17,
+      3446,
+      0
+    ],
+    [
+      765,
+      4,
+      2694
+    ]
+  ],
+  "classification_report": {
+    "day": {
+      "precision": 0.7161524500907441,
+      "recall": 0.9865,
+      "f1-score": 0.829863301787592,
+      "support": 2000.0
+    },
+    "night_colour": {
+      "precision": 0.9959537572254336,
+      "recall": 0.9950909615939937,
+      "f1-score": 0.995522172468583,
+      "support": 3463.0
+    },
+    "infrared": {
+      "precision": 0.9937292511988196,
+      "recall": 0.7779382038694773,
+      "f1-score": 0.8726919339164237,
+      "support": 3463.0
+    },
+    "accuracy": 0.9089177683172753,
+    "macro avg": {
+      "precision": 0.9019451528383323,
+      "recall": 0.9198430551544904,
+      "f1-score": 0.8993591360575329,
+      "support": 8926.0
+    },
+    "weighted avg": {
+      "precision": 0.9323971721212948,
+      "recall": 0.9089177683172753,
+      "f1-score": 0.9107497259675624,
+      "support": 8926.0
+    }
+  },
+  "feature_means_test": {
+    "day": {
+      "mean_luminance": 0.3977,
+      "mean_saturation": 0.1593,
+      "channel_agreement": 0.9552,
+      "dark_pixel_share": 0.1306,
+      "bright_blob_count_log1p": 1.0636,
+      "bright_blob_area_share": 0.0062
+    },
+    "night_colour": {
+      "mean_luminance": 0.1786,
+      "mean_saturation": 0.5914,
+      "channel_agreement": 0.9306,
+      "dark_pixel_share": 0.6233,
+      "bright_blob_count_log1p": 2.0294,
+      "bright_blob_area_share": 0.0088
+    },
+    "infrared": {
+      "mean_luminance": 0.331,
+      "mean_saturation": 0.0,
+      "channel_agreement": 1.0,
+      "dark_pixel_share": 0.2023,
+      "bright_blob_count_log1p": 0.9123,
+      "bright_blob_area_share": 0.0043
+    }
+  },
+  "grayscale_daylight_stress_test": {
+    "n_images": 2000,
+    "pred_day_rate": 0.2895,
+    "pred_night_colour_rate": 0.0,
+    "pred_infrared_rate": 0.7105,
+    "warning": "Grayscale alone is weak evidence of infrared: indoor scenes, monochrome cameras, and desaturated daylight footage share R~=G~=B with infrared."
+  },
+  "limitations": [
+    "No labelled dusk dataset available; dusk is represented as the probability transition band between day and night_colour.",
+    "Day class uses Market-1501 person crops (64x128) rather than full-frame daytime CCTV (1280x1024), so scene-level features (bright point-light blobs, background luminance) are domain-shifted relative to full CCTV frames.",
+    "Grayscale alone is weak evidence of infrared; do not trigger a clock-contradiction alert solely from R~=G~=B without luminance/scene corroboration."
+  ],
+  "model_params": {
+    "scaler_mean": [
+      0.279483,
+      0.216281,
+      0.96616,
+      0.344931,
+      1.23187,
+      0.003786
+    ],
+    "scaler_scale": [
+      0.118344,
+      0.228496,
+      0.032179,
+      0.270146,
+      1.212698,
+      0.007194
+    ],
+    "coef": [
+      [
+        1.611755,
+        -0.148062,
+        -4.083644,
+        -0.268794,
+        -1.659259,
+        1.256389
+      ],
+      [
+        -1.233374,
+        5.041447,
+        -2.656508,
+        1.223945,
+        2.775087,
+        0.842095
+      ],
+      [
+        -0.37838,
+        -4.893389,
+        6.740149,
+        -0.955151,
+        -1.115827,
+        -2.098486
+      ]
+    ],
+    "intercept": [
+      5.008986,
+      2.493621,
+      -7.502285
+    ]
+  },
+  "elapsed_sec": 172.29
+}

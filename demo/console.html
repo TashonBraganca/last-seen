@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Last Seen | Search console</title><link rel="stylesheet" href="/style.css">
+<style>
+a{color:var(--mint)} input{width:72px;padding:9px;border-radius:7px;border:0}nav{gap:6px}nav button{padding:8px}
+img{max-height:120px;max-width:120px}#timeline,#actions,#tasks{max-height:370px;overflow:auto}
+#notice{position:sticky;top:0;z-index:2;background:#091318;padding:6px 0}button{margin:2px}
+</style>
+<header><strong><b>◎</b> Last Seen</strong><em id="status">CONNECTING</em><a href="/replay">Offline scenarios ↗</a></header>
+<main><div class="row"><div><div class="tag" id="case"></div><h1>Diva to Badlapur</h1></div>
+<div><time id="clock"></time> IST &nbsp; <button id="advance">+10 min</button></div></div>
+<div id="notice" role="status"></div>
+<article><aside>
+<section><div class="row"><h2>Current search area</h2><small id="outside"></small></div><div id="map"></div>
+<small>● Station &nbsp; <b>● Probability</b> &nbsp; <span style="color:#a796ff">● Infrared</span> &nbsp; ● Closed / offline &nbsp; <span style="color:#ffd289">◇ Proposed team destination</span></small>
+<div id="zones"></div></section>
+<section><h2>Candidate review</h2><div id="review"></div></section>
+<section><h2>Camera evidence</h2><p>Record a completed review or correct the recorder clock. An unavailable camera supplies no negative evidence.</p>
+<nav><select id="cam" aria-label="Camera"></select><button id="negative">No sighting · last 30 min</button><button id="offline">Offline</button><button id="refuse">Access refused</button></nav>
+<nav>Recorder minutes <input type="number" id="fromMin" aria-label="Review start"> to <input type="number" id="toMin" aria-label="Review end"><button id="custom">No sighting in interval</button></nav>
+<nav>Recorder minus IST <input id="offset" type="number" value="40" min="-720" max="720" aria-label="Clock offset"> min <button id="correct">Apply correction</button></nav></section>
+</aside><aside><section><div class="tag">LAST SEEN / DIVA</div><div id="frame"></div></section>
+<section><h2>Suggested actions</h2><p>Approve an owner query to request candidates. Field and preservation approvals are local records only.</p><nav id="tabs"></nav><div id="actions"></div></section>
+<section><h2>Task register</h2><div id="tasks"></div></section>
+<section><h2>Active evidence</h2><div id="timeline"></div></section></aside></article>
+<footer>© OpenStreetMap contributors · ODbL · 250 m zones · Simulated cameras and trains · 5,000 routes · No live dispatch</footer></main>
+<script src="/map.js"></script><script src="/console.js"></script></html>

@@ -1,0 +1,16 @@
+{
+  "candidates": [
+    {
+      "case_id": "demo",
+      "owner_id": "C000",
+      "cam_id": "C000",
+      "t_cam_clock": 1365,
+      "regime": "night_colour",
+      "height_px": 65,
+      "score": 0.83,
+      "lr": 3,
+      "in_conformal_list": true,
+      "thumb_path": null
+    }
+  ]
+}

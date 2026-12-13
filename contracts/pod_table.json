@@ -1,0 +1,500 @@
+{
+ "placeholder": false,
+ "source": "Measured, conservative default (owner-recommended set, finalised 10:58 IST 13 Dec). p_detect: RF-DETR Large on LLVIP test (7 sequences, 8,302 boxes), frozen threshold 0.55; night_colour = zero-shot visible; infrared = ZERO-SHOT infrared (LLVIP fine-tune lost 18.8 to 23 AP50 on KAIST thermal, 3 seeds); day row is an ASSUMPTION, dusk interpolated. p_recognise: zero-shot CLIP-ReID (MSMT17) rank-1 on Market-1501 test, query clean, gallery under proxy night transforms (NOT real infrared); proxy for reviewer recognition. Optimistic alternatives kept under *_optimistic keys.",
+ "height_bins_px": [
+  0,
+  32,
+  48,
+  64,
+  96,
+  128,
+  10000
+ ],
+ "regimes": [
+  "day",
+  "dusk",
+  "night_colour",
+  "infrared"
+ ],
+ "p_detect": {
+  "day": [
+   0.3,
+   0.6,
+   0.8,
+   0.9,
+   0.92,
+   0.95
+  ],
+  "dusk": [
+   0.15,
+   0.3,
+   0.4781,
+   0.6415,
+   0.7514,
+   0.8232
+  ],
+  "night_colour": [
+   0.0,
+   0.0,
+   0.1562,
+   0.3829,
+   0.5828,
+   0.6963
+  ],
+  "infrared": [
+   0.0,
+   0.0179,
+   0.1094,
+   0.2883,
+   0.3709,
+   0.5958
+  ]
+ },
+ "p_recognise": {
+  "day": [
+   0.4745,
+   0.617,
+   0.7069,
+   0.7455,
+   0.7447,
+   0.7533
+  ],
+  "dusk": [
+   0.0624,
+   0.1413,
+   0.2687,
+   0.3955,
+   0.5154,
+   0.62
+  ],
+  "night_colour": [
+   0.0151,
+   0.0243,
+   0.0511,
+   0.0983,
+   0.2194,
+   0.3554
+  ],
+  "infrared": [
+   0.011,
+   0.0214,
+   0.0392,
+   0.0787,
+   0.1336,
+   0.2114
+  ]
+ },
+ "p_detect_optimistic": {
+  "day": [
+   0.3,
+   0.6,
+   0.8,
+   0.9,
+   0.92,
+   0.95
+  ],
+  "dusk": [
+   0.15,
+   0.3,
+   0.4781,
+   0.6415,
+   0.7514,
+   0.8232
+  ],
+  "night_colour": [
+   0.0,
+   0.0,
+   0.1562,
+   0.3829,
+   0.5828,
+   0.6963
+  ],
+  "infrared": [
+   0.0,
+   0.0179,
+   0.2344,
+   0.6667,
+   0.7748,
+   0.905
+  ]
+ },
+ "p_recognise_optimistic": {
+  "day": [
+   0.8174,
+   0.9005,
+   0.9308,
+   0.9368,
+   0.9382,
+   0.9415
+  ],
+  "dusk": [
+   0.3153,
+   0.5739,
+   0.7954,
+   0.8904,
+   0.9237,
+   0.9341
+  ],
+  "night_colour": [
+   0.0897,
+   0.1862,
+   0.389,
+   0.639,
+   0.8453,
+   0.9023
+  ],
+  "infrared": [
+   0.0341,
+   0.0941,
+   0.245,
+   0.5172,
+   0.7105,
+   0.8162
+  ]
+ },
+ "n": {
+  "detect": {
+   "day": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "dusk": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "night_colour": [
+    3,
+    56,
+    64,
+    222,
+    302,
+    7655
+   ],
+   "infrared": [
+    3,
+    56,
+    64,
+    222,
+    302,
+    7655
+   ]
+  },
+  "recognise": {
+   "day": [
+    3368,
+    3368,
+    3368,
+    3368,
+    3368,
+    3368
+   ],
+   "dusk": [
+    3368,
+    3368,
+    3368,
+    3368,
+    3368,
+    3368
+   ],
+   "night_colour": [
+    3368,
+    3368,
+    3368,
+    3368,
+    3368,
+    3368
+   ],
+   "infrared": [
+    3368,
+    3368,
+    3368,
+    3368,
+    3368,
+    3368
+   ]
+  }
+ },
+ "ci95": {
+  "detect": {
+   "day": [
+    [
+     null,
+     null
+    ],
+    [
+     null,
+     null
+    ],
+    [
+     null,
+     null
+    ],
+    [
+     null,
+     null
+    ],
+    [
+     null,
+     null
+    ],
+    [
+     null,
+     null
+    ]
+   ],
+   "dusk": [
+    [
+     null,
+     null
+    ],
+    [
+     null,
+     null
+    ],
+    [
+     null,
+     null
+    ],
+    [
+     null,
+     null
+    ],
+    [
+     null,
+     null
+    ],
+    [
+     null,
+     null
+    ]
+   ],
+   "night_colour": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0455,
+     0.2708
+    ],
+    [
+     0.2704,
+     0.4402
+    ],
+    [
+     0.4545,
+     0.6656
+    ],
+    [
+     0.5789,
+     0.7802
+    ]
+   ],
+   "infrared": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.1143
+    ],
+    [
+     0.1071,
+     0.358
+    ],
+    [
+     0.505,
+     0.7632
+    ],
+    [
+     0.6861,
+     0.8587
+    ],
+    [
+     0.8585,
+     0.9369
+    ]
+   ]
+  },
+  "detect_zeroshot": {
+   "night_colour": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0455,
+     0.2708
+    ],
+    [
+     0.2704,
+     0.4402
+    ],
+    [
+     0.4545,
+     0.6656
+    ],
+    [
+     0.5789,
+     0.7802
+    ]
+   ],
+   "infrared": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.125
+    ],
+    [
+     0.026,
+     0.1974
+    ],
+    [
+     0.2073,
+     0.3828
+    ],
+    [
+     0.2671,
+     0.4758
+    ],
+    [
+     0.5117,
+     0.6684
+    ]
+   ]
+  },
+  "recognise": {
+   "day": [
+    [
+     0.7971,
+     0.8365
+    ],
+    [
+     0.8869,
+     0.9132
+    ],
+    [
+     0.9193,
+     0.942
+    ],
+    [
+     0.9256,
+     0.9473
+    ],
+    [
+     0.9272,
+     0.949
+    ],
+    [
+     0.9309,
+     0.9517
+    ]
+   ],
+   "dusk": [
+    [
+     0.29,
+     0.3401
+    ],
+    [
+     0.5481,
+     0.5997
+    ],
+    [
+     0.7761,
+     0.8151
+    ],
+    [
+     0.876,
+     0.9044
+    ],
+    [
+     0.9116,
+     0.9351
+    ],
+    [
+     0.9228,
+     0.9452
+    ]
+   ],
+   "night_colour": [
+    [
+     0.0742,
+     0.1063
+    ],
+    [
+     0.1652,
+     0.2079
+    ],
+    [
+     0.363,
+     0.4165
+    ],
+    [
+     0.6142,
+     0.6648
+    ],
+    [
+     0.828,
+     0.8628
+    ],
+    [
+     0.8886,
+     0.916
+    ]
+   ],
+   "infrared": [
+    [
+     0.0254,
+     0.0434
+    ],
+    [
+     0.0785,
+     0.1103
+    ],
+    [
+     0.223,
+     0.2681
+    ],
+    [
+     0.4928,
+     0.5417
+    ],
+    [
+     0.6882,
+     0.7315
+    ],
+    [
+     0.7982,
+     0.8328
+    ]
+   ]
+  }
+ },
+ "assumptions": {
+  "day": "ASSUMPTION (unmeasured across height bins; spec P2 reference 0.90 for >64px; see seq26_day_vs_night.json for single-camera daylight frames in LLVIP seq 26).",
+  "dusk": "ASSUMPTION (linear midpoint between assumed day and measured night_colour; no labelled dusk set).",
+  "tiny_n_bin_lt32": "LLVIP test has only n=3 person boxes with height <32px; rate in bin 0 (<32px) is statistically unreliable and flagged tiny_n.",
+  "small_box_edge_truncation": "Visual inspection of LLVIP overlays confirms many <64px boxes are frame-edge-truncated pedestrians rather than distant full-body children.",
+  "cluster_bootstrap": "Frames within each LLVIP sequence are consecutive video frames, so primary ci95 resamples the 7 test sequences (wider, honest intervals)."
+ }
+}

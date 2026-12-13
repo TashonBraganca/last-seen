@@ -1,0 +1,44 @@
+{
+  "isolation_check": {
+    "renderer_sha256": "e3358d6b43bb185ad3390c073d8cb7d74d063cdf69156cf1ca1eea8e03ee6642",
+    "forbidden_imports": [],
+    "forbidden_names": [],
+    "passed": true
+  },
+  "algebra_check": {
+    "max_abs_err_vs_explicit": 4.824250936508179e-07,
+    "max_abs_err_lam0": 0.0
+  },
+  "load_info": {
+    "ckpt": "/data/query_exp/weights/MSMT17_clipreid_ViT-B-16_60.pth",
+    "ckpt_sha256": "9974ef57c418e8c88e59581f66f3f53fbe02f879311f7438009f84fd150b1c63",
+    "n_matched": 162,
+    "n_missing": 0,
+    "shape_mismatch": [],
+    "n_unexpected": 153,
+    "unexpected_prefixes": [
+      "classifier",
+      "classifier_proj",
+      "prompt_learner",
+      "text_encoder"
+    ]
+  },
+  "splits": {
+    "val_ids": 100,
+    "train_fit_ids": 451,
+    "train_cal_ids": 200
+  },
+  "train_test_id_overlap": 0,
+  "baseline_clean_128": {
+    "rank1": 75.32660675048828,
+    "mAP": 50.28095245361328,
+    "hit10": 91.30047607421875,
+    "ref_rank1": 75.33,
+    "ref_mAP": 50.28,
+    "abs_diff_rank1": 0.0033932495117170447,
+    "abs_diff_mAP": 0.0009524536132801131,
+    "passed": true
+  },
+  "peak_gpu_gb": 1.480748544,
+  "secs": 31.2
+}

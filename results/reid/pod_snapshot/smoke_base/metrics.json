@@ -1,0 +1,115 @@
+{
+ "name": "smoke_base",
+ "ckpt": "/dev/shm/last-seen-hack/reid/weights/MSMT17_clipreid_ViT-B-16_60.pth",
+ "load_info": {
+  "ckpt": "/dev/shm/last-seen-hack/reid/weights/MSMT17_clipreid_ViT-B-16_60.pth",
+  "ckpt_sha256": "9974ef57c418e8c88e59581f66f3f53fbe02f879311f7438009f84fd150b1c63",
+  "n_matched": 162,
+  "n_missing": 0,
+  "shape_mismatch": [],
+  "n_unexpected": 153,
+  "unexpected_prefixes": [
+   "classifier",
+   "classifier_proj",
+   "prompt_learner",
+   "text_encoder"
+  ]
+ },
+ "eval_sha256": "1579a395e7f7c5678b7a5e084faf604a1a0c828408ff515478265d3eee4c8b02",
+ "common_sha256": "09a0e625d0bf553b3151a18bafaeff5473d7d0d02760a0b8097347fa43db4813",
+ "n_query": 3368,
+ "n_gallery": 15913,
+ "protocol": "market1501 standard: junk -1 dropped, distractor 0 kept, same pid+cam dropped; query clean native 128px",
+ "cells": {
+  "clean_128": {
+   "cond": "clean",
+   "height": 128,
+   "rank1": 75.32660332541568,
+   "mAP": 50.28096008300781,
+   "n_query": 3368,
+   "mean_valid_gallery": 15909.105997624703,
+   "gallery_mean_luma": 0.3975135087966919,
+   "query_mean_luma": 0.3953288793563843,
+   "secs": 6.5
+  },
+  "clean_48": {
+   "cond": "clean",
+   "height": 48,
+   "rank1": 70.69477434679335,
+   "mAP": 42.465362548828125,
+   "n_query": 3368,
+   "mean_valid_gallery": 15909.105997624703,
+   "gallery_mean_luma": 0.39749112725257874,
+   "query_mean_luma": 0.3953288793563843,
+   "secs": 6.2
+  },
+  "dim_128": {
+   "cond": "dim",
+   "height": 128,
+   "rank1": 61.995249406175766,
+   "mAP": 36.238311767578125,
+   "n_query": 3368,
+   "mean_valid_gallery": 15909.105997624703,
+   "gallery_mean_luma": 0.09040790051221848,
+   "query_mean_luma": 0.3953288793563843,
+   "secs": 6.4
+  },
+  "dim_48": {
+   "cond": "dim",
+   "height": 48,
+   "rank1": 26.870546318289783,
+   "mAP": 11.507608413696289,
+   "n_query": 3368,
+   "mean_valid_gallery": 15909.105997624703,
+   "gallery_mean_luma": 0.08720237016677856,
+   "query_mean_luma": 0.3953288793563843,
+   "secs": 6.3
+  },
+  "gray_128": {
+   "cond": "gray",
+   "height": 128,
+   "rank1": 44.9228028503563,
+   "mAP": 23.07526397705078,
+   "n_query": 3368,
+   "mean_valid_gallery": 15909.105997624703,
+   "gallery_mean_luma": 0.3975135087966919,
+   "query_mean_luma": 0.3953288793563843,
+   "secs": 6.2
+  },
+  "gray_48": {
+   "cond": "gray",
+   "height": 48,
+   "rank1": 27.226840855106886,
+   "mAP": 11.958980560302734,
+   "n_query": 3368,
+   "mean_valid_gallery": 15909.105997624703,
+   "gallery_mean_luma": 0.39749112725257874,
+   "query_mean_luma": 0.3953288793563843,
+   "secs": 6.3
+  },
+  "nir_proxy_128": {
+   "cond": "nir_proxy",
+   "height": 128,
+   "rank1": 40.38004750593824,
+   "mAP": 20.428409576416016,
+   "n_query": 3368,
+   "mean_valid_gallery": 15909.105997624703,
+   "gallery_mean_luma": 0.41711461544036865,
+   "query_mean_luma": 0.3953288793563843,
+   "secs": 6.3
+  },
+  "nir_proxy_48": {
+   "cond": "nir_proxy",
+   "height": 48,
+   "rank1": 23.485748218527316,
+   "mAP": 10.253386497497559,
+   "n_query": 3368,
+   "mean_valid_gallery": 15909.105997624703,
+   "gallery_mean_luma": 0.41708847880363464,
+   "query_mean_luma": 0.3953288793563843,
+   "secs": 6.2
+  }
+ },
+ "peak_gpu_mem_gb": 1.68971008,
+ "wall_secs": 69.6
+}
