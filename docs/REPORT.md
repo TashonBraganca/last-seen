@@ -73,7 +73,7 @@ We measured them. Detection and matching are measured per light regime and pixel
 - `lr_table`: likelihood ratios per regime and height. A likelihood ratio says how many times more likely a match score is for the real child than for a stranger.
 - `conformal`: how long a review list must be, per regime, to contain the true person 90% of the time.
 
-**Owner node.** Raw video never leaves the camera owner. The system sends a signed, expiring query packet (case ID, time window, embedding) to an owner's node. The node runs detection and matching locally and returns at most five candidates with scores. Packets are signed with HMAC-SHA256, and a node refuses an expired or tampered packet.
+**Owner node.** Raw video never leaves the camera owner. The system sends a signed, expiring query packet (case ID, time window, embedding) to an owner's node. The node is meant to run detection and matching locally and return at most five candidates with scores. What we built is the protocol: packets are signed with HMAC-SHA256, a tampered or expired packet is refused, and the returned list is checked for case, camera, time window and size (`search/bridge.py`). The local node in the demo returns one fixed test candidate. It does not run the detector yet.
 
 **Search lane.** It keeps the belief and plans:
 - The **corridor graph** comes from OpenStreetMap: nine stations from Diva to Badlapur, walking streets within 2 km of each, and the rail line.
