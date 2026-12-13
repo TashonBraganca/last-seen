@@ -8,7 +8,7 @@ Built for the Global AI and Robotics Hackathon 2026 (AI/ML domain). The full wri
 
 ![Colour and thermal views of one LLVIP test camera, detections in green and misses in red](docs/media/frame_night.png)
 
-Demo video: [docs/media/last_seen_night_scene.mp4](docs/media/last_seen_night_scene.mp4). One LLVIP test camera at night, one continuous shot of 319 frames, colour on the left and thermal on the right. RF-DETR Large (COCO weights, no fine-tuning) runs live on both views, about 36 ms per pair on one L40S. The video plays 6 frames a second so the boxes are easy to follow. Green boxes are detections; red boxes are labelled people the model missed. On this shot it finds 72% of people on colour and 71% on thermal. Scripts: `demo/scene_detect_demo.py`, `demo/realtime_detect_demo.py`.
+Demo video: [docs/media/last_seen_night_scene.mp4](docs/media/last_seen_night_scene.mp4). One LLVIP test camera at night, one continuous shot of 319 frames, colour on the left and thermal on the right. RF-DETR Large (COCO weights, no fine-tuning) runs live on both views, about 36 ms per pair on one L40S. The video plays 2 frames a second so every box can be checked by eye. Green boxes are detections; red boxes are labelled people the model missed. On this shot it finds 72% of people on colour and 71% on thermal. Scripts: `demo/scene_detect_demo.py`, `demo/realtime_detect_demo.py`.
 
 ## Run it
 

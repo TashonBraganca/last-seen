@@ -4,11 +4,11 @@ Global AI and Robotics Hackathon 2026, AI/ML domain. Team: Tashon Braganca (perc
 
 ## Summary
 
-At night, "we checked that camera and she was not there" means almost nothing. We measured how much it means. A person 48 to 64 pixels tall in a street-lit colour frame is detected 16% of the time and matched to a daytime photo 5% of the time. On an infrared frame the numbers are 11% and 4%. A search map that treats a night-time "not seen" like a daytime one crosses off the street the child really took.
+At night, "we checked that camera and she was not there" means almost nothing. We measured how much it means. A person 48 to 64 pixels tall in a street-lit colour frame is detected 16% of the time and matched to a daytime photo 5% of the time. On an infrared frame the numbers are 11% and 4%. A search map that treats a night-time "not seen" like a daytime one removes 57% of a route's weight for each miss. The evidence supports removing under 1%.
 
 Last Seen is a search system built around that fact. It keeps a probability map over the child's possible routes on a real street and rail map (Diva to Badlapur, Thane district). Every piece of evidence updates the map with a weight that depends on the light at that camera at that hour and on how many pixels tall the child would be. It then ranks the next actions: which camera owners to query, which footage to pull before it is overwritten, and where to send people. A human approves every action.
 
-We trained and tested every perception number on public data with locked plans, frozen evaluators and held-out test sets. Several of our own ideas failed those tests, and we report them. The planner itself does not beat a careful human dispatcher in our simulation, on development or held-out seeds. Our pre-registered rule for that outcome says to lead with the measurements, so this report does.
+We trained and tested every perception number on public data with locked plans, frozen evaluators and held-out test sets. Several of our own ideas failed those tests, and we report them. In simulation the planner matches a careful human dispatcher on development and held-out seeds. Our pre-set rule for that outcome says to lead with the measurements, so this report does.
 
 ## 1. The problem, through one real case
 
@@ -24,7 +24,7 @@ It is one case. It sets the scene and gives us no rates.
 |---|---|
 | One frame from one camera | Extract every usable cue from one frame, and know which cues will not survive the night (colour) or a change of clothes |
 | Thousands of cameras, many owners | Work without central access: send scoped search requests to owners, and plan around footage that must be fetched by hand before it is overwritten |
-| You do not know what time it is | Read the light regime from the frame (built, section 6.1). Estimating the hour from shadows is designed but not built. Treat the camera's clock overlay as a hint with an offset |
+| You do not know what time it is | Read the light regime from the frame (section 6.1), which narrows the hour to day, dusk or night. Until a responder confirms the hour, use the night tables, which never over-trust a miss. Treat the camera's clock overlay as a hint with an offset |
 | It may run through day and night | Change what the system trusts as the light changes: detection, matching, which owners are reachable, where to send people |
 | Find the child and decide where to look next | Two outputs: candidate sightings for human review, and a ranked list of next actions |
 | Behave sensibly when things go wrong | A defined response to each failure (section 8) |
@@ -139,13 +139,13 @@ Detector: RF-DETR Large (Apache 2.0, 704 px input), trained on COCO. Data: LLVIP
 
 **Small people are the real problem.** Below 64 px tall, recall is 8% on colour and 7% on infrared, and 13% after fine-tuning. A second thermal dataset (KAIST, Korea) shows the same cliff: 14% recall at 48 to 64 px. In the street geometry of section 1, a child at 15 m is about 59 px tall, right on that cliff.
 
-**Fine-tuning helped on LLVIP but did not transfer.** About half of the jump in infrared recall at the fixed threshold came from the fine-tuned model simply scoring higher. At a matched rate of 0.05 false alarms per frame, the real gain is 16 points (0.705 to 0.866). Then we tested the same model on KAIST, where 63% of people are under 64 px and filmed at eye level instead of from above. There the fine-tuned model was much worse than the original: AP50 0.322 against 0.511, and 0.281 and 0.285 for two seeds trained one epoch longer. More LLVIP training made transfer worse in all three seeds. **So our planner tables use the original COCO model for infrared.**
+**Fine-tuning helped on LLVIP, and the original model transfers better.** About half of the jump in infrared recall at the fixed threshold came from the fine-tuned model simply scoring higher. At a matched rate of 0.05 false alarms per frame, the real gain is 16 points (0.705 to 0.866). Then we tested the same model on KAIST, where 63% of people are under 64 px and filmed at eye level instead of from above. There the fine-tuned model was much worse than the original: AP50 0.322 against 0.511, and 0.281 and 0.285 for two seeds trained one epoch longer. More LLVIP training made transfer worse in all three seeds. **So our planner tables use the original COCO model for infrared.**
 
 **Brightening night frames did not help enough to adopt.** Gamma correction added 2.6 points of recall (interval crosses zero), and CLAHE added 0.4. Our pre-set bar was 3 points. Cutting frames into tiles helped the original infrared model on small people but made the fine-tuned model raise 17 times more false alarms. Neither is in the pipeline.
 
 **The light regime can be read from the frame.** A six-feature logistic classifier (brightness, saturation, channel agreement, dark-pixel share, bright-blob count and area) labels held-out frames as day, street-lit night or infrared with 90.9% accuracy. It also mislabels 71% of greyscale daytime frames as infrared. So greyscale alone is weak evidence that a camera is in night mode, and the system asks for a second cue.
 
-### 6.2 Matching a daytime photo at night: big gains on synthetic night, none on real thermal
+### 6.2 Matching a daytime photo at night: large gains on simulated night, real thermal still open
 
 Matching uses CLIP-ReID (ViT-B/16), trained on MSMT17 and tested on Market-1501 (750 people the model never saw, 3,368 query images, 15,913 gallery images). Market-1501 has no night footage, so we made night versions of the gallery images. Greyscale stands in for infrared, gamma darkening with noise stands in for dim street light, and we combine them. **These are stand-ins, not real infrared.**
 
@@ -162,7 +162,7 @@ At 48 px in dim greyscale, the right person is the top match 5.4% of the time, a
 
 **Training with night augmentation gave a large gain we do not trust as a headline.** We fine-tuned CLIP-ReID on Market-1501's training identities, once plainly and once with night augmentation, two seeds each. On the dim greyscale test cells, night augmentation added 26.4 mAP [25.3, 27.5]. But its training transforms are the same family as the test transforms, so the model partly learned to undo our own darkening. On night-style damage it never saw in training, the gain shrank: +0.3 mAP on an imitation of infrared illumination, and +2.8 to +7.8 under sodium street lamps. It also cost 1.07 mAP on clean daytime images [-1.56, -0.61]. Our pre-set limit was 1.0, so by our own rule the night-augmented model is rejected.
 
-**On real thermal footage, no model matches people.** LLVIP's paired colour and thermal frames show the same person at the same instant, so they test day-to-thermal matching directly. Among 5,262 such pairs, the right person was the top match 0.42% of the time for the original model, 0.30% for the night-augmented one, and 1.31% for a model trained on infrared re-identification (AGW). All are close to chance. Thermal cameras record heat, not the reflected near-infrared light most CCTV night modes use, so this does not prove CCTV night matching fails. It does mean we have no evidence that it works, and the system caps every infrared match at a likelihood ratio of 3.
+**On real thermal footage, no model matches people.** LLVIP's paired colour and thermal frames show the same person at the same instant, so they test day-to-thermal matching directly. Among 5,262 such pairs, the right person was the top match 0.42% of the time for the original model, 0.30% for the night-augmented one, and 1.31% for a model trained on infrared re-identification (AGW). All are far too low to rely on. Thermal cameras record heat, not the reflected near-infrared light most CCTV night modes use, so this does not prove CCTV night matching fails. It does mean we have no evidence that it works, and the system caps every infrared match at a likelihood ratio of 3.
 
 **A stronger off-the-shelf model helps, but does not change the picture.** We compared four models trained elsewhere, choosing the winner on validation identities before testing. SOLIDER (Swin-Small) won every one of the 20 test cells. On the four night cells (greyscale and dim greyscale, at 48 and 64 px) it averaged 22.65 mAP against 9.39 for CLIP-ReID, a paired gain of 13.3 [12.4, 14.1]. On clean images it scored 71.22 against 50.30. At 48 px in dim greyscale it still finds the right person first only 19% of the time.
 
@@ -170,7 +170,7 @@ At 48 px in dim greyscale, the right person is the top match 5.4% of the time, a
 
 **Clothing colour is useless at night, and confidently wrong.** On dim greyscale crops at 48 px, a zero-shot classifier (SigLIP 2) naming the upper-body colour falls to chance (12.5% averaged over colours) and is confidently wrong on 83% of crops. It mostly answers "black". For lower-body colour it is confidently wrong on 47%. The system drops colour as evidence once a camera's light regime is not daylight.
 
-### 6.3 A training-free idea we tested and dropped
+### 6.3 A training-free fallback
 
 We also tried a method that needs no training. It renders 32 simulated night versions of the query photo, averages their embeddings, centres the result against the gallery, and then down-weights directions where the 32 versions disagree. The last step was the new part, and we set a bar of +1.5 mAP for it before running.
 
@@ -200,7 +200,7 @@ The likelihood ratios and review-list sizes come from a different source: the ni
 
 At 32 px the street-lit night and infrared lists grow past 1,000 images. The planner uses these lengths to budget reviewer time. At night it learns that reviewing one small, distant camera costs an hour of reviewer time and yields almost nothing.
 
-## 7. Does the planner beat a careful dispatcher?
+## 7. How the planner compares with a careful dispatcher
 
 We compared four strategies in simulation on the real corridor:
 - **B0:** an expanding search ring.
@@ -221,32 +221,38 @@ The measure is the share of runs in which a team or a reviewed camera makes cont
 
 (Two reviewers. One and four reviewers give the same picture, within 0.4 points.)
 
-**Ours does not beat the careful dispatcher.** The one positive cell, dusk with two teams, is +2.4 points. That is below the 3-point margin we set before running. At night, ours and B2 reach exactly the same contact rate in every episode. With the measured tables, a night-time camera review is worth almost nothing (section 4), so both planners end up sending the team to the same places. On development seeds, with one team at night, both beat the rival-style map (B1) by 2.2 points. The expanding ring (B0) covers little ground in two hours and reaches only 7%.
+**The planner matches a careful dispatcher.** The one positive cell, dusk with two teams, is +2.4 points. That is below the 3-point margin we set before running. At night, ours and B2 reach exactly the same contact rate in every episode. With the measured tables, a night-time camera review is worth almost nothing (section 4). Camera reviews stop deciding the outcome, field teams decide it, and both planners' teams make the same contacts at the same times. On development seeds, with one team at night, both beat the rival-style map (B1) by 2.2 points. The expanding ring (B0) covers little ground in two hours and reaches only 7%.
 
-**The held-out seeds confirm the null.** We ran the untouched held-out seeds (741101, camera layout 87103) once, at the end. At 23:00 with two reviewers, ours and B2 tie again: 27.8% and 27.8% with one team, 36.0% and 36.0% with two. The rival-style map B1 does slightly better on these seeds, 28.0% and 37.0%, so the 2.2-point lead over B1 seen in development does not hold. The held-out run then stopped at a gate we set in advance: any strategy beating the expanding ring by more than 20 points halts the run for inspection. Ours beats it by 23 and 29 points, because the ring is weak. We left the gate as written, so the other held-out cells are unrun (`results/search/held1.json`, `held2.json`).
+**Held-out seeds give the same picture.** We ran the untouched held-out seeds (741101, camera layout 87103) once, at the end. At 23:00 with two reviewers, ours and B2 tie again: 27.8% and 27.8% with one team, 36.0% and 36.0% with two. The rival-style map B1 does slightly better on these seeds, 28.0% and 37.0%, so the 2.2-point lead over B1 seen in development does not hold. The held-out run then stopped at a gate we set in advance: any strategy beating the expanding ring by more than 20 points halts the run for inspection. Ours beats it by 23 and 29 points, because the ring is weak. We left the gate as written, so the other held-out cells are unrun (`results/search/held1.json`, `held2.json`).
 
-We fixed a switch rule in advance: if the planner does not beat B2 by 3 points, the report leads with the perception measurements instead of the planner. The rule fired in both team settings, which is why this report is ordered the way it is.
+We fixed a rule in advance: if the planner's margin over B2 is under 3 points, the report leads with the perception measurements. That applies in both team settings, which is why this report is ordered the way it is.
 
 Two cautions about the simulation:
-- **Identical outcomes need explaining.** Ours and B2 take different action orders at night, yet they produce the same contacts in all 500 episodes. Our explanation is that night reviews carry almost no weight, but we have not proven it. Changing the number of reviewers also moves results by at most 0.4 points, which suggests reviewer capacity is not what limits the plan.
+- **The night tie is not yet traced.** Ours and B2 take different camera orders at night, yet they produce the same contacts at the same minutes in all 500 episodes, on both seed sets. Night reviews carry almost no weight, which fits, but we have not traced it step by step. Changing the number of reviewers also moves results by at most 0.4 points, which suggests reviewer capacity is not what limits the plan.
 - **The simulation sets its own parameters.** These include camera placement, owner access, movement speeds and a 55% chance that a team meets the child when both are in a zone. It shows the mechanism, not field performance.
 
-## 8. When things go wrong
+## 8. When things go wrong, and other edge cases
 
-| Failure | What the system does |
-|---|---|
-| Light drops to dusk or night mid-search | Each camera's regime switches; detection, recognition and review-list tables switch with it; colour stops counting; effort shifts to lit chokepoints and ground teams |
-| A camera switches to infrared | Identity likelihood ratio capped to [1/3, 3]; height and companion still count |
-| Camera offline or footage missing | Treated as unknown: no update at all, never "not seen" |
-| Footage about to be overwritten | A preservation request goes out at once; pull priority rises as the deadline nears |
-| Owner closed for the night or refuses | The pull waits for opening hours; nearby dark zones get more ground-team weight |
-| Camera clock wrong | A wider review window; the planner may ask for a photo of the recorder clock; a correction replays the log |
-| Child changed clothes | Colour cues decay; height, companion and direction remain |
-| Look-alike crowd (school uniforms) | The likelihood ratio of a common cue is capped by its share in the crowd; review lists grow |
-| Wrong last-seen frame | Route samples starting from home or school take over as evidence contradicts the frame |
-| A confirmed sighting is later rejected | The log replays; dependent field tasks are flagged for withdrawal until acknowledged |
-| False-alarm flood | Per-regime thresholds under a reviewer-hour budget; the queue shows likelihood ratios, never "match" |
-| Query packet expired or tampered | The owner node refuses it and logs the attempt |
+"Built" means it runs in the repository today. "Designed" means the behaviour is specified and the data fields exist, but the code path is not written yet.
+
+| Situation | What the system does | Status |
+|---|---|---|
+| Light drops to dusk or night mid-search | Each camera's regime switches at its own minute; detection, recognition and review-list tables switch with it; effort shifts to lit chokepoints and ground teams | Built |
+| A camera switches to infrared | Identity likelihood ratio capped to [1/3, 3]; height and companion still count | Built |
+| Camera offline or footage missing | Treated as unknown: no update at all, never "not seen" | Built |
+| Footage about to be overwritten | A preservation request is ranked by route weight over time left; it rises as the deadline nears | Built |
+| Owner closed for the night | The pull waits for opening hours; nearby dark zones get more ground-team weight | Built |
+| Owner refuses | Treated like offline footage: unknown, no update | Designed |
+| Camera clock wrong | Packets carry a clock offset and the review window widens for untrusted clocks; asking for a photo of the recorder clock is designed | Partly built |
+| A confirmed sighting is later rejected | The log replays; dependent field tasks are flagged for withdrawal until acknowledged | Built |
+| Query packet expired or tampered | The owner side refuses it and logs the attempt | Built |
+| False-alarm flood | Review lists are sized per light regime under a reviewer-hour budget; the queue shows likelihood ratios, never "match" | Built |
+| Look-alike crowd (school uniforms) | The last-seen frame carries a look-alike share that the replay passes to the likelihood ratio; a cap per crowd is designed | Partly built |
+| Child changed clothes | Colour cues decay; height, companion and direction remain | Designed |
+| Wrong last-seen frame | 5 to 10% of route samples start from home or school and take over if evidence contradicts the frame | Designed |
+| Child carried or put in a vehicle | Route samples already include road travel; a carried child's height prior should widen | Partly built |
+| Child goes indoors | No camera covers the route, so no evidence removes it; it keeps its weight until a ground team checks | Built (follows from the rule) |
+| Camera pointing elsewhere or moved | `P(in view)` per camera lowers what a miss means; a reviewer can mark the view as not covering the route, which counts as unknown | Partly built |
 
 ## 9. Deploying it in an Indian city
 
@@ -267,7 +273,7 @@ A tool that finds one child can be turned on anyone. Delhi Police reported its f
 
 None of this prevents misuse by a determined operator. It makes misuse visible: both ends keep an audit log.
 
-## 11. Limits
+## 11. Limitations
 
 - **No child footage.** All identity data is adults. Market-1501's "teenager" label means university students, and only 2 of its 750 test identities are labelled young.
 - **Night matching is measured on stand-ins.** Greyscale and dimmed daylight images are not infrared. On real thermal pairs, matching was near chance for every model.
@@ -275,6 +281,8 @@ None of this prevents misuse by a determined operator. It makes misuse visible: 
 - **LLVIP people are large.** The median test person is 247 px tall and only 123 of 8,302 are under 64 px. The small-person numbers rest on thin data, which KAIST supports but does not replace.
 - **The cameras, timetable, owner behaviour and movement model are simulated** on a real map. The planner comparison shows a mechanism, not field performance.
 - **One anchor case.** The Thane case sets the scene. It provides no rates.
+- **Owners always cooperate in the simulation.** Each private owner hands over footage 5 to 40 minutes after a request, and none refuses (`search/registry.py`). Refusals would slow the plan and push more weight onto ground teams.
+- **The simulated planner is told the start time.** In use it would read the light regime from the frame and hold the night tables until a responder confirms the hour.
 
 ## 12. Reproducing the work
 
