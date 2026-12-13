@@ -9,7 +9,7 @@ Run from the repository root. The final checks used Python 3.12.13, NumPy 2.5.5,
 ```sh
 LAST_SEEN_CHECK_ENV=$(mktemp -d /tmp/last-seen-check.XXXXXX)
 print -r -- "$LAST_SEEN_CHECK_ENV" > /tmp/last-seen-final-check-env.txt
-/Users/tashonbraganca/.local/share/uv/python/cpython-3.12-macos-aarch64-none/bin/python3.12 -m venv "$LAST_SEEN_CHECK_ENV"
+python3.12 -m venv "$LAST_SEEN_CHECK_ENV"
 "$LAST_SEEN_CHECK_ENV/bin/python3" -m pip install -r requirements.txt
 export PATH="$LAST_SEEN_CHECK_ENV/bin:$PATH" PYTHONDONTWRITEBYTECODE=1
 python3 --version
