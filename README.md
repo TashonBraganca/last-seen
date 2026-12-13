@@ -4,7 +4,7 @@ Last Seen is a search-planning prototype for a missing-child case that runs from
 
 The central finding: at night, footage that does not show the child says almost nothing. On real street footage, a person 48 to 64 px tall in a street-lit colour frame is detected 16% of the time. In separate tests on darkened daylight crops, matching at that size works 5% of the time. A search that treats a night-time "not seen" like a daytime one removes 57% of a route's weight per miss, when the evidence supports under 1%.
 
-Built for the Global AI and Robotics Hackathon 2026 (AI/ML domain). The full write-up is in [docs/REPORT.md](docs/REPORT.md).
+Built for the Global AI and Robotics Hackathon 2026 (AI/ML domain). Read the report: [docs/REPORT.md](docs/REPORT.md), or the PDF [docs/Last_Seen_Solution_Report.pdf](docs/Last_Seen_Solution_Report.pdf). Every number in detail: [docs/REPORT_technical.md](docs/REPORT_technical.md). Demo video: https://youtu.be/r_ZHEGhn680
 
 ![Colour and thermal views of one LLVIP test camera, detections in green and misses in red](docs/media/frame_night.png)
 
