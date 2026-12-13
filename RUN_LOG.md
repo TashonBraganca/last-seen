@@ -166,7 +166,7 @@ sys 0.04
 | 1 | 6.6% | 25.6% | 27.8% | 27.8% |
 | 2 | 7.4% | 36.2% | 36.2% | 36.2% |
 
-These are the 23:00 cells with two reviewers. The paired gain over B2 was 0.0 points in both cells. The one-team sweep triggered three action-order warnings at 15:00. All 18 cells triggered the large-gain warning on the gap to B0. The held-out seeds were unused.
+These are the 23:00 cells with two reviewers. The paired gain over B2 was 0.0 points in both cells. The one-team sweep triggered three action-order warnings at 15:00. All 18 cells triggered the large-gain warning on the gap to B0. The held-out seeds were run once at the end; see `results/search/held1.json` and `held2.json`.
 
 ## Input and output checks
 
@@ -227,7 +227,7 @@ The first compile found a syntax error in the original LLVIP inspection script. 
 - Raw per-query result arrays and archives. This includes 44 NPZ files and 9 compressed CSVs. The small result tables are included.
 - `a100/detect_pull/scripts/inspect_llvip.py` and `inspect_llvip_v2.py`. The `inspect_llvip_v3.py` copy remains. Frozen detection and re-identification code is in `a100/detect_pull/` and `perception/provenance/reid/pod_code/`.
 
-`docs/` is empty in the working folder. The owner can add the submission report there.
+`docs/` holds the report (`docs/REPORT.md`) and the demo media.
 
 ## Clean checkout check
 

@@ -48,7 +48,7 @@ It is one case. It sets the scene and gives us no rates.
 
 ## 2. What other entries built, and where we differ
 
-The overall shape of a probability map, ranked cameras and human review is not new. Other entries in this hackathon describe it on paper, with assumed detection rates, and list "measured detection rates" and "day and night matching accuracy" as future work.
+The overall shape of a probability map, ranked cameras and human review is not new. Other entries in this hackathon describe it on paper, with assumed detection rates, and leave measured rates and day-and-night matching for future work.
 
 We measured them. Detection and matching are measured per light regime and pixel height on real labelled data, and those numbers drive the planner on a real OpenStreetMap corridor. Where a measurement contradicts a common design choice, we say so. Brightening night footage before detection is one example: it did not help enough to keep (section 6.1).
 
@@ -109,6 +109,8 @@ Here is the rule with our measured tables, for a child 48 to 64 px tall and igno
 
 A map that uses the daytime value at every hour removes 57% of a route's weight on each night-time "not seen". Two such reviews remove more than 80%. Ours removes under 1%, because at that height and light the footage could not have shown her. The night-time search effort has to go elsewhere: lit chokepoints such as station platforms, footage from closer cameras, and people on the ground. The planner moves it there.
 
+![Share of a route's weight removed by one "not seen", by light](media/gallery/03_not_seen.png)
+
 ## 5. How we measured, and how we kept ourselves honest
 
 Every experiment that produced a number in this report followed the same protocol:
@@ -137,13 +139,15 @@ Detector: RF-DETR Large (Apache 2.0, 704 px input), trained on COCO. Data: LLVIP
 
 **One camera at dusk shows the day-to-night drop directly.** Test sequence 26 runs from daylight into darkness on a single camera. On the colour image, recall falls from 0.913 in daylight to 0.729 at night. On the infrared image of the same scene, the fine-tuned detector holds at 0.911 by day and 0.881 at night.
 
+![Detection recall by person height and light](../results/detect/recall_by_height_regime.png)
+
 **Small people are the real problem.** Below 64 px tall, recall is 8% on colour and 7% on infrared, and 13% after fine-tuning. A second thermal dataset (KAIST, Korea) shows the same cliff: 14% recall at 48 to 64 px. In the street geometry of section 1, a child at 15 m is about 59 px tall, right on that cliff.
 
 **Fine-tuning helped on LLVIP, and the original model transfers better.** About half of the jump in infrared recall at the fixed threshold came from the fine-tuned model simply scoring higher. At a matched rate of 0.05 false alarms per frame, the real gain is 16 points (0.705 to 0.866). Then we tested the same model on KAIST, where 63% of people are under 64 px and filmed at eye level instead of from above. There the fine-tuned model was much worse than the original: AP50 0.322 against 0.511, and 0.281 and 0.285 for two seeds trained one epoch longer. More LLVIP training made transfer worse in all three seeds. **So our planner tables use the original COCO model for infrared.**
 
 **Brightening night frames did not help enough to adopt.** Gamma correction added 2.6 points of recall (interval crosses zero), and CLAHE added 0.4. Our pre-set bar was 3 points. Cutting frames into tiles helped the original infrared model on small people but made the fine-tuned model raise 17 times more false alarms. Neither is in the pipeline.
 
-**The light regime can be read from the frame.** A six-feature logistic classifier (brightness, saturation, channel agreement, dark-pixel share, bright-blob count and area) labels held-out frames as day, street-lit night or infrared with 90.9% accuracy. It also mislabels 71% of greyscale daytime frames as infrared. So greyscale alone is weak evidence that a camera is in night mode, and the system asks for a second cue.
+**The light regime can be read from the frame.** A six-feature logistic classifier (brightness, saturation, channel agreement, dark-pixel share, bright-blob count and area) labels held-out frames as day, street-lit night or infrared with 90.9% accuracy. It also mislabels 71% of greyscale daytime frames as infrared. The daytime examples are Market-1501 person crops and the night examples are LLVIP street frames, so part of the 90.9% may come from that dataset difference. So greyscale alone is weak evidence that a camera is in night mode, and the system asks for a second cue.
 
 ### 6.2 Matching a daytime photo at night: large gains on simulated night, real thermal still open
 
@@ -181,9 +185,9 @@ We also tried a method that needs no training. It renders 32 simulated night ver
 | Mean of 32 simulated night views | 5.70 | 39.7% |
 | Plus centering | 6.23 | 41.1% |
 | Plus shared whitening | 7.06 | 43.9% |
-| Plus query-specific weighting (the new part) | 6.37 | 41.2% |
+| Centering plus query-specific weighting (the new part) | 6.37 | 41.2% |
 
-The new part added 0.14 mAP and failed its bar. Early probes on a 100-person validation set had suggested centering alone was worth about 6 mAP; on the full test gallery it was worth 0.53. We report the null and keep the simple steps as a fallback that needs no training.
+Added on top of centering, the new part gave 6.37 against 6.23, a gain of 0.14 mAP, short of its bar. Shared whitening without it did better. Early probes on a 100-person validation set had suggested centering alone was worth about 6 mAP; on the full test gallery it was worth 0.53. We report the null and keep the simple steps as a fallback that needs no training.
 
 ### 6.4 What goes into the planner
 
@@ -198,7 +202,7 @@ The likelihood ratios and review-list sizes come from a different source: the ni
 | Street-lit night | 31 | 0.91 |
 | Infrared | 64 | 0.94 |
 
-At 32 px the street-lit night and infrared lists grow past 1,000 images. The planner uses these lengths to budget reviewer time. At night it learns that reviewing one small, distant camera costs an hour of reviewer time and yields almost nothing.
+At 32 px the street-lit night and infrared lists grow past 1,000 images. One more caveat on the likelihood ratios: score bins below a similarity of about 0.93 held no data, and add-half smoothing set them near 13, above their neighbours. The simulation's fixed candidate score of 0.83 falls there, so simulated sightings count more than they should. A monotone fit would fix it. The planner uses these lengths to budget reviewer time. At night it learns that reviewing one small, distant camera costs an hour of reviewer time and yields almost nothing.
 
 ## 7. How the planner compares with a careful dispatcher
 
@@ -208,7 +212,7 @@ We compared four strategies in simulation on the real corridor:
 - **B2:** a careful dispatcher who discounts night-time misses and checks stations periodically.
 - **Ours:** the light-aware planner.
 
-The measure is the share of runs in which a team or a reviewed camera makes contact with the child within 120 minutes of the report. Each cell is 500 paired episodes on the development seeds, run with the measured tables of section 6.4. Intervals are paired bootstrap 95% intervals.
+The measure is the share of runs in which a field team reaches the child within 120 minutes of the report. Camera sightings move the map; only a team on the spot counts as contact. Each cell is 500 paired episodes on the development seeds, run with the measured tables of section 6.4. Intervals are paired bootstrap 95% intervals.
 
 | Search starts | Teams | B0 | B1 | B2 | Ours | Ours minus B2 |
 |---|---|---|---|---|---|---|
@@ -228,7 +232,7 @@ The measure is the share of runs in which a team or a reviewed camera makes cont
 We fixed a rule in advance: if the planner's margin over B2 is under 3 points, the report leads with the perception measurements. That applies in both team settings, which is why this report is ordered the way it is.
 
 Two cautions about the simulation:
-- **The night tie is not yet traced.** Ours and B2 take different camera orders at night, yet they produce the same contacts at the same minutes in all 500 episodes, on both seed sets. Night reviews carry almost no weight, which fits, but we have not traced it step by step. Changing the number of reviewers also moves results by at most 0.4 points, which suggests reviewer capacity is not what limits the plan.
+- **Why the two tie at night.** The planner's field-team rule gives a bonus to zones that no camera covers well, meaning detection chance under 0.3 (`search/planner.py`, `field_score`). At night the best camera reaches 0.198, so every zone gets the bonus and it cancels out. The planner's teams then go where the dispatcher's teams go, and contacts match to the minute. A threshold relative to the hour's best camera would keep the bonus working at night. We found this at the deadline and did not change the planner after seeing held-out results. Changing the number of reviewers also moves results by at most 0.4 points, which suggests reviewer capacity is not what limits the plan.
 - **The simulation sets its own parameters.** These include camera placement, owner access, movement speeds and a 55% chance that a team meets the child when both are in a zone. It shows the mechanism, not field performance.
 
 ## 8. When things go wrong, and other edge cases
@@ -260,7 +264,7 @@ Two cautions about the simulation:
 - **Footage expires.** Private recorders overwrite in days or hours. Preservation requests go out first, before review.
 - **The law allows it, narrowly.** Processing for the investigation of an offence is exempt under section 17(1)(c) of the Digital Personal Data Protection Act 2023. Our design keeps that scope: every request names a case and expires.
 - **Railways matter.** The Railway Protection Force rescued 84,119 children at stations and on trains in seven years (PIB, July 2024). Stations are lit, staffed and well covered, which makes them the best night-time chokepoints, and the planner weights them that way.
-- **Reading all the footage is too slow, so the planner chooses.** On one L40S, RF-DETR Large takes 36 to 40 ms for a colour and thermal frame pair. Our full demo loop, with drawing and saving, took 96 ms a pair (533 pairs in 51.3 s, `docs/media/realtime_timing.json`). At that speed, one hour of one camera sampled once a second takes about 3 minutes. One hour from each of the 948 cameras in the Thane case would take one GPU about 45 hours.
+- **Reading all the footage is too slow, so the planner chooses.** On one L40S, RF-DETR Large takes 34 to 46 ms for a colour and thermal frame pair; the time for each pair is printed on every frame of the demo video. Our full demo loop, with drawing and saving, took 96 ms a pair (533 pairs in 51.3 s, `docs/media/realtime_timing.json`). At that speed, one hour of one camera sampled once a second takes about 3 minutes. One hour from each of the 948 cameras in the Thane case would take one GPU about 45 hours.
 - **People decide.** The system ranks and explains. A responder approves every query, pull and field task.
 
 ## 10. Misuse
@@ -286,7 +290,7 @@ None of this prevents misuse by a determined operator. It makes misuse visible: 
 
 ## 12. Reproducing the work
 
-The repository contains the search lane, the perception code, every result file and the three measured tables. The README lists the commands. The unit tests and the browser state tests run without a GPU. Each perception result folder has its locked plan, the evaluator's hash and per-item outputs, so every number in sections 6 and 7 can be recomputed from the files.
+The repository contains the search lane, the perception code, every result file and the three measured tables. The README lists the commands. The unit tests and the browser state tests run without a GPU. Each perception result folder has its locked plan and the evaluator's hash. Per-item outputs are included except 44 large score arrays and 9 per-item tables, left out for size and listed in `RUN_LOG.md`.
 
 ## Sources
 
