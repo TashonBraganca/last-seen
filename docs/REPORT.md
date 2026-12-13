@@ -8,7 +8,7 @@ At night, "we checked that camera and she was not there" means almost nothing. W
 
 Last Seen is a search system built around that fact. It keeps a probability map over the child's possible routes on a real street and rail map (Diva to Badlapur, Thane district). Every piece of evidence updates the map with a weight that depends on the light at that camera at that hour and on how many pixels tall the child would be. It then ranks the next actions: which camera owners to query, which footage to pull before it is overwritten, and where to send people. A human approves every action.
 
-We trained and tested every perception number on public data with locked plans, frozen evaluators and held-out test sets. Several of our own ideas failed those tests, and we report them. The planner itself does not beat a careful human dispatcher in our simulation. Our pre-registered rule for that outcome says to lead with the measurements, so this report does.
+We trained and tested every perception number on public data with locked plans, frozen evaluators and held-out test sets. Several of our own ideas failed those tests, and we report them. The planner itself does not beat a careful human dispatcher in our simulation, on development or held-out seeds. Our pre-registered rule for that outcome says to lead with the measurements, so this report does.
 
 ## 1. The problem, through one real case
 
@@ -16,7 +16,7 @@ On the evening of 28 May 2026 a seven-year-old girl went missing in Diva, Thane.
 
 The case shows the brief's hardest line in practice. The search started in daylight and ended after midnight. The trail switched from walking to trains. The child was with an adult. Most cameras belonged to shops, housing societies and the railway, each with its own recorder, clock and retention period. And the people doing the work spent most of their effort reviewing footage by hand.
 
-It is one case, so it gives us a setting, not statistics.
+It is one case. It sets the scene and gives us no rates.
 
 ### What the brief demands, line by line
 
@@ -24,7 +24,7 @@ It is one case, so it gives us a setting, not statistics.
 |---|---|
 | One frame from one camera | Extract every usable cue from one frame, and know which cues will not survive the night (colour) or a change of clothes |
 | Thousands of cameras, many owners | Work without central access: send scoped search requests to owners, and plan around footage that must be fetched by hand before it is overwritten |
-| You do not know what time it is | Estimate capture time from the image (light, shadows), and treat the camera's clock overlay as a hint |
+| You do not know what time it is | Read the light regime from the frame (built, section 6.1). Estimating the hour from shadows is designed but not built. Treat the camera's clock overlay as a hint with an offset |
 | It may run through day and night | Change what the system trusts as the light changes: detection, matching, which owners are reachable, where to send people |
 | Find the child and decide where to look next | Two outputs: candidate sightings for human review, and a ranked list of next actions |
 | Behave sensibly when things go wrong | A defined response to each failure (section 8) |
@@ -48,15 +48,15 @@ It is one case, so it gives us a setting, not statistics.
 
 ## 2. What other entries built, and where we differ
 
-The overall shape of a probability map, ranked cameras and human review is not new. Other entries in this hackathon describe it, and one (LastSeen) describes almost all of it on paper. Their stated next steps are "run the simulation on a real street map with measured detection rates" and "measure matching accuracy separately for day and night footage".
+The overall shape of a probability map, ranked cameras and human review is not new. Other entries in this hackathon describe it on paper, with assumed detection rates, and list "measured detection rates" and "day and night matching accuracy" as future work.
 
-That is what we did. We built the map on real OpenStreetMap data, measured detection and matching per light regime and pixel height on real labelled data, and wired those measurements into the planner. Where a measurement contradicts a common design choice, we say so. Brightening night footage before detection is one example: it did not help enough to keep (section 6.1).
+We measured them. Detection and matching are measured per light regime and pixel height on real labelled data, and those numbers drive the planner on a real OpenStreetMap corridor. Where a measurement contradicts a common design choice, we say so. Brightening night footage before detection is one example: it did not help enough to keep (section 6.1).
 
 ## 3. System design
 
 ```
                      PERCEPTION                                  SEARCH
- last-seen frame -> frame reader: light regime, capture hour,  OSM corridor + camera registry
+ last-seen frame -> frame reader: light regime,                OSM corridor + camera registry
                     appearance embedding                       (owner type, night mode, hours,
                     detection by light and size  ---+           retention)
                     matching by light and size   ---+--> tables day/night city clock
@@ -117,15 +117,15 @@ Every experiment that produced a number in this report followed the same protoco
 - **Test sets were held out by group:** whole video sequences for detection, whole identities for matching. We checked overlap at the image level too (file hashes and perceptual hashes).
 - **Thresholds and checkpoints were chosen on validation data** carved from the training set, never on test.
 - **Intervals are bootstrap 95% confidence intervals over the independent unit:** the 7 test sequences for detection, the 750 test identities for matching.
-- **Alarms stopped the run.** A result that improved too much, or two arms that came out identical, halted work until we found the cause.
+- **Alarms stopped the run.** A result that improved too much, or two arms that came out identical, halted work until we found the cause. One alarm is still open at the deadline: the planner and the careful dispatcher tie exactly at night (section 7).
 
-Twice this protocol killed an idea we liked (sections 6.3 and 6.4).
+Three times this protocol killed an idea we liked: brightening night frames (section 6.1), night augmentation (6.2) and query-specific weighting (6.3).
 
-Compute: one RunPod L40S and one Google Cloud A100 40 GB, with every job scheduled to keep one GPU busy.
+Compute: one RunPod L40S and one Google Cloud A100 40 GB.
 
 ## 6. What night does to detection and matching, measured
 
-### 6.1 Detection: night halves what a colour camera finds, and small people are rarely found
+### 6.1 Detection: night cuts colour recall, and small people are rarely found
 
 Detector: RF-DETR Large (Apache 2.0, 704 px input), trained on COCO. Data: LLVIP, 15,488 paired colour and infrared frames from street cameras at night, with person boxes. Test set: 3,463 frames, 8,302 people, from 7 sequences never used in training. The score threshold (0.55) was fixed on validation.
 
@@ -221,7 +221,9 @@ The measure is the share of runs in which a team or a reviewed camera makes cont
 
 (Two reviewers. One and four reviewers give the same picture, within 0.4 points.)
 
-**Ours does not beat the careful dispatcher.** The one positive cell, dusk with two teams, is +2.4 points. That is below the 3-point margin we set before running. At night, ours and B2 reach exactly the same contact rate in every episode. With the measured tables, a night-time camera review is worth almost nothing (section 4), so both planners end up sending the team to the same places. With one team at night, both beat the rival-style map (B1) by 2.2 points. The expanding ring (B0) covers little ground in two hours and reaches only 7%.
+**Ours does not beat the careful dispatcher.** The one positive cell, dusk with two teams, is +2.4 points. That is below the 3-point margin we set before running. At night, ours and B2 reach exactly the same contact rate in every episode. With the measured tables, a night-time camera review is worth almost nothing (section 4), so both planners end up sending the team to the same places. On development seeds, with one team at night, both beat the rival-style map (B1) by 2.2 points. The expanding ring (B0) covers little ground in two hours and reaches only 7%.
+
+**The held-out seeds confirm the null.** We ran the untouched held-out seeds (741101, camera layout 87103) once, at the end. At 23:00 with two reviewers, ours and B2 tie again: 27.8% and 27.8% with one team, 36.0% and 36.0% with two. The rival-style map B1 does slightly better on these seeds, 28.0% and 37.0%, so the 2.2-point lead over B1 seen in development does not hold. The held-out run then stopped at a gate we set in advance: any strategy beating the expanding ring by more than 20 points halts the run for inspection. Ours beats it by 23 and 29 points, because the ring is weak. We left the gate as written, so the other held-out cells are unrun (`results/search/held1.json`, `held2.json`).
 
 We fixed a switch rule in advance: if the planner does not beat B2 by 3 points, the report leads with the perception measurements instead of the planner. The rule fired in both team settings, which is why this report is ordered the way it is.
 
@@ -252,6 +254,7 @@ Two cautions about the simulation:
 - **Footage expires.** Private recorders overwrite in days or hours. Preservation requests go out first, before review.
 - **The law allows it, narrowly.** Processing for the investigation of an offence is exempt under section 17(1)(c) of the Digital Personal Data Protection Act 2023. Our design keeps that scope: every request names a case and expires.
 - **Railways matter.** The Railway Protection Force rescued 84,119 children at stations and on trains in seven years (PIB, July 2024). Stations are lit, staffed and well covered, which makes them the best night-time chokepoints, and the planner weights them that way.
+- **Reading all the footage is too slow, so the planner chooses.** On one L40S, RF-DETR Large takes 36 to 40 ms for a colour and thermal frame pair. Our full demo loop, with drawing and saving, took 96 ms a pair (533 pairs in 51.3 s, `docs/media/realtime_timing.json`). At that speed, one hour of one camera sampled once a second takes about 3 minutes. One hour from each of the 948 cameras in the Thane case would take one GPU about 45 hours.
 - **People decide.** The system ranks and explains. A responder approves every query, pull and field task.
 
 ## 10. Misuse
