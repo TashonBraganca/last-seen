@@ -1,0 +1,111 @@
+{
+  "expected": "15:00 within 2 pp of B1. At 23:00 expect +10 pp vs B1 and +3 to +8 vs B2 at 120 min.",
+  "placeholder": false,
+  "source": "OpenStreetMap contributors (ODbL)",
+  "versions": {
+    "pod_table": "56d35da8c4c0474823c6e5c7083800c490718a4a76d391ba5900cd84a475912c",
+    "lr_table": "080bcfcb16f42bf7dfcb3fdea411933510d2f2e29290649aa642b14c560b2f02",
+    "conformal": "90798014132f55f371ad972c117340af07234acf2702b0637213233d564197e1"
+  },
+  "policy_version": 2,
+  "assumptions": [],
+  "report_delay_min": 30,
+  "camera_seed": 87103,
+  "episodes": 500,
+  "seed": 741101,
+  "teams": 2,
+  "development": false,
+  "cells": [
+    {
+      "start": 1380,
+      "reviewers": 2,
+      "identical_orders": {
+        "B1/B0": 0,
+        "B2/B0": 0,
+        "B2/B1": 0,
+        "ours/B0": 0,
+        "ours/B1": 0,
+        "ours/B2": 0
+      },
+      "distinct": 1.0,
+      "metrics": {
+        "B0": {
+          "contact60": 0.064,
+          "contact120": 0.072,
+          "contact_min": 155.56962025316454,
+          "wrong": 0.004,
+          "false_per_hour": 1.9981666666666664,
+          "delta120_B2": -0.288,
+          "ci95": [
+            -0.33,
+            -0.246
+          ]
+        },
+        "B1": {
+          "contact60": 0.296,
+          "contact120": 0.37,
+          "contact_min": 71.21621621621621,
+          "wrong": 0.002,
+          "false_per_hour": 1.2553333333333334,
+          "delta120_B2": 0.01,
+          "ci95": [
+            -0.016,
+            0.034049999999999955
+          ]
+        },
+        "B2": {
+          "contact60": 0.282,
+          "contact120": 0.36,
+          "contact_min": 74.93087557603687,
+          "wrong": 0.006,
+          "false_per_hour": 1.2885,
+          "delta120_B2": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "ours": {
+          "contact60": 0.282,
+          "contact120": 0.36,
+          "contact_min": 74.93087557603687,
+          "wrong": 0.008,
+          "false_per_hour": 1.4436666666666664,
+          "delta120_B2": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "low": {
+          "contact60": 0.282,
+          "contact120": 0.36,
+          "contact_min": 74.93087557603687,
+          "wrong": 0.008,
+          "false_per_hour": 1.4436666666666664,
+          "delta120_B2": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "high": {
+          "contact60": 0.282,
+          "contact120": 0.36,
+          "contact_min": 74.93087557603687,
+          "wrong": 0.008,
+          "false_per_hour": 1.4436666666666664,
+          "delta120_B2": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "gates": [
+        "large gain"
+      ]
+    }
+  ],
+  "switch_to_perception": true
+}
