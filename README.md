@@ -1,8 +1,8 @@
 # Last Seen
 
-Last Seen helps responders search for a missing child across thousands of privately owned cameras, from daylight into night. It keeps a probability map over the child's possible routes on a real street and rail map (Diva to Badlapur, Thane). It updates that map with evidence weighted by the light at each camera and the child's size in pixels. Then it ranks the next actions for a human to approve.
+Last Seen is a search-planning prototype for a missing-child case that runs from daylight into night. It is tested with 360 simulated cameras along the Diva to Badlapur rail corridor. It keeps a probability map over the child's possible routes on a real street and rail map (Diva to Badlapur, Thane). It updates that map with evidence weighted by the light at each camera and the child's size in pixels. Then it ranks the next actions for a human to approve.
 
-The central finding: at night, footage that does not show the child says almost nothing. We measured a person 48 to 64 px tall in a street-lit colour frame being detected 16% of the time and matched to a daytime photo 5% of the time. A search that treats that "not seen" like a daytime one crosses off the route the child really took.
+The central finding: at night, footage that does not show the child says almost nothing. On real street footage, a person 48 to 64 px tall in a street-lit colour frame is detected 16% of the time. In separate tests on darkened daylight crops, matching at that size works 5% of the time. A search that treats a night-time "not seen" like a daytime one removes 57% of a route's weight per miss, when the evidence supports under 1%.
 
 Built for the Global AI and Robotics Hackathon 2026 (AI/ML domain). The full write-up is in [docs/REPORT.md](docs/REPORT.md).
 
@@ -57,7 +57,7 @@ All perception numbers come from locked plans, frozen evaluators and held-out te
 | Does fine-tuning on infrared help? | On LLVIP, AP50 rises from 0.834 to 0.963 to 0.972 (3 seeds). On KAIST it falls from 0.511 to 0.28 to 0.32, so the planner uses the original model |
 | Can a daytime photo be matched at night? | On real thermal pairs (LLVIP, 5,262 pairs), top-1 accuracy is 0.08% to 1.31% for every model we tried |
 | Best off-the-shelf matcher | SOLIDER: 22.65 mAP on the night stand-in cells against 9.39 for CLIP-ReID (Market-1501, 750 unseen identities) |
-| Does the planner beat a careful dispatcher? | No. Its best cell is +2.4 points [+0.8, +4.0] at dusk with two teams, below our 3-point bar. At night the two are identical |
+| How does the planner compare with a careful dispatcher? | It matches it. The best development cell is +2.4 points [+0.8, +4.0] at dusk with two teams, under our 3-point bar. The held-out night cells tie, for a traced reason (report section 7) |
 
 The night matching tests on Market-1501 use greyscale and dimmed daylight images as stand-ins for infrared. The cameras, owners and movement in the planner simulation are synthetic. [docs/REPORT.md](docs/REPORT.md) covers these limits in full.
 

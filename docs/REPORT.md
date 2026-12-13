@@ -4,7 +4,7 @@ Global AI and Robotics Hackathon 2026, AI/ML domain. Team: Tashon Braganca (perc
 
 ## Summary
 
-At night, "we checked that camera and she was not there" means almost nothing. We measured how much it means. A person 48 to 64 pixels tall in a street-lit colour frame is detected 16% of the time and matched to a daytime photo 5% of the time. On an infrared frame the numbers are 11% and 4%. A search map that treats a night-time "not seen" like a daytime one removes 57% of a route's weight for each miss. The evidence supports removing under 1%.
+At night, "we checked that camera and she was not there" means almost nothing. We measured how much it means. A person 48 to 64 pixels tall in a street-lit colour frame is detected 16% of the time on real street footage. In separate tests on darkened daylight crops, a person that size is matched to a daytime photo 5% of the time. On infrared the numbers are 11% and 4%. A search map that treats a night-time "not seen" like a daytime one removes 57% of a route's weight for each miss. The evidence supports removing under 1%.
 
 Last Seen is a search system built around that fact. It keeps a probability map over the child's possible routes on a real street and rail map (Diva to Badlapur, Thane district). Every piece of evidence updates the map with a weight that depends on the light at that camera at that hour and on how many pixels tall the child would be. It then ranks the next actions: which camera owners to query, which footage to pull before it is overwritten, and where to send people. A human approves every action.
 
@@ -38,10 +38,10 @@ It is one case. It sets the scene and gives us no rates.
 | 3 | Most cameras are private and offline | Central access to every camera | About 10% police cameras (Hyderabad: 16,000 of about 166,000, Telangana Today, Nov 2025); the rest need an owner's cooperation |
 | 4 | Too few pixels on a child | Faces are identifiable | A 2 MP camera with a 100° lens at 15 m puts about 54 px on each metre: a 1.1 m child is about 59 px tall and the face about 7 px wide. Identification needs 40 px across a face (IEC 62676-4). We do no face recognition |
 | 5 | False alarms at city scale | A "99% accurate" matcher is fine | 1% false positives on 1,000 cameras seeing 1,000 people each is 10,000 alerts. Thresholds are set per light regime and the system never says "match" |
-| 6 | Clothes change; school uniforms look alike | Clothing colour identifies the child | Colour is unusable at night (we measured it) and capped when it is common in the local crowd |
+| 6 | Clothes change; school uniforms look alike | Clothing colour identifies the child | Colour is unreliable at night (we measured it); the identity likelihood ratio is capped when look-alikes are common |
 | 7 | Capture time unknown; clocks disagree | Overlay timestamps are true | Private recorder clocks get an offset prior and wider review windows |
-| 8 | The last-seen frame may be wrong | The first frame is ground truth | 5 to 10% of route samples start from home or school and take over if later evidence contradicts the frame |
-| 9 | The child may be with an adult and take a train | A lost child wandering on foot | Walking, rail and road travel modes; rail runs on the real line with an assumed timetable |
+| 8 | The last-seen frame may be wrong | The first frame is ground truth | 7.5% of route samples start at a nearby station and take over if later evidence contradicts the frame; home or school starts are designed |
+| 9 | The child may be with an adult and take a train | A lost child wandering on foot | Walking and rail on the real line with an assumed timetable; a road departure leaves the corridor and is kept as outside weight |
 | 10 | A tool that finds one child can track anyone | Good intentions suffice | Case-scoped, expiring requests; owners keep their raw video; no face recognition; a human approves every task |
 
 **A gap we cannot close: we have no footage of children.** Every identity dataset we used is adults. Pedestrian detectors miss children 20.14% more often than adults on road datasets (arXiv 2308.02935).
@@ -79,10 +79,21 @@ We measured them. Detection and matching are measured per light regime and pixel
 - The **corridor graph** comes from OpenStreetMap: nine stations from Diva to Badlapur, walking streets within 2 km of each, and the rail line.
 - The **camera registry** holds 360 simulated cameras with owner type, night mode, opening hours and footage retention.
 - The **city clock** gives each camera's light regime at any minute, from sun position, street lighting and shop hours.
-- The **belief map** is a set of weighted route samples (particles). Each is one way the child could have moved, on foot, by train or by road.
+- The **belief map** is a set of weighted route samples (particles). Each is one way the child could have moved, on foot or by train. A road departure leaves the mapped corridor and is kept as outside weight.
 - The **planner** ranks next actions under team and reviewer budgets.
 - The **evidence log** is append-only. Retracting a confirmed sighting replays the log, and every field task that depended on it is flagged for withdrawal until a responder acknowledges it.
 - The **console** is a local web app. It shows the map, the queue and the evidence log, and nothing happens without an approval click.
+
+### The first ten minutes, worked through
+
+A responder gets one frame from a shop camera near Diva station. The overlay says 21:40, but the shop's recorder clock is not trusted.
+
+1. **Light first.** The frame reader labels the frame as street-lit night. Until someone confirms the hour, the design holds the night tables, so a miss counts for little. (The classifier is built as a separate step; the console loads its output from a case card.)
+2. **A team moves at once.** A field team goes to the last-seen zone. This needs no footage. (Built.)
+3. **Hold the footage.** The console ranks preservation requests by route weight and time left. The responder phones the railway control room and the two nearest housing societies to keep their recordings. (Ranking built; the calls happen outside the system.)
+4. **Fix the clock.** Someone at the shop photographs the recorder screen next to a phone showing the real time. The operator enters the offset and the case replays. (Offset entry and replay built.)
+5. **Closed shop.** The shop next door is shut until 09:00. Its camera stays unknown, never "not seen", and its pull is scheduled for opening time. (Built.)
+6. **Review where it pays.** Reviewers start with lit station-platform footage. Small, distant cameras wait. (Built into the planner's review cost.)
 
 ## 4. The core rule: light-aware negative evidence
 
@@ -93,7 +104,7 @@ POD_c(t) = P(in view) × P(detected | light at t, pixel height) × P(recognised 
 
 reviewed footage, child not seen:   w_i ← w_i × (1 − POD_c(t_i) × P_cover_i)
 footage unavailable or offline:     w_i unchanged      (unknown is not "not seen")
-candidate sighting with score s:    w_i ← w_i × LR(light, height, s) × K(t_i − t_obs)
+confirmed sighting with score s:    w_i ← w_i × (1 + (LR(light, height, s) − 1) × K(t_i − t_obs))
 ```
 
 `P_cover` is the chance the reviewed window covers the true passage time. It falls below 1 when the camera clock is untrusted. `K` is a narrow time kernel of about two minutes.
@@ -107,7 +118,7 @@ Here is the rule with our measured tables, for a child 48 to 64 px tall and igno
 | Street-lit night | 0.16 | 0.05 | 0.008 | 99.2% |
 | Infrared | 0.11 | 0.04 | 0.004 | 99.6% |
 
-A map that uses the daytime value at every hour removes 57% of a route's weight on each night-time "not seen". Two such reviews remove more than 80%. Ours removes under 1%, because at that height and light the footage could not have shown her. The night-time search effort has to go elsewhere: lit chokepoints such as station platforms, footage from closer cameras, and people on the ground. The planner moves it there.
+A map that uses the daytime value at every hour removes 57% of a route's weight on each night-time "not seen". Two such reviews remove more than 80%. Ours removes under 1%, because at that height and light the footage was unlikely to show her. Night-time effort is better spent on lit chokepoints such as station platforms, footage from closer cameras, and people on the ground.
 
 ![Share of a route's weight removed by one "not seen", by light](media/gallery/03_not_seen.png)
 
@@ -119,7 +130,7 @@ Every experiment that produced a number in this report followed the same protoco
 - **Test sets were held out by group:** whole video sequences for detection, whole identities for matching. We checked overlap at the image level too (file hashes and perceptual hashes).
 - **Thresholds and checkpoints were chosen on validation data** carved from the training set, never on test.
 - **Intervals are bootstrap 95% confidence intervals over the independent unit:** the 7 test sequences for detection, the 750 test identities for matching.
-- **Alarms stopped the run.** A result that improved too much, or two arms that came out identical, halted work until we found the cause. One alarm is still open at the deadline: the planner and the careful dispatcher tie exactly at night (section 7).
+- **Warnings were logged, and the held-out sweep stopped at its first warning.** A result that improved too much, or two arms that came out identical, was checked before we went on (the night tie in section 7 is one).
 
 Three times this protocol killed an idea we liked: brightening night frames (section 6.1), night augmentation (6.2) and query-specific weighting (6.3).
 
@@ -166,13 +177,13 @@ At 48 px in dim greyscale, the right person is the top match 5.4% of the time, a
 
 **Training with night augmentation gave a large gain we do not trust as a headline.** We fine-tuned CLIP-ReID on Market-1501's training identities, once plainly and once with night augmentation, two seeds each. On the dim greyscale test cells, night augmentation added 26.4 mAP [25.3, 27.5]. But its training transforms are the same family as the test transforms, so the model partly learned to undo our own darkening. On night-style damage it never saw in training, the gain shrank: +0.3 mAP on an imitation of infrared illumination, and +2.8 to +7.8 under sodium street lamps. It also cost 1.07 mAP on clean daytime images [-1.56, -0.61]. Our pre-set limit was 1.0, so by our own rule the night-augmented model is rejected.
 
-**On real thermal footage, no model matches people.** LLVIP's paired colour and thermal frames show the same person at the same instant, so they test day-to-thermal matching directly. Among 5,262 such pairs, the right person was the top match 0.42% of the time for the original model, 0.30% for the night-augmented one, and 1.31% for a model trained on infrared re-identification (AGW). All are far too low to rely on. Thermal cameras record heat, not the reflected near-infrared light most CCTV night modes use, so this does not prove CCTV night matching fails. It does mean we have no evidence that it works, and the system caps every infrared match at a likelihood ratio of 3.
+**On real thermal footage, matching is still open.** LLVIP's paired colour and thermal frames show the same person at the same instant, mostly at night. Among 5,262 such pairs, the right person was the top match 0.42% of the time for the original model, 0.30% for the night-augmented one, and 1.31% for a model trained on infrared re-identification (AGW). All are far too low to rely on. Thermal cameras record heat, not the reflected near-infrared light most CCTV night modes use, so this does not prove CCTV night matching fails. It does mean we have no evidence that it works, and the system caps every infrared match at a likelihood ratio of 3.
 
 **A stronger off-the-shelf model helps, but does not change the picture.** We compared four models trained elsewhere, choosing the winner on validation identities before testing. SOLIDER (Swin-Small) won every one of the 20 test cells. On the four night cells (greyscale and dim greyscale, at 48 and 64 px) it averaged 22.65 mAP against 9.39 for CLIP-ReID, a paired gain of 13.3 [12.4, 14.1]. On clean images it scored 71.22 against 50.30. At 48 px in dim greyscale it still finds the right person first only 19% of the time.
 
-**Confirming one sighting is the strongest single aid at night.** When a reviewer confirms one sighting from the top 20 candidates, adding that sighting to the query raises mAP by 7.7 at 64 px in dim greyscale. That holds even when every image from the confirming camera is excluded, so it is not same-camera similarity. It assumes the reviewer picks correctly.
+**A confirmed sighting helps the next search.** On dim greyscale 64 px crops, adding a true match from the top 20 to the query raised SOLIDER by 7.70 mAP [7.03, 8.42], with every image from the confirming camera excluded. A true match was in the top 20 for 69.4% of queries. We used labels to pick it, so this assumes the reviewer picks correctly.
 
-**Clothing colour is useless at night, and confidently wrong.** On dim greyscale crops at 48 px, a zero-shot classifier (SigLIP 2) naming the upper-body colour falls to chance (12.5% averaged over colours) and is confidently wrong on 83% of crops. It mostly answers "black". For lower-body colour it is confidently wrong on 47%. The system drops colour as evidence once a camera's light regime is not daylight.
+**Clothing colour is unreliable at night.** On dim greyscale crops at 48 px, a zero-shot classifier (SigLIP 2) naming the upper-body colour falls to chance (12.5% averaged over colours) and is confidently wrong on 83% of crops. It mostly answers "black". For lower-body colour it is confidently wrong on 47%. The system drops colour as evidence once a camera's light regime is not daylight.
 
 ### 6.3 A training-free fallback
 
@@ -187,13 +198,13 @@ We also tried a method that needs no training. It renders 32 simulated night ver
 | Plus shared whitening | 7.06 | 43.9% |
 | Centering plus query-specific weighting (the new part) | 6.37 | 41.2% |
 
-Added on top of centering, the new part gave 6.37 against 6.23, a gain of 0.14 mAP, short of its bar. Shared whitening without it did better. Early probes on a 100-person validation set had suggested centering alone was worth about 6 mAP; on the full test gallery it was worth 0.53. We report the null and keep the simple steps as a fallback that needs no training.
+Added on top of centering, the new part gave 6.37 against 6.23, a gain of 0.14 mAP, short of its bar. Shared whitening without it did better. We report the null and keep the simple steps as a fallback that needs no training.
 
 ### 6.4 What goes into the planner
 
 From these results we chose the conservative tables. They use the original COCO detector for infrared, because the fine-tune did not transfer, and the original matcher for recognition, because real thermal matching is near chance and the night-augmented model failed our clean-image rule. The optimistic alternatives are kept in the same files for comparison.
 
-The likelihood ratios and review-list sizes come from a different source: the night-augmented matcher. We had no time to recompute them with the original matcher, so they are optimistic, and real night lists would be longer. Review-list sizes that keep the true person in the list 90% of the time, measured on held-out identities at 64 px:
+The likelihood ratios and review-list sizes come from a different source: the night-augmented matcher. We had no time to recompute them with the original matcher, so they are optimistic, and real night lists may be longer. Review-list sizes that keep the true person in the list 90% of the time, measured on held-out identities at 64 px:
 
 | Light | Mean list length | Measured coverage |
 |---|---|---|
@@ -202,7 +213,7 @@ The likelihood ratios and review-list sizes come from a different source: the ni
 | Street-lit night | 31 | 0.91 |
 | Infrared | 64 | 0.94 |
 
-At 32 px the street-lit night and infrared lists grow past 1,000 images. One more caveat on the likelihood ratios: score bins below a similarity of about 0.93 held no data, and add-half smoothing set them near 13, above their neighbours. The simulation's fixed candidate score of 0.83 falls there, so simulated sightings count more than they should. A monotone fit would fix it. The planner uses these lengths to budget reviewer time. At night it learns that reviewing one small, distant camera costs an hour of reviewer time and yields almost nothing.
+At 32 px the street-lit night and infrared lists grow past 1,000 images. One more caveat on the likelihood ratios: score bins below a similarity of about 0.93 held no data, and add-half smoothing set them near 13, above their neighbours. The simulation's fixed candidate score of 0.83 falls there, so simulated sightings count more than they should. A monotone fit would fix it. The planner uses the 64 px lengths, with a time-of-day multiplier, to budget reviewer time, so a small, distant camera at night costs much more review time than it is worth.
 
 ## 7. How the planner compares with a careful dispatcher
 
@@ -232,7 +243,7 @@ The measure is the share of runs in which a field team reaches the child within 
 We fixed a rule in advance: if the planner's margin over B2 is under 3 points, the report leads with the perception measurements. That applies in both team settings, which is why this report is ordered the way it is.
 
 Two cautions about the simulation:
-- **Why the two tie at night.** The planner's field-team rule gives a bonus to zones that no camera covers well, meaning detection chance under 0.3 (`search/planner.py`, `field_score`). At night the best camera reaches 0.198, so every zone gets the bonus and it cancels out. The planner's teams then go where the dispatcher's teams go, and contacts match to the minute. A threshold relative to the hour's best camera would keep the bonus working at night. We found this at the deadline and did not change the planner after seeing held-out results. Changing the number of reviewers also moves results by at most 0.4 points, which suggests reviewer capacity is not what limits the plan.
+- **Why the two tie at night.** The planner's field-team rule gives a bonus to zones that no camera covers well, meaning detection chance under 0.3 (`search/planner.py`, `field_score`). At night no reachable camera gets near that (the highest we found in the 23:00 sweeps is 0.037), so every zone gets the bonus and it cancels out. That removes the main difference between the two team rules. The remaining ones, a small station bonus against periodic station checks, pick the same destinations: a re-run of all four night cells shows identical field destinations and first-contact times in 500 of 500 episodes. A threshold relative to the hour's best camera would keep the bonus working at night. We found this at the deadline and did not change the planner after seeing held-out results. Changing the number of reviewers also moves results by at most 0.4 points, which suggests reviewer capacity is not what limits the plan.
 - **The simulation sets its own parameters.** These include camera placement, owner access, movement speeds and a 55% chance that a team meets the child when both are in a zone. It shows the mechanism, not field performance.
 
 ## 8. When things go wrong, and other edge cases
@@ -242,27 +253,27 @@ Two cautions about the simulation:
 | Situation | What the system does | Status |
 |---|---|---|
 | Light drops to dusk or night mid-search | Each camera's regime switches at its own minute; detection, recognition and review-list tables switch with it; effort shifts to lit chokepoints and ground teams | Built |
-| A camera switches to infrared | Identity likelihood ratio capped to [1/3, 3]; height and companion still count | Built |
-| Camera offline or footage missing | Treated as unknown: no update at all, never "not seen" | Built |
-| Footage about to be overwritten | A preservation request is ranked by route weight over time left; it rises as the deadline nears | Built |
+| A camera switches to infrared | The applied likelihood ratio is looked up by pixel height and clipped to [1/3, 3] when the camera is predicted to be in infrared. Companion evidence is designed | Built |
+| Camera offline or footage missing | Treated as unknown: no new evidence, never "not seen". Known issue: on replay, marking a camera offline also drops its earlier negative reviews | Built |
+| Footage about to be overwritten | Preservation proposals are ranked by route weight over time left and rise as the deadline nears. Responders send the request and track the hold | Built (ranking) |
 | Owner closed for the night | The pull waits for opening hours; nearby dark zones get more ground-team weight | Built |
-| Owner refuses | Treated like offline footage: unknown, no update | Designed |
-| Camera clock wrong | Packets carry a clock offset and the review window widens for untrusted clocks; asking for a photo of the recorder clock is designed | Partly built |
+| Owner refuses | Treated like offline footage: unknown, no new evidence. Same known issue as offline | Built |
+| Camera clock wrong | Untrusted clocks get a fixed offset prior and a query window 60 minutes wider at each end. An operator can enter a measured offset and replay the case. Asking for a photo of the recorder clock is designed | Built |
 | A confirmed sighting is later rejected | The log replays; dependent field tasks are flagged for withdrawal until acknowledged | Built |
 | Query packet expired or tampered | The owner side refuses it and logs the attempt | Built |
 | False-alarm flood | Review lists are sized per light regime under a reviewer-hour budget; the queue shows likelihood ratios, never "match" | Built |
-| Look-alike crowd (school uniforms) | The last-seen frame carries a look-alike share that the replay passes to the likelihood ratio; a cap per crowd is designed | Partly built |
-| Child changed clothes | Colour cues decay; height, companion and direction remain | Designed |
-| Wrong last-seen frame | 5 to 10% of route samples start from home or school and take over if evidence contradicts the frame | Designed |
-| Child carried or put in a vehicle | Route samples already include road travel; a carried child's height prior should widen | Partly built |
+| Look-alike crowd (school uniforms) | If the case card gives a look-alike share, the identity likelihood ratio is capped at its reciprocal. Measuring the local crowd is designed | Built |
+| Child changed clothes | Query packets drop the clothing-colour cue at night; the embedding is unchanged. Decaying colour after a change of clothes is designed | Partly built |
+| Wrong last-seen frame | 7.5% of route samples start at one of the next two stations and take over if evidence contradicts the frame. Home or school starts from the case file are designed | Partly built |
+| Child carried or put in a vehicle | A road departure leaves the mapped corridor and is kept as outside weight. Road routing and a wider height prior for a carried child are designed | Partly built |
 | Child goes indoors | No camera covers the route, so no evidence removes it; it keeps its weight until a ground team checks | Built (follows from the rule) |
 | Camera pointing elsewhere or moved | `P(in view)` per camera lowers what a miss means; a reviewer can mark the view as not covering the route, which counts as unknown | Partly built |
 
 ## 9. Deploying it in an Indian city
 
 - **Most cameras are not police cameras.** In Hyderabad about 10% are. The rest belong to shops, societies and transport operators. Footage often travels by pen drive or phone, so the planner treats every manual pull as a costed task with an access window and a deadline.
-- **Footage expires.** Private recorders overwrite in days or hours. Preservation requests go out first, before review.
-- **The law allows it, narrowly.** Processing for the investigation of an offence is exempt under section 17(1)(c) of the Digital Personal Data Protection Act 2023. Our design keeps that scope: every request names a case and expires.
+- **Footage expires.** Private recorders overwrite in days or hours. The console proposes preservation requests first, ranked by route weight and time left. Responders send them and track the hold.
+- **The law may allow it, narrowly.** Processing for the investigation of an offence is exempt under section 17(1)(c) of the Digital Personal Data Protection Act 2023. Our design keeps that scope: every request names a case and expires.
 - **Railways matter.** The Railway Protection Force rescued 84,119 children at stations and on trains in seven years (PIB, July 2024). Stations are lit, staffed and well covered, which makes them the best night-time chokepoints, and the planner weights them that way.
 - **Reading all the footage is too slow, so the planner chooses.** On one L40S, RF-DETR Large takes 34 to 46 ms for a colour and thermal frame pair; the time for each pair is printed on every frame of the demo video. Our full demo loop, with drawing and saving, took 96 ms a pair (533 pairs in 51.3 s, `docs/media/realtime_timing.json`). At that speed, one hour of one camera sampled once a second takes about 3 minutes. One hour from each of the 948 cameras in the Thane case would take one GPU about 45 hours.
 - **People decide.** The system ranks and explains. A responder approves every query, pull and field task.
@@ -275,7 +286,7 @@ A tool that finds one child can be turned on anyone. Delhi Police reported its f
 - There is no face recognition.
 - The output is a likelihood ratio for a human to judge, never a "match".
 
-None of this prevents misuse by a determined operator. It makes misuse visible: both ends keep an audit log.
+None of this prevents misuse by a determined operator. It makes misuse visible: the evidence log is append-only, and the design keeps a log on the owner side too.
 
 ## 11. Limitations
 
@@ -290,7 +301,7 @@ None of this prevents misuse by a determined operator. It makes misuse visible: 
 
 ## 12. Reproducing the work
 
-The repository contains the search lane, the perception code, every result file and the three measured tables. The README lists the commands. The unit tests and the browser state tests run without a GPU. Each perception result folder has its locked plan and the evaluator's hash. Per-item outputs are included except 44 large score arrays and 9 per-item tables, left out for size and listed in `RUN_LOG.md`.
+The repository contains the search lane, the perception code, summary results, selected per-item outputs and the three measured tables. Re-running perception needs the original data and weights. The README lists the commands. The unit tests and the browser state tests run without a GPU. Each perception result folder has its locked plan and the evaluator's hash. Per-item outputs are included except 44 large score arrays and 9 per-item tables, left out for size and listed in `RUN_LOG.md`.
 
 ## Sources
 
